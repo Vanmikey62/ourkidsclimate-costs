@@ -1,0 +1,64 @@
+# OurKidsClimate: B.C. weather and climate disaster costs since 2000
+
+Every B.C. flood, wildfire, heat event and storm since 2000 with a recorded cost. Insured payouts are kept apart from government recovery spending, and every figure links to its source and its change history.
+
+This site will replace the current ourkidsclimate.ca (repo `Vanmikey62/ourkidsclimate`, the comment-period tracker). Until then it runs at the Cloudflare workers.dev preview address and is kept out of search engines (`public/robots.txt`, `public/_headers` and the `noindex` meta tag in `src/layouts/Base.astro`).
+
+## How it works
+
+| Layer | What | Where |
+|---|---|---|
+| Data (source of truth) | Events, cost records, media scan, image credits | `data/events.json` |
+| Lookups | Map regions → regional districts; B.C. CPI table | `data/regions.json`, `data/cpi-bc.json` |
+| Checks | Data rules (every figure needs a source, revisions point to what they replace, etc.) | `src/lib/core.js` → `npm run validate`, `npm test`, `.github/workflows/check.yml` |
+| Site | Astro, static output | `src/pages`, `src/components` |
+| Downloads | `/data/events.csv`, `/data/costs.csv`, `/data/events.json` | built from the same data at build time |
+| Hosting | Cloudflare Workers (static assets), rebuilt on every push to `main` | `wrangler.jsonc` |
+
+Later phases (not built yet): n8n + Claude pipeline that opens pull requests with proposed new events and revised figures; official regional-district map; "Ask the data" Worker.
+
+## Editing the data
+
+1. Make the change on a branch and open a pull request (n8n will do this automatically later).
+2. The GitHub check runs `npm run validate`, `npm test` and a full build. Fix anything it reports.
+3. Review the diff, then merge. Cloudflare rebuilds and publishes in about a minute.
+
+Rules the check enforces:
+
+- **Never overwrite a figure.** Add a new cost record and set `"supersedes"` to the id it replaces. The card then shows "How this figure changed".
+- **A figure needs a source.** `amount_cad` stays `null` until it's checked; once filled in it needs `source_url` (https), `source_org`, `as_of` (YYYY-MM-DD) and a status of `preliminary`, `revised` or `final`.
+- **Store dollars as reported**, with `dollar_year`. Inflation adjustment is calculated from `data/cpi-bc.json`; never type adjusted figures in.
+- **Count money once.** Federal DFAA partly reimburses B.C. DFA. Record both if useful, but set `"in_total": false` on the one that would double count.
+- **Regions** must be keys from `data/regions.json`.
+- **Images** go in `public/img/events/`; Creative Commons images need `licence_url` and `source_url`.
+
+### Cost record fields
+
+```json
+{ "id": "insured-2", "type": "insured | public", "program": "IBC / CatIQ",
+  "amount_cad": 675000000, "dollar_year": 2021, "status": "preliminary | revised | final | to_verify",
+  "as_of": "2022-02-01", "source_org": "Insurance Bureau of Canada", "source_url": "https://...",
+  "supersedes": "insured-1", "in_total": true, "note": "Revised insured estimate" }
+```
+
+### Turning on inflation adjustment
+
+Fill `data/cpi-bc.json` from Statistics Canada Table 18-10-0005-01 (British Columbia, all-items, annual average): every year from 2000, plus `base_year` (the latest complete year). The "… dollars" toggle switches on automatically once every year used by a checked figure has a value.
+
+## Local development
+
+```
+npm install
+npm run dev        # http://localhost:4321
+npm test
+npm run build      # validates data, then builds ./dist
+```
+
+## Hosting
+
+- Cloudflare Worker `ourkidsclimate-costs`, built by Workers Builds from `main` (`npx wrangler deploy` after `npm run build`).
+- Switching ourkidsclimate.ca over (later): remove the custom domain from the old `ourkidsclimate` Worker, add it to this one, delete `public/robots.txt`'s `Disallow`, the `X-Robots-Tag` line in `public/_headers`, the `noindex` meta tag and the preview banner in `Base.astro`, and add a sitemap.
+
+## Credits
+
+Data: Canadian Disaster Database (Public Safety Canada, Open Government Licence – Canada), Insurance Bureau of Canada / CatIQ releases, B.C. Gov News, Statistics Canada. Images: NASA (public domain) and Wikimedia Commons photographers under the licences shown on each card.

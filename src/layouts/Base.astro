@@ -1,0 +1,103 @@
+---
+import { UPDATED, formatDate } from '../lib/data.js';
+const { title, description, active = '' } = Astro.props;
+const fullTitle = title ? `${title} | OurKidsClimate` : 'B.C. weather and climate disaster costs since 2000 | OurKidsClimate';
+const desc = description || 'Every B.C. flood, wildfire, heat event and storm since 2000 with a recorded cost. Insured payouts kept apart from government recovery spending, with sources and full change history.';
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const nav = [
+  ['tracker', '/', 'Damage tracker'],
+  ['data', '/#data', 'Data & downloads'],
+  ['methods', '/methods/', 'Methods'],
+  ['about', '/methods/#about', 'About'],
+];
+---
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{fullTitle}</title>
+<meta name="description" content={desc}>
+<meta name="robots" content="noindex">
+<link rel="canonical" href={canonical}>
+<link rel="icon" href="/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:title" content={fullTitle}>
+<meta property="og:description" content={desc}>
+<meta property="og:url" content={canonical}>
+<meta property="og:image" content={new URL('/img/hero.jpg', Astro.site)}>
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style is:global>
+  :root {
+    --ink: #13201B; --ink-2: #26332D; --ink-3: #3F4D47; --muted: #5B6660;
+    --line: #DCE3DF; --line-2: #B8C4BE; --bg: #F3F5F4; --soft: #F7F9F8; --soft-2: #EEF1F0;
+    --green: #0F5132; --green-mid: #4E9A73; --green-light: #A7D3BA; --green-tint: #E6F2EB; --mint: #8FD3AE;
+    --blue: #1D4ED8; --blue-dark: #1E3A8A; --blue-tint: #EEF3FE;
+    --amber: #9A4508; --amber-dark: #7A3E06; --amber-tint: #FDF3E1;
+    --dark: #13201B; --dark-2: #1C2C26; --dark-line: #2F4339;
+    --display: 'Space Grotesk', system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); font-family: Inter, system-ui, sans-serif; color: var(--ink); line-height: 1.5; }
+  a { color: var(--blue); } a:hover { color: var(--blue-dark); }
+  button { font-family: inherit; }
+  :focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+  h1, h2, h3 { font-family: var(--display); margin: 0; }
+  .wrap { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+  .panel { background: #fff; border: 1px solid var(--line); border-radius: 16px; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .preview-banner { background: var(--dark); color: #E8EFEB; font-size: 13px; padding: 8px 24px; text-align: center; }
+  header.site { background: #fff; border-bottom: 1px solid var(--line); }
+  header.site .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 16px; padding-top: 12px; padding-bottom: 12px; }
+  .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); font-family: var(--display); font-size: 20px; font-weight: 700; }
+  .brand b { color: var(--green); }
+  nav.main { display: flex; flex-wrap: wrap; gap: 4px; }
+  nav.main a { padding: 12px 14px; text-decoration: none; color: var(--ink-3); border-bottom: 2px solid transparent; }
+  nav.main a:hover { color: var(--ink); }
+  nav.main a[aria-current='page'] { color: var(--ink); font-weight: 600; border-bottom-color: var(--green); }
+  footer.site { background: #fff; border-top: 1px solid var(--line); margin-top: 24px; }
+  footer.site .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px 32px; padding-top: 32px; padding-bottom: 32px; font-size: 13px; color: var(--ink-3); }
+  footer.site .col { display: flex; flex-direction: column; gap: 6px; }
+  footer.site .col strong { color: var(--ink); }
+  footer.site .powered { flex-basis: 100%; display: flex; align-items: center; gap: 10px; padding-top: 16px; border-top: 1px solid var(--line); }
+  footer.site .powered img { display: block; height: 28px; width: auto; }
+</style>
+</head>
+<body>
+<div class="preview-banner">Preview · Events are real; dollar figures show as “To verify” until each one is checked against its source</div>
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="/"><img src="/mark.png" alt="" width="36" height="36"><span>OurKids<b>Climate</b></span></a>
+    <nav class="main" aria-label="Main">
+      {nav.map(([key, href, label]) => <a href={href} aria-current={active === key ? 'page' : undefined}>{label}</a>)}
+    </nav>
+  </div>
+</header>
+<slot />
+<footer class="site">
+  <div class="wrap">
+    <div class="col" style="max-width:640px">
+      <strong>Data sources</strong>
+      <span>Canadian Disaster Database (Public Safety Canada, Open Government Licence – Canada) · Insurance Bureau of Canada releases citing CatIQ · B.C. Gov News · Statistics Canada CPI</span>
+      <span>Images: NASA Earth Observatory and NASA Johnson Space Center (public domain), and photographers on Wikimedia Commons under the licences shown on each image. Resized images under CC BY-SA are shared under the same licence.</span>
+      <span>Data last updated {formatDate(UPDATED)}.</span>
+    </div>
+    <div class="col">
+      <strong>OurKidsClimate</strong>
+      <a href="/methods/#about">About this project</a>
+      <a href="/methods/">Methods &amp; sources</a>
+      <a href="/methods/#corrections">Corrections</a>
+      <a href="mailto:mdavis@ourkidsclimate.ca">mdavis@ourkidsclimate.ca</a>
+    </div>
+    <div class="powered">
+      <span>Powered by:</span>
+      <a href="https://purposealignedai.com" rel="noopener"><img src="/purpose-aligned-ai-logo.png" alt="Purpose Aligned AI" width="136" height="28" loading="lazy"></a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

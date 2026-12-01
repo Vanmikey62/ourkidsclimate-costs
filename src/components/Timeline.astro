@@ -1,0 +1,47 @@
+---
+// One column per year; one dot per event. Years before 2014 are shaded because
+// insured figures for B.C. events are less complete before CatIQ (2014).
+import { EVENTS, HAZARDS_USED, FIRST_YEAR, LAST_YEAR } from '../lib/data.js';
+const years = [];
+for (let y = FIRST_YEAR; y <= LAST_YEAR; y++) years.push(y);
+const shadedPct = ((2014 - FIRST_YEAR) / years.length) * 100;
+---
+<div class="tl">
+  <div class="shade" style={`width:${shadedPct}%`}></div>
+  <span class="shade-label">{FIRST_YEAR}–2013: insured figures less complete</span>
+  <div class="cols" style={`grid-template-columns:repeat(${years.length},minmax(0,1fr))`}>
+    {years.map((y) => (
+      <div class="col">
+        {EVENTS.filter((e) => e.year === y).map((e) => (
+          <a href={`#${e.id}`} class="dot" data-regions={e.regions.join(' ')} style={`--c:${e.color}`} title={`${e.title} (${e.when})`}>
+            <span class="sr-only">{e.title}, {e.when}</span>
+          </a>
+        ))}
+        <span class="tick"></span>
+      </div>
+    ))}
+  </div>
+  <div class="axis" style={`grid-template-columns:repeat(${years.length},minmax(0,1fr))`}>
+    {years.map((y) => <span>{y % 5 === 0 || y === LAST_YEAR ? y : ''}</span>)}
+  </div>
+</div>
+<div class="keys">
+  {HAZARDS_USED.map((h) => <span><i style={`background:${h.color}`}></i>{h.name}</span>)}
+</div>
+
+<style>
+  .tl { position: relative; padding-top: 28px; }
+  .shade { position: absolute; left: 0; top: 0; height: 100%; border-radius: 8px; background: repeating-linear-gradient(135deg, var(--soft-2) 0 6px, var(--soft) 6px 12px); }
+  .shade-label { position: absolute; left: 8px; top: 6px; font-size: 12px; color: var(--ink-3); font-weight: 600; }
+  .cols { position: relative; display: grid; align-items: end; height: 180px; padding: 0 4px; }
+  .col { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 4px; height: 100%; }
+  .dot { width: 14px; height: 14px; border-radius: 50%; background: var(--c); border: 2px solid #fff; box-shadow: 0 0 0 1px var(--c); display: block; }
+  .dot:hover { transform: scale(1.25); }
+  :global(.dot.hidden) { display: none; }
+  .tick { width: 1px; height: 12px; background: var(--line-2); }
+  .axis { position: relative; display: grid; padding: 6px 4px 0; border-top: 1px solid var(--line-2); }
+  .axis span { font-size: 11px; color: var(--ink-3); text-align: center; }
+  .keys { display: flex; flex-wrap: wrap; gap: 16px; font-size: 13px; color: var(--ink-3); }
+  .keys span { display: flex; align-items: center; gap: 6px; }
+  .keys i { width: 12px; height: 12px; border-radius: 50%; display: inline-block; }
+</style>

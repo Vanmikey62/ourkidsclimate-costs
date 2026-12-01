@@ -1,0 +1,174 @@
+// Shared, dependency-free logic used by the pages and by scripts/validate.mjs.
+// Keep this file plain JavaScript so Node can run it without Astro.
+
+export const HAZARDS = {
+  wildfire: { name: 'Wildfire', color: '#C2410C' },
+  flood: { name: 'Flood', color: '#1D4ED8' },
+  extreme_heat: { name: 'Extreme heat', color: '#9F1239' },
+  windstorm: { name: 'Windstorm', color: '#475569' },
+  drought: { name: 'Drought', color: '#A16207' },
+  landslide: { name: 'Landslide', color: '#6B4F2A' },
+  winter_storm: { name: 'Winter storm', color: '#0E7490' },
+  hail: { name: 'Hail', color: '#6D28D9' },
+};
+
+export const COMPLETENESS = {
+  complete: 'Complete',
+  partial: 'Partial',
+  event_only: 'Event only',
+  to_verify: 'To verify',
+};
+
+export const COST_TYPES = { insured: 'Insured', public: 'Government / uninsured' };
+export const COST_STATUS = {
+  preliminary: 'Preliminary',
+  revised: 'Revised',
+  final: 'Final',
+  to_verify: 'To verify',
+};
+export const MEDIA_KINDS = { at_the_time: 'At the time', looking_back: 'Looking back' };
+
+const YM = /^\d{4}-(0[1-9]|1[0-2])$/;
+const YMD = /^\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/;
+const SLUG = /^\d{4}-[a-z0-9-]+$/;
+const isUrl = (u) => typeof u === 'string' && /^https:\/\/[^\s]+$/.test(u);
+const nonEmpty = (s) => typeof s === 'string' && s.trim().length > 0;
+
+/** Cost records that no other record supersedes. */
+export function activeCosts(event) {
+  const replaced = new Set(event.costs.map((c) => c.supersedes).filter(Boolean));
+  return event.costs.filter((c) => !replaced.has(c.id));
+}
+
+/** True when base_year and every dollar_year that carries an amount have a CPI value. */
+export function cpiReady(events, cpi) {
+  if (!cpi.base_year || cpi.values[cpi.base_year] == null) return false;
+  return events.every((e) =>
+    e.costs.every((c) => c.amount_cad == null || cpi.values[c.dollar_year] != null));
+}
+
+/** Amount restated in base-year dollars (null when it can't be). */
+export function toReal(amount, dollarYear, cpi) {
+  if (amount == null) return null;
+  const from = cpi.values[dollarYear];
+  const to = cpi.values[cpi.base_year];
+  if (from == null || to == null) return null;
+  return Math.round((amount * to) / from);
+}
+
+/**
+ * Per-type totals for one event, counting each figure once:
+ * only active (not superseded) records with in_total !== false and a checked amount.
+ */
+export function eventTotals(event, cpi) {
+  const out = {};
+  for (const type of Object.keys(COST_TYPES)) {
+    const recs = activeCosts(event).filter((c) => c.type === type && c.in_total !== false && c.amount_cad != null);
+    if (recs.length === 0) { out[type] = { nominal: null, real: null }; continue; }
+    const nominal = recs.reduce((s, c) => s + c.amount_cad, 0);
+    const reals = recs.map((c) => toReal(c.amount_cad, c.dollar_year, cpi));
+    out[type] = { nominal, real: reals.some((r) => r == null) ? null : reals.reduce((s, r) => s + r, 0) };
+  }
+  return out;
+}
+
+/** "$1.2B", "$675M", "$48.5M", "$850K". */
+export function formatCAD(n) {
+  if (n == null) return null;
+  const abs = Math.abs(n);
+  const fmt = (v, unit) => {
+    const digits = v >= 100 ? 0 : v >= 10 ? 1 : 2;
+    return `$${Number(v.toFixed(digits)).toLocaleString('en-CA')}${unit}`;
+  };
+  if (abs >= 1e9) return fmt(n / 1e9, 'B');
+  if (abs >= 1e6) return fmt(n / 1e6, 'M');
+  if (abs >= 1e3) return fmt(n / 1e3, 'K');
+  return `$${n.toLocaleString('en-CA')}`;
+}
+
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+export function formatYM(ym) {
+  if (!ym) return '';
+  const [y, m] = ym.split('-');
+  return `${MONTHS[Number(m) - 1]} ${y}`;
+}
+
+/** Returns a list of human-readable problems; empty means valid. */
+export function validate(data, regionsFile, cpi) {
+  const errs = [];
+  const regionKeys = new Set(regionsFile.regions.map((r) => r.key));
+  if (!Array.isArray(data.events)) return ['events.json: "events" must be an array'];
+  if (!YMD.test(data.updated || '')) errs.push('events.json: "updated" must be YYYY-MM-DD');
+
+  const ids = new Set();
+  data.events.forEach((e, i) => {
+    const at = `event ${e.id || `#${i}`}`;
+    const err = (msg) => errs.push(`${at}: ${msg}`);
+    if (!SLUG.test(e.id || '')) err('id must look like "2021-11-short-name"');
+    if (ids.has(e.id)) err('duplicate id');
+    ids.add(e.id);
+    if (!nonEmpty(e.title)) err('title is required');
+    if (!HAZARDS[e.hazard]) err(`hazard must be one of ${Object.keys(HAZARDS).join(', ')}`);
+    if (!YM.test(e.start || '')) err('start must be YYYY-MM');
+    if (e.end != null && !YM.test(e.end)) err('end must be YYYY-MM or null');
+    if (e.end && e.start && e.end < e.start) err('end is before start');
+    if (e.start && Number(e.start.slice(0, 4)) < 2000) err('events before 2000 are out of scope');
+    if (e.start && !e.id.startsWith(e.start.slice(0, 4))) err('id should start with the start year');
+    if (!nonEmpty(e.when)) err('when (display date) is required');
+    if (!Array.isArray(e.regions) || e.regions.length === 0) err('at least one region is required');
+    (e.regions || []).forEach((r) => { if (!regionKeys.has(r)) err(`unknown region "${r}" (see data/regions.json)`); });
+    if (!COMPLETENESS[e.completeness]) err(`completeness must be one of ${Object.keys(COMPLETENESS).join(', ')}`);
+    if (!nonEmpty(e.summary)) err('summary is required');
+
+    const costIds = new Set();
+    (e.costs || []).forEach((c) => {
+      const cat = `cost ${c.id}`;
+      if (!nonEmpty(c.id)) err('cost record without id');
+      if (costIds.has(c.id)) err(`${cat}: duplicate id`);
+      costIds.add(c.id);
+      if (!COST_TYPES[c.type]) err(`${cat}: type must be insured or public`);
+      if (!COST_STATUS[c.status]) err(`${cat}: status must be one of ${Object.keys(COST_STATUS).join(', ')}`);
+      if (!Number.isInteger(c.dollar_year)) err(`${cat}: dollar_year must be a year`);
+      if (c.amount_cad != null) {
+        if (!Number.isFinite(c.amount_cad) || c.amount_cad < 0) err(`${cat}: amount_cad must be a positive number or null`);
+        if (c.status === 'to_verify') err(`${cat}: a figure with an amount can't be "to_verify"; set preliminary, revised or final`);
+        if (!isUrl(c.source_url)) err(`${cat}: a figure needs an https source_url`);
+        if (!nonEmpty(c.source_org)) err(`${cat}: a figure needs a source_org`);
+        if (!YMD.test(c.as_of || '')) err(`${cat}: a figure needs as_of (YYYY-MM-DD, the date the source published it)`);
+        if (cpi.base_year && cpi.values[c.dollar_year] == null) err(`${cat}: no CPI value for ${c.dollar_year} in data/cpi-bc.json`);
+      }
+      if (c.source_url != null && !isUrl(c.source_url)) err(`${cat}: source_url must be https`);
+    });
+    (e.costs || []).forEach((c) => {
+      if (c.supersedes == null) return;
+      const prev = e.costs.find((p) => p.id === c.supersedes);
+      if (!prev) err(`cost ${c.id}: supersedes unknown record "${c.supersedes}"`);
+      else if (prev.type !== c.type) err(`cost ${c.id}: supersedes a record of a different type`);
+    });
+
+    (e.sources || []).forEach((s) => {
+      if (!nonEmpty(s.label)) err('source without label');
+      if (s.url != null && !isUrl(s.url)) err(`source "${s.label}": url must be https or null`);
+    });
+    if (e.attribution && !isUrl(e.attribution.url)) err('attribution.url must be https');
+
+    if (e.image) {
+      const im = e.image;
+      if (!/^\/img\/[\w./-]+\.(jpe?g|png|webp)$/.test(im.file || '')) err('image.file must be a path under /img/');
+      if (!nonEmpty(im.alt)) err('image.alt is required');
+      if (!nonEmpty(im.credit)) err('image.credit is required');
+      if (!nonEmpty(im.licence)) err('image.licence is required');
+      if (/^CC BY/.test(im.licence || '') && (!isUrl(im.licence_url) || !isUrl(im.source_url))) {
+        err('Creative Commons images need licence_url and source_url');
+      }
+    }
+
+    (e.media || []).forEach((m) => {
+      if (!nonEmpty(m.outlet) || !nonEmpty(m.headline)) err('media item needs outlet and headline');
+      if (!YM.test(m.date || '')) err(`media "${m.headline}": date must be YYYY-MM`);
+      if (!MEDIA_KINDS[m.kind]) err(`media "${m.headline}": kind must be at_the_time or looking_back`);
+      if (!isUrl(m.url)) err(`media "${m.headline}": url must be https`);
+    });
+  });
+  return errs;
+}

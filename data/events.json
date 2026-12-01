@@ -1,0 +1,233 @@
+{
+  "_note": "Source of truth for the site. One object per event. Cost figures are never overwritten: add a new cost record and set its 'supersedes' to the id it replaces. amount_cad stays null until the figure is checked against its source. See data/README.md.",
+  "updated": "2026-11-30",
+  "events": [
+    {
+      "id": "2023-08-okanagan-shuswap-wildfires",
+      "title": "McDougall Creek & Bush Creek East wildfires",
+      "hazard": "wildfire",
+      "start": "2023-08",
+      "end": "2023-09",
+      "when": "August 2023",
+      "regions": ["central-okanagan", "columbia-shuswap"],
+      "places": ["West Kelowna", "Kelowna", "Lake Country", "Scotch Creek", "Celista", "Adams Lake"],
+      "completeness": "to_verify",
+      "summary": "Fires around West Kelowna and the Shuswap forced large evacuations and destroyed homes in both areas.",
+      "costs": [
+        { "id": "insured-1", "type": "insured", "program": "IBC / CatIQ", "amount_cad": null, "dollar_year": 2023, "status": "to_verify", "as_of": null, "source_org": "Insurance Bureau of Canada", "source_url": null, "supersedes": null, "in_total": true, "note": "IBC release · status to confirm" },
+        { "id": "public-1", "type": "public", "program": "B.C. DFA / federal DFAA", "amount_cad": null, "dollar_year": 2023, "status": "to_verify", "as_of": null, "source_org": null, "source_url": null, "supersedes": null, "in_total": true, "note": "DFA / DFAA · to confirm" }
+      ],
+      "sources": [
+        { "label": "IBC release", "url": null },
+        { "label": "CDD record", "url": null },
+        { "label": "B.C. Gov News", "url": null }
+      ],
+      "attribution": null,
+      "image": {
+        "file": "/img/events/2023-08-okanagan-shuswap-wildfires.jpg",
+        "position": "center 38%",
+        "alt": "Satellite view of wildfire smoke spreading through southern B.C. valleys, August 16, 2023",
+        "credit": "Smoke over southern B.C., 16 Aug 2023. NASA Earth Observatory / Lauren Dauphin, MODIS data from NASA EOSDIS LANCE and GIBS/Worldview",
+        "licence": "Public domain",
+        "licence_url": null,
+        "source_url": null
+      },
+      "media_note": null,
+      "media": [
+        { "outlet": "CBC News", "date": "2023-08", "kind": "at_the_time", "url": "https://www.cbc.ca/1.6941544", "headline": "B.C. restricts travel in southern Interior as wildfires force 30,000 out of homes" },
+        { "outlet": "CBC News", "date": "2023-08", "kind": "at_the_time", "url": "https://www.cbc.ca/lite/story/1.6943320", "headline": "Up to 200 buildings estimated destroyed by Okanagan wildfires, fire chiefs say" },
+        { "outlet": "CTV News", "date": "2023-08", "kind": "at_the_time", "url": "https://bc.ctvnews.ca/devastating-wildfire-in-kelowna-a-reminder-of-2003-s-catastrophic-blaze-1.6525878", "headline": "Devastating wildfire in Kelowna a reminder of 2003's catastrophic blaze" },
+        { "outlet": "CBC News", "date": "2023-08", "kind": "at_the_time", "url": "https://www.cbc.ca/news/canada/british-columbia/bc-wildfires-august-28-2023-1.6949509", "headline": "Number of homes destroyed or damaged by wildfire in B.C.'s Okanagan rises to 189" },
+        { "outlet": "CBC News", "date": "2023-09", "kind": "at_the_time", "url": "https://www.cbc.ca/1.6975199", "headline": "Destructive West Kelowna, B.C., wildfire that forced thousands from homes is now being held, service says" }
+      ]
+    },
+    {
+      "id": "2021-11-atmospheric-river",
+      "title": "November 2021 atmospheric river",
+      "hazard": "flood",
+      "start": "2021-11",
+      "end": "2021-12",
+      "when": "November 2021",
+      "regions": ["fraser-valley", "thompson-nicola", "okanagan-similkameen"],
+      "places": ["Abbotsford", "Sumas Prairie", "Merritt", "Princeton", "Chilliwack"],
+      "completeness": "to_verify",
+      "summary": "Record rainfall flooded the Sumas Prairie, Merritt and Princeton and cut every highway link between the Lower Mainland and the Interior.",
+      "costs": [
+        { "id": "insured-1", "type": "insured", "program": "IBC / CatIQ", "amount_cad": null, "dollar_year": 2021, "status": "preliminary", "as_of": null, "source_org": "Insurance Bureau of Canada", "source_url": null, "supersedes": null, "in_total": true, "note": "Preliminary insured estimate" },
+        { "id": "insured-2", "type": "insured", "program": "IBC / CatIQ", "amount_cad": null, "dollar_year": 2021, "status": "final", "as_of": null, "source_org": "Insurance Bureau of Canada", "source_url": null, "supersedes": "insured-1", "in_total": true, "note": "Revised insured estimate" },
+        { "id": "public-1", "type": "public", "program": "Federal DFAA", "amount_cad": null, "dollar_year": 2021, "status": "to_verify", "as_of": null, "source_org": "Public Safety Canada", "source_url": null, "supersedes": null, "in_total": true, "note": "Payments ongoing" }
+      ],
+      "sources": [
+        { "label": "IBC release", "url": null },
+        { "label": "CDD record", "url": null },
+        { "label": "B.C. Gov News", "url": null }
+      ],
+      "attribution": null,
+      "image": {
+        "file": "/img/events/2021-11-atmospheric-river.jpg",
+        "position": "center 55%",
+        "alt": "View from a hillside over the town of Merritt, with streets and homes under brown floodwater, November 2021",
+        "credit": "Flooding in Merritt, 17 Nov 2021. Image: Stepan_",
+        "licence": "CC BY 3.0",
+        "licence_url": "https://creativecommons.org/licenses/by/3.0/",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Meritt_BC_Flooding_November_2021.png"
+      },
+      "media_note": null,
+      "media": [
+        { "outlet": "CBC News", "date": "2021-11", "kind": "at_the_time", "url": "https://www.cbc.ca/lite/story/1.6250742", "headline": "Abbotsford, B.C., issues urgent appeal to evacuate Sumas Prairie citing possible catastrophic flooding" },
+        { "outlet": "CBC News", "date": "2021-11", "kind": "at_the_time", "url": "https://www.cbc.ca/lite/story/1.6252453", "headline": "Historic flooding in southern B.C., by the numbers" },
+        { "outlet": "CBC News", "date": "2021-11", "kind": "at_the_time", "url": "https://www.cbc.ca/lite/story/1.6257638", "headline": "'Our fingers are crossed,' Abbotsford, B.C., mayor says in extending flood state of emergency" },
+        { "outlet": "CBC News", "date": "2021-12", "kind": "at_the_time", "url": "https://www.cbc.ca/lite/story/1.6269863", "headline": "November rainfall broke records in several B.C. communities" },
+        { "outlet": "CBC News", "date": "2022-11", "kind": "looking_back", "url": "https://www.cbc.ca/lite/story/1.6651668", "headline": "1 year later, British Columbians who lost everything reflect on devastating floods" }
+      ]
+    },
+    {
+      "id": "2021-06-heat-dome-lytton",
+      "title": "2021 heat dome & Lytton fire",
+      "hazard": "extreme_heat",
+      "start": "2021-06",
+      "end": "2021-07",
+      "when": "June – July 2021",
+      "regions": ["metro-vancouver", "fraser-valley", "thompson-nicola"],
+      "places": ["Lytton", "Vancouver"],
+      "completeness": "partial",
+      "summary": "Record heat across the province was followed by a wildfire that destroyed most of the village of Lytton.",
+      "costs": [
+        { "id": "insured-1", "type": "insured", "program": "IBC / CatIQ", "amount_cad": null, "dollar_year": 2021, "status": "to_verify", "as_of": null, "source_org": "Insurance Bureau of Canada", "source_url": null, "supersedes": null, "in_total": true, "note": "Lytton fire only · to confirm" },
+        { "id": "public-1", "type": "public", "program": "Lytton rebuild funding", "amount_cad": null, "dollar_year": 2021, "status": "to_verify", "as_of": null, "source_org": null, "source_url": null, "supersedes": null, "in_total": true, "note": "Rebuild funding · to confirm" }
+      ],
+      "sources": [
+        { "label": "IBC release", "url": null },
+        { "label": "B.C. Gov News", "url": null }
+      ],
+      "attribution": {
+        "label": "World Weather Attribution study (2021)",
+        "url": "https://www.worldweatherattribution.org/western-north-american-extreme-heat-virtually-impossible-without-human-caused-climate-change/"
+      },
+      "image": {
+        "file": "/img/events/2021-06-heat-dome-lytton.jpg",
+        "position": "center 62%",
+        "alt": "Empty, cleared lots along the main street of Lytton below snow-capped mountains, nearly three years after the fire",
+        "credit": "Downtown Lytton in March 2024, nearly three years after the fire. Photo: SounderBruce",
+        "licence": "CC BY-SA 4.0",
+        "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Lytton,_BC_-_Alonzo_%26_4_Street_after_the_wildfire.jpg"
+      },
+      "media_note": null,
+      "media": [
+        { "outlet": "NPR", "date": "2021-07", "kind": "at_the_time", "url": "https://www.npr.org/2021/07/01/1012061776/the-deadly-heat-wave-is-triggering-dozens-of-wildfires-in-western-canada", "headline": "The Deadly Heat Wave Is Triggering Dozens Of Wildfires In Western Canada" },
+        { "outlet": "CBC News", "date": "2021-07", "kind": "at_the_time", "url": "https://www.cbc.ca/lite/story/1.6087311", "headline": "'Most homes' in Lytton, B.C., destroyed by catastrophic fire, minister says" },
+        { "outlet": "CBC News", "date": "2021-07", "kind": "at_the_time", "url": "https://www.cbc.ca/lite/story/1.6087638", "headline": "As they fled, Lytton residents watched their community burn" },
+        { "outlet": "The Irish Times", "date": "2021-07", "kind": "at_the_time", "url": "https://www.irishtimes.com/news/world/lytton-is-gone-wildfire-tears-through-canadian-village-after-record-heatwave-1.4609358", "headline": "'Lytton is gone': Wildfire tears through Canadian village after record heatwave" }
+      ]
+    },
+    {
+      "id": "2017-wildfire-season",
+      "title": "2017 wildfire season",
+      "hazard": "wildfire",
+      "start": "2017-07",
+      "end": "2017-09",
+      "when": "July – September 2017",
+      "regions": ["cariboo", "thompson-nicola"],
+      "places": ["Williams Lake", "100 Mile House", "Ashcroft", "Cache Creek", "Clinton"],
+      "completeness": "to_verify",
+      "summary": "A provincial state of emergency lasted most of the summer as fires, including Elephant Hill, burned across the Cariboo and Thompson regions.",
+      "costs": [
+        { "id": "insured-1", "type": "insured", "program": "IBC / CatIQ", "amount_cad": null, "dollar_year": 2017, "status": "to_verify", "as_of": null, "source_org": "Insurance Bureau of Canada", "source_url": null, "supersedes": null, "in_total": true, "note": "IBC release · to confirm" },
+        { "id": "public-1", "type": "public", "program": "Federal DFAA", "amount_cad": null, "dollar_year": 2017, "status": "to_verify", "as_of": null, "source_org": "Public Safety Canada", "source_url": null, "supersedes": null, "in_total": true, "note": "DFAA · to confirm" }
+      ],
+      "sources": [
+        { "label": "IBC release", "url": null },
+        { "label": "CDD record", "url": null }
+      ],
+      "attribution": null,
+      "image": {
+        "file": "/img/events/2017-wildfire-season.jpg",
+        "position": "center 40%",
+        "alt": "Satellite view of smoke and active fires north of Kamloops, July 11, 2017",
+        "credit": "Smoke and active fires near Kamloops, 11 Jul 2017. NASA image by Jeff Schmaltz, LANCE/EOSDIS Rapid Response",
+        "licence": "Public domain",
+        "licence_url": null,
+        "source_url": null
+      },
+      "media_note": null,
+      "media": [
+        { "outlet": "CBC News", "date": "2017-07", "kind": "at_the_time", "url": "https://www.cbc.ca/1.4196041", "headline": "Towns, homes evacuated in B.C. as wildfires burn out of control" },
+        { "outlet": "CBC News", "date": "2017-07", "kind": "at_the_time", "url": "https://www.cbc.ca/lite/story/1.4197403", "headline": "B.C. wildfires: 14,000 evacuated and Williams Lake under citywide alert" },
+        { "outlet": "CTV News", "date": "2017-07", "kind": "at_the_time", "url": "https://bc.ctvnews.ca/more-than-180-wildfires-burning-across-b-c-officials-1.3493496", "headline": "More than 180 wildfires burning across B.C.: officials" },
+        { "outlet": "Maclean's", "date": "2017-07", "kind": "at_the_time", "url": "https://macleans.ca/news/b-c-fires-stir-memories-of-fort-mcmurray-and-fear-for-the-future/", "headline": "B.C. fires stir memories of Fort McMurray and fear for the future" }
+      ]
+    },
+    {
+      "id": "2006-12-windstorms",
+      "title": "December 2006 windstorms",
+      "hazard": "windstorm",
+      "start": "2006-11",
+      "end": "2006-12",
+      "when": "November – December 2006",
+      "regions": ["metro-vancouver", "capital"],
+      "places": ["Vancouver", "Stanley Park", "Victoria"],
+      "completeness": "partial",
+      "summary": "A series of storms brought down thousands of trees in Stanley Park and caused widespread power outages on the South Coast.",
+      "costs": [
+        { "id": "insured-1", "type": "insured", "program": "IBC", "amount_cad": null, "dollar_year": 2006, "status": "to_verify", "as_of": null, "source_org": null, "source_url": null, "supersedes": null, "in_total": true, "note": "May be unavailable" },
+        { "id": "public-1", "type": "public", "program": "CDD", "amount_cad": null, "dollar_year": 2006, "status": "to_verify", "as_of": null, "source_org": "Canadian Disaster Database", "source_url": null, "supersedes": null, "in_total": true, "note": "CDD · to confirm" }
+      ],
+      "sources": [
+        { "label": "CDD record", "url": null }
+      ],
+      "attribution": null,
+      "image": {
+        "file": "/img/events/2006-12-windstorms.jpg",
+        "position": "center 55%",
+        "alt": "A large cedar torn out of the ground by its roots in Stanley Park after the December 2006 storm",
+        "credit": "Cedar uprooted by the 15 Dec 2006 storm, Stanley Park. Photo: Bobanny",
+        "licence": "Public domain",
+        "licence_url": null,
+        "source_url": "https://commons.wikimedia.org/wiki/File:Big_tree_down.jpg"
+      },
+      "media_note": "Little coverage from December 2006 is still online. Newspaper-archive searches will fill this in.",
+      "media": [
+        { "outlet": "The Globe and Mail", "date": "2006-12", "kind": "at_the_time", "url": "https://beta.theglobeandmail.com/news/british-columbia/windstorm-causes-hundreds-of-thousands-of-power-outages-in-southwest-bc/article26156947/", "headline": "Windstorm causes hundreds of thousands of power outages in southwest B.C." },
+        { "outlet": "CTV News", "date": "2007-12", "kind": "looking_back", "url": "https://www.ctvnews.ca/stanley-park-marks-windstorm-anniversary-1.267785", "headline": "Stanley Park marks windstorm anniversary" },
+        { "outlet": "CBC News", "date": "2016-12", "kind": "looking_back", "url": "https://amp.cbc.ca/lite/story/1.3897226", "headline": "Remembering the B.C. windstorm of 2006" }
+      ]
+    },
+    {
+      "id": "2003-okanagan-mountain-mclure-fires",
+      "title": "Okanagan Mountain Park & McLure fires",
+      "hazard": "wildfire",
+      "start": "2003-07",
+      "end": "2003-09",
+      "when": "July – September 2003",
+      "regions": ["central-okanagan", "thompson-nicola"],
+      "places": ["Kelowna", "Barriere", "Louis Creek", "McLure"],
+      "completeness": "partial",
+      "summary": "The Okanagan Mountain Park fire burned into Kelowna, and the McLure fire destroyed homes and businesses in the North Thompson valley.",
+      "costs": [
+        { "id": "insured-1", "type": "insured", "program": "IBC", "amount_cad": null, "dollar_year": 2003, "status": "to_verify", "as_of": null, "source_org": null, "source_url": null, "supersedes": null, "in_total": true, "note": "May be unavailable" },
+        { "id": "public-1", "type": "public", "program": "Federal DFAA", "amount_cad": null, "dollar_year": 2003, "status": "to_verify", "as_of": null, "source_org": "Public Safety Canada", "source_url": null, "supersedes": null, "in_total": true, "note": "DFAA · to confirm" }
+      ],
+      "sources": [
+        { "label": "CDD record", "url": null },
+        { "label": "Provincial review (Firestorm 2003)", "url": null }
+      ],
+      "attribution": null,
+      "image": {
+        "file": "/img/events/2003-okanagan-mountain-mclure-fires.jpg",
+        "position": "center 45%",
+        "alt": "A huge pink-lit smoke cloud rising from the Okanagan Mountain Park fire across Okanagan Lake at dusk",
+        "credit": "The fire's first evening, 16 Aug 2003. Photo: Shawn",
+        "licence": "CC BY-SA 2.0",
+        "licence_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Okanagan_Mountain_Park_Fire.jpg"
+      },
+      "media_note": "Most 2003 coverage is not online. Newspaper-archive searches (e.g. Kelowna Daily Courier, Vancouver Sun) will fill this in.",
+      "media": [
+        { "outlet": "NASA Earth Observatory", "date": "2003-08", "kind": "at_the_time", "url": "https://earthobservatory.nasa.gov/images/3747/close-up-of-okanagan-fire-british-columbia", "headline": "Close-up of Okanagan Fire, British Columbia" },
+        { "outlet": "Global News", "date": "2013-08", "kind": "looking_back", "url": "https://globalnews.ca/news/784424/10-years-later-remembering-the-okanagan-mountain-park-fire-gallery", "headline": "10 years later: Remembering the Okanagan Mountain Park fire" },
+        { "outlet": "CBC News", "date": "2023-08", "kind": "looking_back", "url": "https://amp.cbc.ca/news/canada/british-columbia/okanagan-mountain0-park-fire-20-anniversary-1.6937590", "headline": "Kelowna residents relive stories of Okanagan Mountain Park fire on its 20th anniversary" }
+      ]
+    }
+  ]
+}

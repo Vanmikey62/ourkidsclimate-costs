@@ -1,0 +1,71 @@
+---
+// Simplified, hand-drawn map of B.C. regions. Shading = number of events in each region.
+// To be replaced by a MapLibre map with official regional district boundaries.
+import { EVENTS, REGIONS } from '../lib/data.js';
+
+const SHAPES = {
+  'northwest': ['20,20 306,20 306,120 300,175 262,240 250,290 213,248 218,184 160,100 110,40 70,30', '160,262 176,268 182,300 172,314 160,292'],
+  'northern-rockies': ['306,20 438,20 438,120 306,120'],
+  'peace-river': ['306,120 438,120 438,268 395,240 340,205 300,175'],
+  'bulkley-nechako': ['300,175 340,205 335,285 280,300 250,290 262,240'],
+  'fraser-fort-george': ['340,205 395,240 438,268 470,315 420,310 335,285'],
+  'coast': ['250,290 280,300 315,340 335,390 345,420 312,372 290,324'],
+  'cariboo': ['280,300 335,285 420,310 425,345 400,358 345,368 315,340'],
+  'squamish-lillooet': ['315,340 345,368 355,400 372,420 360,432 345,420 335,390'],
+  'thompson-nicola': ['345,368 400,358 425,345 445,378 435,400 418,428 395,430 372,420 355,400'],
+  'columbia-shuswap': ['420,310 470,315 505,366 480,382 468,384 445,378 425,345'],
+  'central-okanagan': ['445,378 468,384 466,408 448,406 435,400'],
+  'okanagan-similkameen': ['418,428 435,400 448,406 466,408 462,430 465,460 420,460'],
+  'kootenays': ['505,366 570,460 465,460 462,430 466,408 468,384 480,382'],
+  'metro-vancouver': ['345,420 360,432 382,440 380,460 365,460'],
+  'fraser-valley': ['360,432 372,420 395,430 418,428 420,460 380,460 382,440'],
+  'vancouver-island': ['250,380 290,392 330,420 352,448 356,460 334,470 300,445 270,420 248,398'],
+  'capital': ['356,460 362,470 368,486 350,490 334,470'],
+};
+const LABELS = [
+  [180, 105, 14, 'middle', 'Northwest'], [372, 74, 12, 'middle', 'Northern Rockies'], [385, 185, 12, 'middle', 'Peace River'],
+  [298, 262, 10, 'middle', 'Bulkley-Nechako'], [397, 282, 10, 'middle', 'Fraser-Fort George'], [362, 334, 11, 'middle', 'Cariboo'],
+  [396, 392, 10, 'middle', 'Thompson-Nicola'], [468, 352, 10, 'middle', 'Columbia Shuswap'], [527, 440, 11, 'middle', 'Kootenays'],
+  [262, 462, 11, 'middle', 'Vancouver Island'], [358, 503, 10, 'end', 'Metro Vancouver'], [402, 503, 10, 'start', 'Fraser Valley'],
+  [500, 503, 10, 'middle', 'Okanagan'],
+];
+const count = (key) => EVENTS.filter((e) => e.regions.includes(key)).length;
+const level = (n) => (n === 0 ? 'l0' : n === 1 ? 'l1' : 'l2');
+---
+<svg class="bcmap" viewBox="0 0 600 510" role="img" aria-label="Simplified map of B.C. regions, shaded by number of events. Use the region buttons beside the map to filter.">
+  <rect x="0" y="0" width="600" height="510" fill="#EAF2F6"></rect>
+  {REGIONS.map((r) => (SHAPES[r.key] || []).map((pts) => (
+    <polygon points={pts} data-region={r.key} class={`rgn ${level(count(r.key))}`}>
+      <title>{r.name} · {count(r.key)} event{count(r.key) === 1 ? '' : 's'}</title>
+    </polygon>
+  )))}
+  <g class="labels" aria-hidden="true">
+    {LABELS.map(([x, y, s, a, t]) => <text x={x} y={y} text-anchor={a} font-size={s}>{t}</text>)}
+  </g>
+  <g class="leaders" aria-hidden="true">
+    <line x1="355" y1="494" x2="368" y2="454"></line>
+    <line x1="406" y1="494" x2="402" y2="450"></line>
+    <line x1="492" y1="494" x2="455" y2="400"></line>
+  </g>
+</svg>
+<div class="legend">
+  <span><i class="sw l0"></i>No events yet</span>
+  <span><i class="sw l1"></i>1 event</span>
+  <span><i class="sw l2"></i>2 or more</span>
+  <span><i class="sw sel"></i>Selected</span>
+</div>
+
+<style>
+  .bcmap { width: 100%; height: auto; display: block; }
+  .rgn { stroke: #fff; stroke-width: 2px; stroke-linejoin: round; cursor: pointer; transition: fill .15s; }
+  .l0 { fill: #E3E9E6; } .l1 { fill: var(--green-light); } .l2 { fill: var(--green-mid); }
+  .rgn:hover { fill: #7FBF9C; }
+  :global(.rgn.selected) { fill: var(--green); }
+  .labels text { font-family: Inter, sans-serif; font-weight: 600; fill: var(--ink); stroke: #fff; stroke-width: 3px; paint-order: stroke; stroke-linejoin: round; pointer-events: none; }
+  .leaders line { stroke: var(--muted); stroke-width: 1px; }
+  .legend { display: flex; flex-wrap: wrap; gap: 16px; font-size: 13px; color: var(--ink-3); }
+  .legend span { display: flex; align-items: center; gap: 6px; }
+  .sw { width: 14px; height: 14px; border-radius: 3px; display: inline-block; }
+  .sw.l0 { background: #E3E9E6; border: 1px solid var(--line-2); } .sw.l1 { background: var(--green-light); }
+  .sw.l2 { background: var(--green-mid); } .sw.sel { background: var(--green); }
+</style>

@@ -1,0 +1,128 @@
+---
+// One event. Money values carry both versions (data-n = as reported, data-r = base-year
+// dollars); the page script swaps the text when the dollar toggle changes.
+const { e } = Astro.props;
+const TBD = 'To verify';
+---
+<article class="card" id={e.id} data-regions={e.regions.join(' ')} style={`--c:${e.color}`}>
+  {e.image ? (
+    <figure class="photo">
+      <img src={e.image.file} alt={e.image.alt} loading="lazy" width="1600" height="900" style={`object-position:${e.image.position || 'center'}`}>
+      <figcaption>
+        {e.image.credit}{e.image.licence_url
+          ? <>, <a href={e.image.licence_url} target="_blank" rel="noopener license">{e.image.licence}</a></>
+          : <>, {e.image.licence}</>}
+        {e.image.source_url && <>, via <a href={e.image.source_url} target="_blank" rel="noopener">Wikimedia Commons</a> (resized)</>}
+      </figcaption>
+    </figure>
+  ) : <div class="band"></div>}
+
+  <div class="top">
+    <span class="hazard"><i></i>{e.hazardName}</span>
+    <span class="flag">{e.completenessLabel}</span>
+  </div>
+  <div>
+    <h3><a href={`#${e.id}`}>{e.title}</a></h3>
+    <span class="when">{e.when}</span>
+  </div>
+  <div class="regions">{e.regionNames.map((r) => <span>{r}</span>)}</div>
+  <p class="summary">{e.summary}</p>
+
+  <div class="money">
+    <div class="box ins">
+      <span class="k">Insured</span>
+      <span class="v" data-n={e.insured.n || TBD} data-r={e.insured.r || TBD}>{e.insured.n || TBD}</span>
+      <span class="note">{e.insured.note}</span>
+    </div>
+    <div class="box pub">
+      <span class="k">Government / uninsured</span>
+      <span class="v" data-n={e.public.n || TBD} data-r={e.public.r || TBD}>{e.public.n || TBD}</span>
+      <span class="note">{e.public.note}</span>
+    </div>
+  </div>
+
+  {e.history.length > 0 && (
+    <div class="history">
+      <span class="h">How this figure changed</span>
+      {e.history.map((h) => (
+        <div class={`row${h.superseded ? ' old' : ''}`}>
+          <span>{h.url ? <a href={h.url} target="_blank" rel="noopener">{h.label}</a> : h.label}</span>
+          <b data-n={h.value ? h.value.n : TBD} data-r={h.value ? h.value.r : TBD}>{h.value ? h.value.n : TBD}</b>
+        </div>
+      ))}
+      <a class="small" href="/#data">See every change on GitHub</a>
+    </div>
+  )}
+
+  {e.attribution && (
+    <p class="attr">Climate attribution: <a href={e.attribution.url} target="_blank" rel="noopener">{e.attribution.label}</a></p>
+  )}
+
+  <div class="media">
+    <div class="mh">
+      <span class="h"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="11" rx="1.5"></rect><path d="M4 5.5h5M4 8h8M4 10.5h8"></path></svg>Media scan</span>
+      <span class="count">{e.media.length} {e.media.length === 1 ? 'story' : 'stories'}</span>
+    </div>
+    {e.media.map((m) => (
+      <div class="story">
+        <div class="meta"><b>{m.outlet}</b><span>· {m.dateLabel}</span><span class={`kind ${m.kind}`}>{m.kindLabel}</span></div>
+        <a href={m.url} target="_blank" rel="noopener">{m.headline}</a>
+      </div>
+    ))}
+    {e.media_note && <span class="mnote">{e.media_note}</span>}
+  </div>
+
+  <div class="sources">
+    <span>Sources:</span>
+    {e.sources.map((s) => s.url
+      ? <a href={s.url} target="_blank" rel="noopener">{s.label}</a>
+      : <span class="pending" title="Link to be added">{s.label} (to add)</span>)}
+  </div>
+</article>
+
+<style>
+  .card { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 22px; display: flex; flex-direction: column; gap: 14px; overflow: hidden; scroll-margin-top: 16px; }
+  :global(.card.hidden) { display: none; }
+  .card:target { box-shadow: 0 0 0 3px var(--c); }
+  .photo { margin: -22px -22px 0; display: flex; flex-direction: column; }
+  .photo img { width: 100%; height: 190px; object-fit: cover; display: block; }
+  .photo figcaption { padding: 6px 22px; font-size: 11px; line-height: 1.4; color: var(--muted); background: var(--soft); border-bottom: 1px solid #E3E9E6; }
+  .band { margin: -22px -22px 0; height: 10px; background: var(--c); }
+  .top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; align-items: center; }
+  .hazard { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--c); }
+  .hazard i { width: 10px; height: 10px; border-radius: 50%; background: var(--c); }
+  .flag { font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 999px; background: var(--amber-tint); color: var(--amber-dark); }
+  h3 { font-size: 20px; line-height: 1.25; }
+  h3 a { color: inherit; text-decoration: none; } h3 a:hover { text-decoration: underline; }
+  .when { font-size: 14px; color: var(--muted); }
+  .regions { display: flex; flex-wrap: wrap; gap: 6px; }
+  .regions span { font-size: 12px; padding: 4px 8px; border-radius: 6px; background: var(--soft-2); color: var(--ink-3); }
+  .summary { margin: 0; font-size: 14px; line-height: 1.55; color: var(--ink-2); }
+  .money { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .box { border-radius: 10px; padding: 12px; display: flex; flex-direction: column; gap: 2px; }
+  .box .k { font-size: 12px; font-weight: 600; }
+  .box .v { font-family: var(--display); font-size: 20px; font-weight: 700; }
+  .box .note { font-size: 11px; }
+  .ins { background: var(--blue-tint); color: var(--blue-dark); } .ins .v { color: var(--blue); }
+  .pub { background: var(--amber-tint); color: var(--amber-dark); } .pub .v { color: var(--amber); }
+  .history { border: 1px solid var(--line); border-radius: 10px; padding: 12px; display: flex; flex-direction: column; gap: 8px; }
+  .h { font-size: 12px; font-weight: 700; color: var(--ink); display: inline-flex; align-items: center; gap: 6px; }
+  .row { display: flex; justify-content: space-between; gap: 8px; font-size: 12px; color: var(--ink-3); }
+  .row b { color: var(--ink); }
+  .row.old b { text-decoration: line-through; color: var(--muted); font-weight: 500; }
+  .small { font-size: 12px; }
+  .attr { margin: 0; font-size: 13px; color: var(--ink-3); }
+  .media { background: var(--soft); border: 1px solid #E3E9E6; border-radius: 10px; padding: 12px; display: flex; flex-direction: column; gap: 10px; }
+  .mh { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .count { font-size: 11px; color: var(--muted); }
+  .story { display: flex; flex-direction: column; gap: 3px; }
+  .story a { font-size: 13px; line-height: 1.4; font-weight: 500; }
+  .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 11px; color: var(--muted); }
+  .meta b { color: var(--ink-3); font-weight: 600; }
+  .kind { padding: 1px 6px; border-radius: 999px; font-weight: 600; }
+  .kind.at_the_time { background: var(--green-tint); color: var(--green); }
+  .kind.looking_back { background: var(--soft-2); color: var(--ink-3); }
+  .mnote { font-size: 11px; line-height: 1.45; color: var(--amber-dark); }
+  .sources { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 13px; padding-top: 10px; border-top: 1px solid var(--soft-2); color: var(--muted); margin-top: auto; }
+  .pending { color: var(--muted); font-style: italic; }
+</style>

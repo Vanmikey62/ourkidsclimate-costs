@@ -1,0 +1,17 @@
+{
+  // B.C. weather and climate disaster costs: static site served by Cloudflare Workers
+  // (static assets only), same setup as the current ourkidsclimate site.
+  // Cloudflare's build runs `npx wrangler deploy` on every push to main; the build
+  // step below validates data/events.json and runs the Astro build so ./dist exists.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "ourkidsclimate-costs",
+  "compatibility_date": "2026-10-30",
+  "build": {
+    "command": "npm run build"
+  },
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page",
+    "html_handling": "auto-trailing-slash"
+  }
+}

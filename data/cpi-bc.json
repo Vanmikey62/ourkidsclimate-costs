@@ -1,0 +1,7 @@
+{
+  "_note": "B.C. all-items Consumer Price Index, annual average. Fill from Statistics Canada Table 18-10-0005-01 (British Columbia, All-items, 2002=100). base_year is the year all figures are adjusted to (use the latest complete year). Until base_year and the years used by cost records are filled in, the site shows only dollars as reported.",
+  "source": "Statistics Canada, Table 18-10-0005-01, Consumer Price Index, annual average, British Columbia, all-items (2002=100)",
+  "source_url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1810000501",
+  "base_year": null,
+  "values": {}
+}

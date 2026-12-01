@@ -1,0 +1,95 @@
+---
+import Base from '../layouts/Base.astro';
+import { CPI } from '../lib/data.js';
+---
+<Base title="Methods, sources and corrections" description="How OurKidsClimate counts the cost of B.C. weather and climate disasters: sources, inflation, double counting, completeness and corrections." active="methods">
+<main class="wrap doc">
+  <h1>Methods, sources and corrections</h1>
+  <p class="lead">How we decide what counts as an event, where each dollar figure comes from, and how a figure gets changed.</p>
+
+  <nav class="toc" aria-label="On this page">
+    <a href="#scope">What's included</a><a href="#costs">Two kinds of cost</a><a href="#inflation">Inflation</a>
+    <a href="#completeness">Completeness</a><a href="#history">Change history</a><a href="#attribution">Climate attribution</a>
+    <a href="#media">Media scan</a><a href="#sources">Sources</a><a href="#corrections">Corrections</a><a href="#about">About</a>
+  </nav>
+
+  <section id="scope">
+    <h2>What's included</h2>
+    <p>Weather and climate disasters in British Columbia from January 2000 onward that have a recorded cost or were large enough to be listed in the Canadian Disaster Database: wildfires, floods, extreme heat, windstorms, drought, landslides, winter storms and hail. An event that crossed provincial borders is included for its B.C. impact only; where a source gives only a multi-province figure, the event card says so.</p>
+  </section>
+
+  <section id="costs">
+    <h2>Two kinds of cost, counted once</h2>
+    <ul>
+      <li><strong>Insured payouts</strong> come from Insurance Bureau of Canada releases, which cite CatIQ. CatIQ data starts in 2014 and covers events above a minimum insured loss, so smaller local events can be missing.</li>
+      <li><strong>Government and uninsured recovery</strong> covers B.C.'s Disaster Financial Assistance (DFA) and the federal Disaster Financial Assistance Arrangements (DFAA). DFAA partly reimburses the province for DFA, so adding the two would count the same money twice. Each record says which program paid it, and only one is counted.</li>
+    </ul>
+    <p>The two are shown side by side and never blended without saying so. The headline total is the sum of checked figures only.</p>
+  </section>
+
+  <section id="inflation">
+    <h2>Inflation</h2>
+    <p>Every figure is stored as reported, with the year its dollars belong to. Adjusted figures are calculated when the site is built, using {CPI.source}. A figure from year Y is multiplied by CPI(base year) ÷ CPI(Y). No adjusted figure is typed in by hand.</p>
+  </section>
+
+  <section id="completeness">
+    <h2>A blank is not a zero</h2>
+    <p>Each event carries a completeness flag:</p>
+    <ul>
+      <li><strong>Complete</strong>: insured and public figures from primary sources.</li>
+      <li><strong>Partial</strong>: one kind of cost is missing or covers only part of the event.</li>
+      <li><strong>Event only</strong>: the event is documented but no public cost figure exists.</li>
+      <li><strong>To verify</strong>: figures exist but have not yet been checked against the source. These show as “To verify” and are left out of totals.</li>
+    </ul>
+    <p>Before about 2014, B.C.-specific insured figures are patchy. The timeline shades those years.</p>
+  </section>
+
+  <section id="history">
+    <h2>Change history</h2>
+    <p>Damage figures change: a preliminary insured estimate is revised, and government payments arrive years later. We never overwrite a figure. A revision is added as a new record that points to the one it replaces, and the event card shows how the figure changed.</p>
+    <p>The data lives in a GitHub repository. Every change is proposed as a pull request, checked automatically for missing sources and formatting, and reviewed by a person before it is published. The commit history shows when each figure changed and which source it came from. <em>The repository is private during the preview; it will be opened at launch.</em></p>
+  </section>
+
+  <section id="attribution">
+    <h2>Climate attribution</h2>
+    <p>We describe these as weather and climate disasters. Whether climate change made a particular event more likely or more severe is a scientific question answered event by event. Where a peer-reviewed or recognised rapid-attribution study exists, such as for the 2021 heat dome, the event links to it.</p>
+    <p>Part of the rise in costs comes from better reporting, more homes and infrastructure in harm's way, and higher rebuilding costs. Our charts mark the years when figures were less complete.</p>
+  </section>
+
+  <section id="media">
+    <h2>Media scan</h2>
+    <p>Each event lists news coverage, tagged <strong>At the time</strong> (published while the event was happening) or <strong>Looking back</strong> (anniversary and follow-up pieces). The distinction matters: a look-back can't show what was known at the time. Coverage from before about 2010 is often only in paywalled newspaper archives, and the card says so.</p>
+  </section>
+
+  <section id="sources">
+    <h2>Sources</h2>
+    <ul>
+      <li>Canadian Disaster Database, Public Safety Canada (Open Government Licence – Canada)</li>
+      <li>Insurance Bureau of Canada news releases, citing CatIQ</li>
+      <li>B.C. Gov News and Emergency Management and Climate Readiness releases</li>
+      <li>Public Safety Canada DFAA payment reporting</li>
+      <li>{CPI.source}</li>
+    </ul>
+  </section>
+
+  <section id="corrections">
+    <h2>Corrections</h2>
+    <p>If a figure, date or link is wrong, email <a href="mailto:mdavis@ourkidsclimate.ca">mdavis@ourkidsclimate.ca</a> with the event and the source. Corrections are made as new records, so the earlier figure stays visible in the change history.</p>
+  </section>
+
+  <section id="about">
+    <h2>About this project</h2>
+    <p>OurKidsClimate is an independent B.C. project that makes climate decisions and their costs easier to follow. This tracker brings scattered public figures into one place so homeowners, local governments and journalists can see what weather and climate disasters have cost the province since 2000.</p>
+  </section>
+</main>
+<style>
+  .doc { max-width: 820px; padding-top: 40px; padding-bottom: 56px; }
+  h1 { font-size: clamp(30px, 5vw, 42px); line-height: 1.1; margin-bottom: 12px; }
+  .lead { font-size: 18px; color: var(--ink-3); margin: 0 0 24px; }
+  .toc { display: flex; flex-wrap: wrap; gap: 8px 16px; padding: 16px 20px; background: #fff; border: 1px solid var(--line); border-radius: 12px; font-size: 14px; margin-bottom: 16px; }
+  section { padding-top: 24px; scroll-margin-top: 16px; }
+  h2 { font-size: 22px; margin-bottom: 8px; }
+  p, li { font-size: 16px; line-height: 1.65; color: var(--ink-2); }
+  li { margin-bottom: 6px; }
+</style>
+</Base>

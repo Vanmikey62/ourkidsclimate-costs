@@ -1,0 +1,22 @@
+{
+  "_note": "Map regions used for filtering. Small regional districts are grouped for the simplified map; the official-boundary map will use all 27 regional districts (Statistics Canada boundary files).",
+  "regions": [
+    { "key": "northwest", "name": "Northwest", "districts": ["Stikine", "Kitimat-Stikine", "North Coast"] },
+    { "key": "northern-rockies", "name": "Northern Rockies", "districts": ["Northern Rockies"] },
+    { "key": "peace-river", "name": "Peace River", "districts": ["Peace River"] },
+    { "key": "bulkley-nechako", "name": "Bulkley-Nechako", "districts": ["Bulkley-Nechako"] },
+    { "key": "fraser-fort-george", "name": "Fraser-Fort George", "districts": ["Fraser-Fort George"] },
+    { "key": "coast", "name": "Central & South Coast", "districts": ["Central Coast", "Mount Waddington", "qathet", "Sunshine Coast"] },
+    { "key": "cariboo", "name": "Cariboo", "districts": ["Cariboo"] },
+    { "key": "squamish-lillooet", "name": "Squamish-Lillooet", "districts": ["Squamish-Lillooet"] },
+    { "key": "thompson-nicola", "name": "Thompson-Nicola", "districts": ["Thompson-Nicola"] },
+    { "key": "columbia-shuswap", "name": "Columbia Shuswap", "districts": ["Columbia Shuswap"] },
+    { "key": "central-okanagan", "name": "Central & North Okanagan", "districts": ["Central Okanagan", "North Okanagan"] },
+    { "key": "okanagan-similkameen", "name": "Okanagan-Similkameen", "districts": ["Okanagan-Similkameen"] },
+    { "key": "kootenays", "name": "Kootenays", "districts": ["Central Kootenay", "East Kootenay", "Kootenay Boundary"] },
+    { "key": "metro-vancouver", "name": "Metro Vancouver", "districts": ["Metro Vancouver"] },
+    { "key": "fraser-valley", "name": "Fraser Valley", "districts": ["Fraser Valley"] },
+    { "key": "vancouver-island", "name": "Vancouver Island", "districts": ["Alberni-Clayoquot", "Comox Valley", "Cowichan Valley", "Nanaimo", "Strathcona"] },
+    { "key": "capital", "name": "Capital", "districts": ["Capital"] }
+  ]
+}
