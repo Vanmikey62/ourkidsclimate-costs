@@ -70,3 +70,9 @@ test('money formatting', () => {
   assert.equal(formatCAD(48.53e6), '$48.5M');
   assert.equal(formatCAD(null), null);
 });
+
+test('events.json uses the standard layout (so automated pull requests show only real changes)', () => {
+  const text = readFileSync(new URL('../data/events.json', import.meta.url), 'utf8');
+  assert.equal(text, `${JSON.stringify(JSON.parse(text), null, 2)}\n`,
+    'Reformat with: node -e "const f=\'data/events.json\',fs=require(\'fs\');fs.writeFileSync(f,JSON.stringify(JSON.parse(fs.readFileSync(f,\'utf8\')),null,2)+\'\n\')"');
+});
