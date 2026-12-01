@@ -66,3 +66,7 @@ npm run build      # validates data, then builds ./dist
 ## Credits
 
 Data: Canadian Disaster Database (Public Safety Canada, Open Government Licence – Canada), Insurance Bureau of Canada / CatIQ releases, B.C. Gov News, Statistics Canada. Images: NASA (public domain) and Wikimedia Commons photographers under the licences shown on each card.
+
+## Inflation (CPI)
+
+`data/cpi-bc.json` is filled by `node scripts/update-cpi.mjs` from Statistics Canada's Web Data Service (B.C. all-items, annual Table 18-10-0005-01; monthly Table 18-10-0004-01 for a provisional current-year value). Run it each January after the new annual average is out (around Jan. 20), then commit. A figure from a year newer than the table uses the latest index value, so it never blocks publishing.

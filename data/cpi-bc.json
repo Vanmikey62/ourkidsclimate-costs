@@ -1,7 +1,39 @@
 {
-  "_note": "B.C. all-items Consumer Price Index, annual average. Fill from Statistics Canada Table 18-10-0005-01 (British Columbia, All-items, 2002=100). base_year is the year all figures are adjusted to (use the latest complete year). Until base_year and the years used by cost records are filled in, the site shows only dollars as reported.",
+  "_note": "Filled by scripts/update-cpi.mjs. Run it each January. base_year is the latest year with an official annual average; figures are shown in base-year dollars.",
   "source": "Statistics Canada, Table 18-10-0005-01, Consumer Price Index, annual average, British Columbia, all-items (2002=100)",
   "source_url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1810000501",
-  "base_year": null,
-  "values": {}
+  "base_year": 2025,
+  "updated": "2026-12-01",
+  "values": {
+    "2000": 96.1,
+    "2001": 97.7,
+    "2002": 100,
+    "2003": 102.2,
+    "2004": 104.2,
+    "2005": 106.3,
+    "2006": 108.1,
+    "2007": 110,
+    "2008": 112.3,
+    "2009": 112.3,
+    "2010": 113.8,
+    "2011": 116.5,
+    "2012": 117.8,
+    "2013": 117.7,
+    "2014": 118.9,
+    "2015": 120.2,
+    "2016": 122.4,
+    "2017": 125,
+    "2018": 128.4,
+    "2019": 131.4,
+    "2020": 132.4,
+    "2021": 136.1,
+    "2022": 145.5,
+    "2023": 151.2,
+    "2024": 155.2,
+    "2025": 158.5,
+    "2026": 162.4
+  },
+  "provisional": {
+    "2026": "Average of the January–October 2026 monthly index (Table 18-10-0004-01); replaced by the annual average when Statistics Canada publishes it."
+  }
 }

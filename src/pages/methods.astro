@@ -30,6 +30,7 @@ import { CPI } from '../lib/data.js';
   <section id="inflation">
     <h2>Inflation</h2>
     <p>Every figure is stored as reported, with the year its dollars belong to. Adjusted figures are calculated when the site is built, using {CPI.source}. A figure from year Y is multiplied by CPI(base year) ÷ CPI(Y). No adjusted figure is typed in by hand.</p>
+    <p>Figures are shown in {CPI.base_year} dollars, the latest year with an official annual average.{Object.keys(CPI.provisional || {}).length > 0 && <> For {Object.keys(CPI.provisional).join(", ")} the annual average is not out yet, so the site uses a provisional value: {Object.values(CPI.provisional).join(" ")}</>} A figure from a year newer than the table is shown as reported until its index is published.</p>
   </section>
 
   <section id="completeness">
