@@ -180,6 +180,8 @@ data.updated = today;
 const newText = `${JSON.stringify(data, null, 2)}\n`;
 
 // Pull request text
+// The review token makes the Approve / Decline links in the email work only for this pull request.
+const reviewToken = Array.from({ length: 32 }, () => Math.floor(Math.random() * 16).toString(16)).join('');
 const costRow = (c) => `| ${c.type === 'insured' ? 'Insured' : 'Government / uninsured'} | ${c.amount_cad == null ? 'To verify' : money(c.amount_cad) + ` (${c.dollar_year} dollars)`} | ${c.status}${c.supersedes ? `, replaces ${c.supersedes}` : ''}${c.in_total ? '' : ', not counted in totals'} | ${c.source_url ? `[${esc(c.source_org || 'source')}](${c.source_url})` : '—'} | ${esc(c.note || '')} |`;
 const sections = done.map((d, n) => {
   const e = d.event;
@@ -201,12 +203,13 @@ const sections = done.map((d, n) => {
 const body = [
   `Proposed by the weekly watcher (n8n workflow OKC-20) on ${today}. Nothing here is live until you merge.`,
   '',
-  '**How to review:** open each source link and check the figures against it. To fix something, edit `data/events.json` on this branch (Files changed → ⋯ → Edit file). To reject everything, close this pull request. The "Check data and build" check must pass before merging. New events show a hazard illustration until a free-to-use picture is added.',
+  '**How to review:** use the Approve or Decline button in the OKC-20 email. Decline opens a page where you can edit or reject each change; only what you keep is published. Please do not merge this pull request on GitHub: the review page publishes the changes and closes it. New events show a hazard illustration until a free-to-use picture is added.',
   '',
   ...sections,
   skipped.length ? ['## Leads looked at but not added', ...skipped.map((s) => `- ${esc(s.label)}: ${esc(s.reason)}`), ''].join('\n') : '',
   problems.length ? ['## Problems', ...problems.map((p) => `- ${esc(p)}`), ''].join('\n') : '',
   `<!-- okc20-seen ${JSON.stringify([...new Set(seenLinks)])} -->`,
+  `<!-- okc20-token ${reviewToken} -->`,
 ].join('\n');
 
 const counts = { new: done.filter((d) => d.kind === 'New event').length, upd: done.filter((d) => d.kind !== 'New event').length };
@@ -219,6 +222,7 @@ return [{
     branch: `okc-20/${now.toFormat('yyyy-MM-dd-HHmm')}`,
     title,
     body,
+    reviewToken,
     commitMessage: `${title} [OKC-20]`,
     emailLines: done.map((d) => `${d.kind}: ${d.event.title} (${d.event.when})${d.costs.filter((c) => c.amount_cad != null).map((c) => ` · ${c.type} ${money(c.amount_cad)}`).join('')}`),
     skipped,

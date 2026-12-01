@@ -5,6 +5,9 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import { HAZARDS } from '../src/lib/core.js';
+import { N8N, REVIEW_PATH } from './build-okc-21.mjs';
+
+const REVIEW_URL = `${N8N}/webhook/${REVIEW_PATH}`;
 
 const here = dirname(fileURLToPath(import.meta.url));
 const src = (f) => readFileSync(join(here, 'okc-20', f), 'utf8');
@@ -139,9 +142,9 @@ const nodes = [
   gh('g7', 'Open pull request', [4180, -320], 'POST', `${GH}/pulls`,
     "={{ JSON.stringify({ title: $('Build changes').first().json.title, head: $('Build changes').first().json.branch, base: 'main', body: $('Build changes').first().json.body }) }}"),
   { id: 'm1', name: 'Email reviewer', type: 'n8n-nodes-base.gmail', typeVersion: 2.2, position: [4400, -320], webhookId: 'okc20-review', onError: 'continueErrorOutput',
-    parameters: { resource: 'message', operation: 'send', sendTo: REVIEWER, emailType: 'text',
+    parameters: { resource: 'message', operation: 'send', sendTo: REVIEWER, emailType: 'html',
       subject: "=OKC-20: {{ $('Build changes').first().json.title }}",
-      message: expr("={{ 'The weekly watcher proposed these changes to the B.C. disaster cost tracker:\\n\\n' + $('Build changes').first().json.emailLines.map(l => '- ' + l).join('\\n') + ($('Build changes').first().json.skipped.length ? '\\n\\nLooked at but not added: ' + $('Build changes').first().json.skipped.map(s => s.label).join('; ') : '') + '\\n\\nReview the sources, then merge or close the pull request:\\n' + $json.html_url + '\\n\\nNothing is published until you merge it.' }}"),
+      message: expr(`={{ (() => { const b = $('Build changes').first().json; const e = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;'); const link = '${REVIEW_URL}?pr=' + $json.number + '&t=' + b.reviewToken; const btn = (href, text, bg) => '<a href="' + href + '" style="display:inline-block;padding:12px 22px;margin:0 8px 8px 0;border-radius:8px;background:' + bg + ';color:#fff;font-weight:bold;text-decoration:none">' + text + '</a>'; return '<p>The weekly watcher proposed these changes to the B.C. disaster cost tracker:</p><ul>' + b.emailLines.map(l => '<li>' + e(l) + '</li>').join('') + '</ul>' + (b.skipped.length ? '<p style="color:#5B6B63">Looked at but not added: ' + e(b.skipped.map(s => s.label).join('; ')) + '</p>' : '') + '<p>' + btn(link + '&mode=approve', 'Approve', '#1E6B45') + btn(link, 'Decline / edit', '#A12C2C') + '</p><p style="color:#5B6B63">Approve opens a page with one button to publish everything as proposed. Decline / edit lists each change so you can fix it or reject it. Nothing is published until you press a button on that page. Sources and notes: <a href="' + $json.html_url + '">pull request #' + $json.number + '</a>.</p>'; })() }}`),
       options: { appendAttribution: false } },
     credentials: gmailCred },
   { id: 'e1', name: 'Collect errors', type: 'n8n-nodes-base.aggregate', typeVersion: 1, position: [3080, 400],
