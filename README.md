@@ -15,7 +15,9 @@ This site will replace the current ourkidsclimate.ca (repo `Vanmikey62/ourkidscl
 | Downloads | `/data/events.csv`, `/data/costs.csv`, `/data/events.json` | built from the same data at build time |
 | Hosting | Cloudflare Workers (static assets), rebuilt on every push to `main` | `wrangler.jsonc` |
 
-Later phases (not built yet): n8n + Claude pipeline that opens pull requests with proposed new events and revised figures; official regional-district map; "Ask the data" Worker.
+**Weekly watcher (n8n OKC-20):** every Monday it scans the news, has Claude research anything new, and opens a pull request with proposed new events and revised figures for review. See `n8n/README.md`.
+
+Later phases (not built yet): official regional-district map; "Ask the data" Worker.
 
 ## Editing the data
 
