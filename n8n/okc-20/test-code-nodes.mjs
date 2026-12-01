@@ -76,7 +76,7 @@ const research = [
     { type: 'public', program: 'Federal DFAA', amount_cad: 5000000000, dollar_year: 2021, status: 'preliminary', as_of: '2026-12-01', source_org: 'Public Safety Canada', source_url: 'https://www.publicsafety.gc.ca/example', supersedes: 'public-1', in_total: true, note: 'Federal share of the payment, reported in a release that also covers several other events in other provinces' },
     { type: 'insured', amount_cad: 999, dollar_year: 2021, status: 'final', as_of: null, source_org: 'IBC', source_url: null, supersedes: null },
   ], add_media: [{ outlet: 'CBC News', date: '2026-12', kind: 'looking_back', url: 'https://www.cbc.ca/news/x', headline: 'Five years on' }], add_sources: [{ label: 'IBC release', url: 'https://www.ibc.ca/news-insights/news/example' }], review_notes: ['Check the federal share.'], confidence: 'medium' }),
-  reply({ action: 'new_event', event_id: null, new_event: { id: '2026-08-bald-range-wildfire', title: 'Bald Range wildfire', hazard: 'wildfire', start: '2026-08', end: '2026-09', when: 'August – September 2026', regions: ['central-okanagan', 'atlantis'], places: ['West Kelowna'], completeness: 'partial', summary: 'A wildfire destroyed homes near West Kelowna.', sources: [{ label: 'IBC release', url: 'https://www.ibc.ca/news-insights/news/bald-range' }], attribution: null },
+  reply({ action: 'new_event', event_id: null, new_event: { id: '2026-07-test-creek-wildfire', title: 'Test Creek wildfire', hazard: 'wildfire', start: '2026-07', end: '2026-08', when: 'July – August 2026', regions: ['central-okanagan', 'atlantis'], places: ['West Kelowna'], completeness: 'partial', summary: 'A wildfire destroyed homes near West Kelowna.', sources: [{ label: 'IBC release', url: 'https://www.ibc.ca/news-insights/news/bald-range' }], attribution: null },
     add_costs: [{ type: 'insured', program: 'IBC / CatIQ', amount_cad: 300000000, dollar_year: 2026, status: 'preliminary', as_of: '2026-11-30', source_org: 'Insurance Bureau of Canada', source_url: 'https://www.ibc.ca/news-insights/news/bald-range', supersedes: null, in_total: true, note: 'More than $300 million' }],
     add_media: [{ outlet: 'Castanet', date: '2026-11', kind: 'at_the_time', url: 'https://news.google.com/rss/articles/AAA', headline: 'google link is dropped' }, { outlet: 'Castanet', date: '2026-11', kind: 'at_the_time', url: 'https://www.castanet.net/news/x', headline: 'Bald Range wildfire leads to $300M-plus in insured damage' }], review_notes: [], confidence: 'high' }),
   reply({ action: 'skip', skip_reason: 'Anniversary piece only.' }),
@@ -94,7 +94,7 @@ assert.equal(ar.costs.find((c) => c.supersedes === 'public-1').id, 'public-2');
 assert.equal(ar.costs.find((c) => c.supersedes === 'public-1').note, null, 'long card note removed');
 assert.equal(ar.costs.filter((c) => c.type === 'insured').length, 2, 'sourceless figure dropped (placeholder not stacked)');
 assert.equal(ar.sources.find((s) => s.label === 'IBC release').url, 'https://www.ibc.ca/news-insights/news/example', 'placeholder link filled');
-const nb = after.events.find((e) => e.id === '2026-08-bald-range-wildfire');
+const nb = after.events.find((e) => e.id === '2026-07-test-creek-wildfire');
 assert.deepEqual(nb.regions, ['central-okanagan'], 'unknown region dropped');
 assert.equal(nb.media.length, 1, 'Google News link dropped');
 assert.ok(nb.costs.some((c) => c.type === 'public' && c.status === 'to_verify'), 'public placeholder added');
