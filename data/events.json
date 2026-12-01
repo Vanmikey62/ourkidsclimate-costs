@@ -1,6 +1,6 @@
 {
   "_note": "Source of truth for the site. One object per event. Cost figures are never overwritten: add a new cost record and set its 'supersedes' to the id it replaces. amount_cad stays null until the figure is checked against its source. See data/README.md.",
-  "updated": "2026-12-01",
+  "updated": "2026-11-30",
   "events": [
     {
       "id": "2023-08-okanagan-shuswap-wildfires",
@@ -732,70 +732,6 @@
           "kind": "looking_back",
           "url": "https://www.castanet.net/news/Summerland/637569/First-phase-of-Bald-Range-wildfire-recovery-funds-earmarked-for-uninsured-or-underinsured-total-home-losses",
           "headline": "First phase of Bald Range wildfire recovery funds earmarked for uninsured or underinsured total home losses"
-        }
-      ]
-    },
-    {
-      "id": "2026-07-test-creek-wildfire",
-      "title": "TEST Test Creek fire (edited)",
-      "hazard": "wildfire",
-      "start": "2026-07",
-      "end": "2026-08",
-      "when": "July – August 2026",
-      "regions": [
-        "central-okanagan"
-      ],
-      "places": [
-        "West Kelowna"
-      ],
-      "completeness": "partial",
-      "summary": "TEST event for the OKC-21 review pages. Not real.",
-      "costs": [
-        {
-          "id": "insured-1",
-          "type": "insured",
-          "program": "IBC / CatIQ",
-          "amount_cad": 300000000,
-          "dollar_year": 2026,
-          "status": "preliminary",
-          "as_of": "2026-11-30",
-          "source_org": "Insurance Bureau of Canada",
-          "source_url": "https://www.ibc.ca/test",
-          "supersedes": null,
-          "in_total": true,
-          "note": "Test figure"
-        },
-        {
-          "id": "public-1",
-          "type": "public",
-          "program": null,
-          "amount_cad": null,
-          "dollar_year": 2026,
-          "status": "to_verify",
-          "as_of": null,
-          "source_org": null,
-          "source_url": null,
-          "supersedes": null,
-          "in_total": true,
-          "note": "No figure found yet"
-        }
-      ],
-      "sources": [
-        {
-          "label": "IBC test release",
-          "url": "https://www.ibc.ca/test"
-        }
-      ],
-      "attribution": null,
-      "image": null,
-      "media_note": null,
-      "media": [
-        {
-          "outlet": "Test News",
-          "date": "2026-08",
-          "kind": "at_the_time",
-          "url": "https://example.org/test-story",
-          "headline": "Test story"
         }
       ]
     }
