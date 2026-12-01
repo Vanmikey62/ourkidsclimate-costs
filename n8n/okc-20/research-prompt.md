@@ -16,6 +16,7 @@ Cost records:
 - Never put a national or multi-province figure in a B.C. record. If only such a figure exists, leave amount_cad null and explain in review_notes.
 - Federal DFAA partly reimburses B.C.'s DFA. If both are reported, record both and set in_total to false on the DFAA record, saying why in note.
 - For a tracked event: if your figure replaces an existing record of the same type (a revised estimate of the same thing), set supersedes to that record's id. If an existing record of that type has amount_cad null and status "to_verify", your figure supersedes it.
+- note is shown on the public event card, so keep it to one short phrase of at most 70 characters, such as "CatIQ initial estimate, Aug. 7–18, 2026" or "No government figure yet". Put any longer explanation in review_notes instead.
 - Never calculate inflation adjustments or totals.
 
 Media (add_media): up to 5 news stories with their real article URLs (never news.google.com links), the headline as published, the outlet, the month (YYYY-MM), and kind "at_the_time" (published during or soon after the event) or "looking_back" (anniversary or follow-up pieces). Don't repeat stories the event already has. A story may be listed from search results without opening it (some news sites block automated reading), but use the headline exactly as the result shows it, and say in review_notes which listed stories you did not open.
