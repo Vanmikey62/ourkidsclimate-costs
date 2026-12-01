@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { validate, activeCosts, eventTotals, cpiReady, toReal, formatCAD } from '../src/lib/core.js';
+import { validate, activeCosts, eventTotals, hazardTotals, cpiReady, toReal, formatCAD } from '../src/lib/core.js';
 
 const regions = JSON.parse(readFileSync(new URL('../data/regions.json', import.meta.url), 'utf8'));
 const cpi = { base_year: 2025, values: { 2021: 140, 2025: 168 } }; // made-up index values for the test
@@ -82,4 +82,12 @@ test('events.json uses the standard layout (so automated pull requests show only
   const text = readFileSync(new URL('../data/events.json', import.meta.url), 'utf8');
   assert.equal(text, `${JSON.stringify(JSON.parse(text), null, 2)}\n`,
     'Reformat with: node -e "const f=\'data/events.json\',fs=require(\'fs\');fs.writeFileSync(f,JSON.stringify(JSON.parse(fs.readFileSync(f,\'utf8\')),null,2)+\'\n\')"');
+});
+
+test('a cost record can carry its own hazard; totals split by hazard', () => {
+  const e = { ...event([rec({ id: 'i1', type: 'insured', amount_cad: 100e6, status: 'final' }), rec({ id: 'p1', type: 'public', amount_cad: 40e6, status: 'final', hazard: 'wildfire' })]), hazard: 'extreme_heat' };
+  const h = hazardTotals(e, cpi);
+  assert.equal(h.extreme_heat.nominal, 100e6);
+  assert.equal(h.wildfire.nominal, 40e6);
+  assert.ok(validate({ updated: '2026-12-01', events: [{ ...e, costs: [rec({ id: 'x1', type: 'insured', hazard: 'meteor' })] }] }, regions, cpi).some((m) => m.includes('hazard must be')));
 });

@@ -42,6 +42,7 @@ function addCosts(event, list, notes) {
       in_total: c.in_total !== false,
       note: str(c.note),
     };
+    if (HAZARDS.includes(c.hazard) && c.hazard !== event.hazard) rec.hazard = c.hazard;
     if (rec.note && rec.note.length > 80) { notes.push(`Card note for the ${c.type} cost was too long and was moved here: ${rec.note}`); rec.note = null; }
     if (c.supersedes && !rec.supersedes) notes.push(`Ignored "supersedes: ${c.supersedes}" on a ${c.type} record (no such ${c.type} record).`);
     if (rec.amount_cad != null && (!rec.source_url || !rec.as_of || !rec.source_org)) {

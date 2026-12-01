@@ -86,6 +86,19 @@ export function eventTotals(event, cpi) {
   return out;
 }
 
+/**
+ * Totals split by hazard. A cost record may name its own hazard (for example the Lytton
+ * fire's costs inside the 2021 heat dome event); otherwise it takes the event's.
+ */
+export function hazardTotals(event, cpi) {
+  const keys = [...new Set(event.costs.map((c) => c.hazard || event.hazard))];
+  return Object.fromEntries(keys.map((h) => {
+    const t = eventTotals({ ...event, costs: event.costs.filter((c) => (c.hazard || event.hazard) === h) }, cpi);
+    const sum = (k) => (t.insured[k] == null && t.public[k] == null ? null : (t.insured[k] || 0) + (t.public[k] || 0));
+    return [h, { nominal: sum('nominal'), real: sum('real') }];
+  }));
+}
+
 /** "$1.2B", "$675M", "$48.5M", "$850K". */
 export function formatCAD(n) {
   if (n == null) return null;
@@ -141,6 +154,7 @@ export function validate(data, regionsFile, cpi) {
       if (costIds.has(c.id)) err(`${cat}: duplicate id`);
       costIds.add(c.id);
       if (!COST_TYPES[c.type]) err(`${cat}: type must be insured or public`);
+      if (c.hazard != null && !HAZARDS[c.hazard]) err(`${cat}: hazard must be one of ${Object.keys(HAZARDS).join(', ')} (or left out to use the event's)`);
       if (!COST_STATUS[c.status]) err(`${cat}: status must be one of ${Object.keys(COST_STATUS).join(', ')}`);
       if (!Number.isInteger(c.dollar_year)) err(`${cat}: dollar_year must be a year`);
       if (c.amount_cad != null) {

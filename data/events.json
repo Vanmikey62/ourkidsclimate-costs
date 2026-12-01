@@ -322,6 +322,7 @@
         {
           "id": "insured-1",
           "type": "insured",
+          "hazard": "wildfire",
           "program": "IBC / CatIQ",
           "amount_cad": null,
           "dollar_year": 2021,
@@ -336,6 +337,7 @@
         {
           "id": "insured-2",
           "type": "insured",
+          "hazard": "wildfire",
           "program": "IBC / CatIQ",
           "amount_cad": 102000000,
           "dollar_year": 2021,
@@ -350,6 +352,7 @@
         {
           "id": "public-1",
           "type": "public",
+          "hazard": "wildfire",
           "program": "Lytton rebuild funding",
           "amount_cad": null,
           "dollar_year": 2021,
@@ -364,6 +367,7 @@
         {
           "id": "public-2",
           "type": "public",
+          "hazard": "wildfire",
           "program": "B.C. Lytton recovery",
           "amount_cad": 21000000,
           "dollar_year": 2022,
@@ -378,6 +382,7 @@
         {
           "id": "public-3",
           "type": "public",
+          "hazard": "wildfire",
           "program": "B.C. Lytton recovery",
           "amount_cad": 18400000,
           "dollar_year": 2021,
@@ -392,6 +397,7 @@
         {
           "id": "public-4",
           "type": "public",
+          "hazard": "wildfire",
           "program": "B.C. Lytton recovery",
           "amount_cad": 9300000,
           "dollar_year": 2021,
@@ -406,6 +412,7 @@
         {
           "id": "public-5",
           "type": "public",
+          "hazard": "wildfire",
           "program": "Federal Lytton rebuild",
           "amount_cad": 77000000,
           "dollar_year": 2022,
