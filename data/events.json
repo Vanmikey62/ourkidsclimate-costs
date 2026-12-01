@@ -631,6 +631,210 @@
           "headline": "Kelowna residents relive stories of Okanagan Mountain Park fire on its 20th anniversary"
         }
       ]
+    },
+    {
+      "id": "2026-08-bald-range-wildfire",
+      "title": "Bald Range wildfire",
+      "hazard": "wildfire",
+      "start": "2026-08",
+      "end": "2026-10",
+      "when": "August – October 2026",
+      "regions": [
+        "okanagan-similkameen"
+      ],
+      "places": [
+        "Summerland",
+        "Faulder",
+        "Meadow Valley",
+        "Garnett Valley"
+      ],
+      "completeness": "partial",
+      "summary": "The Bald Range wildfire started west of Summerland on August 7, 2026, and grew to more than 10,000 hectares by the next afternoon. It burned about 25,000 hectares, put more than 5,000 addresses under evacuation orders and destroyed about 150 homes in Faulder, Meadow Valley and Summerland.",
+      "costs": [
+        {
+          "id": "insured-1",
+          "type": "insured",
+          "program": "CatIQ",
+          "amount_cad": 313000000,
+          "dollar_year": 2026,
+          "status": "preliminary",
+          "as_of": "2026-09-15",
+          "source_org": "CatIQ (Catastrophe Indices and Quantification Inc.)",
+          "source_url": "https://public.catiq.com/2026/09/15/cad-313m-catiq-discloses-initial-loss-estimate-for-bald-range-fire/",
+          "supersedes": null,
+          "in_total": true,
+          "note": "CatIQ's first industry loss estimate, taken three weeks after the event (August 7–18, 2026). It covers commercial and residential property and vehicle claims, including additional loss adjustment expenses. The Castanet headline says IBC put its initial estimate at 'over $300 million'. The IBC release was not found."
+        },
+        {
+          "id": "public-1",
+          "type": "public",
+          "program": "B.C. DFA",
+          "amount_cad": null,
+          "dollar_year": 2026,
+          "status": "to_verify",
+          "as_of": null,
+          "source_org": null,
+          "source_url": null,
+          "supersedes": null,
+          "in_total": true,
+          "note": "No public recovery or DFA spending figure was found. News coverage says many owners had little or no insurance and are turning to grants from the South Okanagan Similkameen Wildfire Response Fund, which is a donation fund and not government spending."
+        }
+      ],
+      "sources": [
+        {
+          "label": "CatIQ: CAD 313M – CatIQ Discloses Initial Loss Estimate For Bald Range Fire (2026-09-15)",
+          "url": "https://public.catiq.com/2026/09/15/cad-313m-catiq-discloses-initial-loss-estimate-for-bald-range-fire/"
+        }
+      ],
+      "attribution": null,
+      "image": null,
+      "media_note": null,
+      "media": [
+        {
+          "outlet": "CBS News",
+          "date": "2026-08",
+          "kind": "at_the_time",
+          "url": "https://www.cbsnews.com/news/bald-range-wildfire-canada-british-columbia/",
+          "headline": "Fast-moving wildfire in western Canada forces more than 20,000 people to evacuate, killing at least 1"
+        },
+        {
+          "outlet": "CBC News",
+          "date": "2026-08",
+          "kind": "at_the_time",
+          "url": "https://www.cbc.ca/news/canada/british-columbia/bc-wildfire-sunday-august-9-9.7300881",
+          "headline": "What you need to know about B.C. wildfires on Aug. 9"
+        },
+        {
+          "outlet": "Revelstoke Review",
+          "date": "2026-08",
+          "kind": "at_the_time",
+          "url": "https://revelstokereview.com/2026/08/10/bald-range-wildfire-west-of-summerland-grows-to-over-15000-hectares/",
+          "headline": "Challenging overnight fire behaviour expected on Bald Range blaze in Summerland"
+        },
+        {
+          "outlet": "Castanet",
+          "date": "2026-11",
+          "kind": "looking_back",
+          "url": "https://www.castanet.net/news/Penticton/639561/Bald-Range-wildfire-leads-to-300M-plus-in-insured-damage-uninsured-turn-to-grants",
+          "headline": "Bald Range wildfire leads to $300M-plus in insured damage; uninsured turn to grants"
+        },
+        {
+          "outlet": "Castanet",
+          "date": "2026-11",
+          "kind": "looking_back",
+          "url": "https://www.castanet.net/news/Summerland/637569/First-phase-of-Bald-Range-wildfire-recovery-funds-earmarked-for-uninsured-or-underinsured-total-home-losses",
+          "headline": "First phase of Bald Range wildfire recovery funds earmarked for uninsured or underinsured total home losses"
+        }
+      ]
+    },
+    {
+      "id": "2026-11-south-coast-coastal-flooding",
+      "title": "South Coast coastal flooding",
+      "hazard": "flood",
+      "start": "2026-11",
+      "end": null,
+      "when": "November 2026",
+      "regions": [
+        "vancouver-island",
+        "squamish-lillooet",
+        "capital"
+      ],
+      "places": [
+        "Black Creek",
+        "Courtenay",
+        "Cedar",
+        "Snuneymuxw First Nation",
+        "Nanaimo",
+        "Parksville",
+        "Tofino",
+        "Ucluelet",
+        "Tla-o-qui-aht First Nation",
+        "Port Alberni",
+        "Squamish",
+        "Colwood"
+      ],
+      "completeness": "to_verify",
+      "summary": "From Nov. 23 to 26, 2026, storms brought heavy rain, strong wind and very high king tides to B.C.'s South Coast. Floods forced people from homes on Vancouver Island, the Comox Valley and Squamish declared local emergencies, and a riverbank at Black Creek fell into the Oyster River.",
+      "costs": [
+        {
+          "id": "insured-1",
+          "type": "insured",
+          "program": "IBC / CatIQ",
+          "amount_cad": null,
+          "dollar_year": 2026,
+          "status": "to_verify",
+          "as_of": null,
+          "source_org": "Insurance Bureau of Canada",
+          "source_url": null,
+          "supersedes": null,
+          "in_total": true,
+          "note": "No IBC or CatIQ insured-loss estimate found for this event as of 2026-11-30."
+        },
+        {
+          "id": "public-1",
+          "type": "public",
+          "program": "B.C. DFA",
+          "amount_cad": null,
+          "dollar_year": 2026,
+          "status": "to_verify",
+          "as_of": null,
+          "source_org": "Province of British Columbia",
+          "source_url": null,
+          "supersedes": null,
+          "in_total": true,
+          "note": "B.C. had not announced Disaster Financial Assistance for this event as of 2026-11-30. Culture Alberta reported that the province listed no approved DFA events."
+        }
+      ],
+      "sources": [
+        {
+          "label": "B.C. Gov News: Wind, flooding expected in coastal areas and on South Coast highways (Nov. 24, 2026)",
+          "url": "https://news.gov.bc.ca/releases/2026MOTI0108-001144"
+        },
+        {
+          "label": "Comox Valley Regional District: State of Local Emergency cancelled as Comox Valley transitions to flood recovery",
+          "url": "https://www.comoxvalleyrd.ca/connect/news/state-local-emergency-cancelled-comox-valley-transitions-flood-recovery"
+        }
+      ],
+      "attribution": null,
+      "image": null,
+      "media_note": null,
+      "media": [
+        {
+          "outlet": "Culture Alberta",
+          "date": "2026-11",
+          "kind": "at_the_time",
+          "url": "https://www.culturealberta.com/articles/bc-braces-for-more-coastal-flooding-after-family-loses-50-by-50-foot-chunk-of-backyard-to-river",
+          "headline": "B.C. Braces for More Coastal Flooding After Family Loses 50-by-50-Foot Chunk of Backyard to River"
+        },
+        {
+          "outlet": "Insurance Business",
+          "date": "2026-11",
+          "kind": "at_the_time",
+          "url": "https://www.insurancebusinessmag.com/ca/news/catastrophe/b-c--coastal-floods-test-the-limits-of-property-coverage-598761.aspx",
+          "headline": "B.C. coastal floods test the limits of property coverage"
+        },
+        {
+          "outlet": "CTV News",
+          "date": "2026-11",
+          "kind": "at_the_time",
+          "url": "https://www.cp24.com/news/canada/2026/11/26/a-perfect-storm-king-tides-heavy-rain-bring-massive-floods-to-bc-coast/",
+          "headline": "A perfect storm: Dozens of homes forced to evacuate as massive floods hit B.C. coast"
+        },
+        {
+          "outlet": "The Canadian Press (CTV News Vancouver)",
+          "date": "2026-11",
+          "kind": "at_the_time",
+          "url": "https://www.ctvnews.ca/vancouver/article/weather-station-records-469-millimetres-of-rain-in-latest-bc-soaking/",
+          "headline": "Flood warning, evacuation orders and alerts issued over flooding on Vancouver Island"
+        },
+        {
+          "outlet": "CBC News",
+          "date": "2026-11",
+          "kind": "at_the_time",
+          "url": "https://www.cbc.ca/news/canada/british-columbia/weather-rain-wind-flood-nov-24-2026-9.7433846",
+          "headline": "Coastal flooding possible as rain, wind, king tides converge on B.C.: Environment Canada"
+        }
+      ]
     }
   ]
 }
