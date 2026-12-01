@@ -73,7 +73,7 @@ console.log(`Pick leads: ${leads.length} leads`);
 const reply = (obj) => ({ stop_reason: 'end_turn', usage: { server_tool_use: { web_search_requests: 3 } }, content: [{ type: 'text', text: 'Here you go:\n' }, { type: 'text', text: JSON.stringify(obj) }] });
 const research = [
   reply({ action: 'update_event', event_id: '2021-11-atmospheric-river', add_costs: [
-    { type: 'public', program: 'Federal DFAA', amount_cad: 5000000000, dollar_year: 2021, status: 'preliminary', as_of: '2026-12-01', source_org: 'Public Safety Canada', source_url: 'https://www.publicsafety.gc.ca/example', supersedes: 'public-1', in_total: true, note: 'Federal share' },
+    { type: 'public', program: 'Federal DFAA', amount_cad: 5000000000, dollar_year: 2021, status: 'preliminary', as_of: '2026-12-01', source_org: 'Public Safety Canada', source_url: 'https://www.publicsafety.gc.ca/example', supersedes: 'public-1', in_total: true, note: 'Federal share of the payment, reported in a release that also covers several other events in other provinces' },
     { type: 'insured', amount_cad: 999, dollar_year: 2021, status: 'final', as_of: null, source_org: 'IBC', source_url: null, supersedes: null },
   ], add_media: [{ outlet: 'CBC News', date: '2026-12', kind: 'looking_back', url: 'https://www.cbc.ca/news/x', headline: 'Five years on' }], add_sources: [{ label: 'IBC release', url: 'https://www.ibc.ca/news-insights/news/example' }], review_notes: ['Check the federal share.'], confidence: 'medium' }),
   reply({ action: 'new_event', event_id: null, new_event: { id: '2026-08-bald-range-wildfire', title: 'Bald Range wildfire', hazard: 'wildfire', start: '2026-08', end: '2026-09', when: 'August – September 2026', regions: ['central-okanagan', 'atlantis'], places: ['West Kelowna'], completeness: 'partial', summary: 'A wildfire destroyed homes near West Kelowna.', sources: [{ label: 'IBC release', url: 'https://www.ibc.ca/news-insights/news/bald-range' }], attribution: null },
@@ -91,6 +91,7 @@ assert.deepEqual(errs, [], `validator errors:\n${errs.join('\n')}`);
 const ar = after.events.find((e) => e.id === '2021-11-atmospheric-river');
 assert.equal(ar.costs.filter((c) => c.type === 'public').length, 2, 'revision added, original kept');
 assert.equal(ar.costs.find((c) => c.supersedes === 'public-1').id, 'public-2');
+assert.equal(ar.costs.find((c) => c.supersedes === 'public-1').note, null, 'long card note removed');
 assert.equal(ar.costs.filter((c) => c.type === 'insured').length, 2, 'sourceless figure dropped (placeholder not stacked)');
 assert.equal(ar.sources.find((s) => s.label === 'IBC release').url, 'https://www.ibc.ca/news-insights/news/example', 'placeholder link filled');
 const nb = after.events.find((e) => e.id === '2026-08-bald-range-wildfire');
@@ -98,6 +99,7 @@ assert.deepEqual(nb.regions, ['central-okanagan'], 'unknown region dropped');
 assert.equal(nb.media.length, 1, 'Google News link dropped');
 assert.ok(nb.costs.some((c) => c.type === 'public' && c.status === 'to_verify'), 'public placeholder added');
 assert.equal(after.updated, '2026-12-07');
+assert.ok(b.body.includes('was too long and was moved here'));
 assert.ok(b.body.includes('okc20-seen') && b.body.includes('Leads looked at but not added'));
 assert.ok(b.newText.endsWith('}\n'));
 // Only the intended lines change.
