@@ -78,7 +78,7 @@ const research = [
   ], add_media: [{ outlet: 'CBC News', date: '2026-12', kind: 'looking_back', url: 'https://www.cbc.ca/news/x', headline: 'Five years on' }], add_sources: [{ label: 'IBC release', url: 'https://www.ibc.ca/news-insights/news/example' }], review_notes: ['Check the federal share.'], confidence: 'medium' }),
   reply({ action: 'new_event', event_id: null, new_event: { id: '2026-07-test-creek-wildfire', title: 'Test Creek wildfire', hazard: 'wildfire', start: '2026-07', end: '2026-08', when: 'July – August 2026', regions: ['central-okanagan', 'atlantis'], places: ['West Kelowna'], completeness: 'partial', summary: 'A wildfire destroyed homes near West Kelowna.', sources: [{ label: 'IBC release', url: 'https://www.ibc.ca/news-insights/news/bald-range' }], attribution: null },
     add_costs: [{ type: 'insured', program: 'IBC / CatIQ', amount_cad: 300000000, dollar_year: 2026, status: 'preliminary', as_of: '2026-11-30', source_org: 'Insurance Bureau of Canada', source_url: 'https://www.ibc.ca/news-insights/news/bald-range', supersedes: null, in_total: true, note: 'More than $300 million' }],
-    add_media: [{ outlet: 'Castanet', date: '2026-11', kind: 'at_the_time', url: 'https://news.google.com/rss/articles/AAA', headline: 'google link is dropped' }, { outlet: 'Castanet', date: '2026-11', kind: 'at_the_time', url: 'https://www.castanet.net/news/x', headline: 'Bald Range wildfire leads to $300M-plus in insured damage' }], review_notes: [], confidence: 'high' }),
+    add_media: [{ outlet: 'Castanet', date: '2026-11', kind: 'at_the_time', url: 'https://news.google.com/rss/articles/AAA', headline: 'google link is dropped' }, { outlet: 'Castanet', date: '2026-11', kind: 'at_the_time', url: 'https://www.castanet.net/news/x', headline: 'Bald Range wildfire leads to $300M-plus in insured damage' }], image_candidate: 'https://commons.wikimedia.org/wiki/File:Test_Creek_fire.jpg', review_notes: [], confidence: 'high' }),
   reply({ action: 'skip', skip_reason: 'Anniversary piece only.' }),
 ];
 outputs['Pick leads'] = leads;
@@ -100,6 +100,10 @@ assert.equal(nb.media.length, 1, 'Google News link dropped');
 assert.ok(nb.costs.some((c) => c.type === 'public' && c.status === 'to_verify'), 'public placeholder added');
 assert.equal(after.updated, '2026-12-07');
 assert.ok(b.body.includes('was too long and was moved here'));
+assert.equal(nb.image, null, 'picture is suggested, not added');
+assert.ok(b.body.includes('**Suggested picture:** [Wikimedia Commons file](https://commons.wikimedia.org/wiki/File:Test_Creek_fire.jpg)'));
+assert.ok(b.body.includes('npm run add-image -- 2026-07-test-creek-wildfire'));
+assert.ok(!b.body.includes('Suggested picture:** [Wikimedia Commons file](undefined'));
 assert.ok(b.body.includes('okc20-seen') && b.body.includes('Leads looked at but not added'));
 assert.ok(b.newText.endsWith('}\n'));
 // Only the intended lines change.

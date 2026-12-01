@@ -687,7 +687,15 @@
         }
       ],
       "attribution": null,
-      "image": null,
+      "image": {
+        "file": "/img/events/2026-08-bald-range-wildfire.jpg",
+        "position": "center 45%",
+        "alt": "Satellite view of wildfire smoke streaming across southern B.C. interior valleys east of Vancouver, August 11, 2026",
+        "credit": "Wildfire smoke over southern B.C., 11 Aug 2026. Contains modified Copernicus Sentinel data (2026), processed by ESA",
+        "licence": "Attribution required (ESA / Copernicus)",
+        "licence_url": null,
+        "source_url": "https://commons.wikimedia.org/wiki/File:Fires_near_Vancouver,_Canada_ESA524856.jpg"
+      },
       "media_note": null,
       "media": [
         {

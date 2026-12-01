@@ -6,12 +6,14 @@
     "dev": "astro dev",
     "build": "node scripts/validate.mjs && astro build",
     "preview": "astro preview",
-    "deploy": "wrangler deploy"
+    "deploy": "wrangler deploy",
+    "add-image": "node scripts/add-image.mjs"
   },
   "dependencies": {
     "astro": "7.4.7"
   },
   "devDependencies": {
+    "sharp": "^0.35.6",
     "wrangler": "4.158.0"
   },
   "private": true,
