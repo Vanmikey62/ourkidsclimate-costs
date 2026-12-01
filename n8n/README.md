@@ -51,4 +51,4 @@ node n8n/okc-21/test-review.mjs      # sample proposal: page, approve, edit, rej
 
 The "Apply decisions" node in n8n holds a slightly trimmed copy (validator without the display helpers); importing `okc-21-review.json` gives the full version.
 
-Publishing commits to main; the live site changes when main is deployed (Workers Builds, once connected, or `npx wrangler deploy`).
+Publishing commits to main, and Cloudflare Workers Builds (connected 2026-12-01) rebuilds and deploys the site from main automatically within a few minutes.
