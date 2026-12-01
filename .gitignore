@@ -5,3 +5,4 @@ dist/
 .env
 .dev.vars
 .claude/
+n8n/okc-21/sample-review.html
