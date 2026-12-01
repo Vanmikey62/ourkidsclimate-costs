@@ -49,5 +49,5 @@ return [{ json: {
   content: Buffer.from(newText, 'utf8').toString('base64'),
   commitMessage: `${pr.title} (${kept.length} of ${kept.length + rejected.length} changes, ${editedNote}) [OKC-21]\n\nFrom pull request #${pr.number}.`,
   comment: `Published ${kept.length} of ${kept.length + rejected.length} changes ${editedNote} by ${who} on ${today}.\n\n**Published:**\n${list(kept)}${rejected.length ? `\n\n**Rejected:**\n${list(rejected)}` : ''}`,
-  html: messagePage('Published', `<p>${kept.length} change${kept.length === 1 ? '' : 's'} saved to the site's data${rejected.length ? `; ${rejected.length} rejected` : ''}.</p><p>The live site updates after the next deploy.</p>`, true),
+  html: messagePage('Published', `<p>${kept.length} change${kept.length === 1 ? '' : 's'} saved to the site's data${rejected.length ? `; ${rejected.length} rejected` : ''}.</p><p>The live site rebuilds automatically and shows the changes in a few minutes.</p>`, true),
 } }];
