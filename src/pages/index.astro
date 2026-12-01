@@ -113,12 +113,6 @@ const count = (key) => EVENTS.filter((e) => e.regions.includes(key)).length;
       </div>
       <span class="fine">Last updated {formatDate(UPDATED)} · Licence: CC BY 4.0 (to confirm)</span>
     </div>
-    <div class="ask">
-      <div class="ask-h"><span>Ask the data</span><span class="pill">Phase 2</span></div>
-      <label for="ask">Plain-language questions, answered only from this dataset, with sources</label>
-      <input id="ask" type="text" disabled placeholder="How much insured damage has the Fraser Valley had since 2015?">
-      <span class="fine">Will run on a Cloudflare Worker with rate limits. Not part of the first launch.</span>
-    </div>
   </section>
 
   <section class="methods" aria-label="How we count">
@@ -249,12 +243,6 @@ const count = (key) => EVENTS.filter((e) => e.regions.includes(key)).length;
   .btn.primary { background: var(--mint); border-color: var(--mint); color: #0B1A14; font-weight: 700; }
   .btn.primary:hover { background: #A7E3C2; color: #0B1A14; }
   .fine { font-size: 13px; color: #A9BBB2; }
-  .ask { flex: 1 1 320px; min-width: 0; background: var(--dark-2); border: 1px solid var(--dark-line); border-radius: 14px; padding: 22px; display: flex; flex-direction: column; gap: 12px; }
-  .ask-h { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-family: var(--display); font-weight: 700; font-size: 17px; color: #fff; }
-  .pill { font-family: Inter, sans-serif; font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 999px; background: var(--dark-line); color: #C9D6CF; }
-  .ask label { font-size: 13px; color: #C9D6CF; }
-  .ask input { min-height: 44px; padding: 0 12px; border-radius: 10px; border: 1px solid #3E5649; background: var(--dark); color: #E8EFEB; font-size: 14px; font-family: inherit; }
-  .ask .fine { font-size: 12px; }
   .methods { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
   .m { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 22px; display: flex; flex-direction: column; gap: 8px; }
   .m h3 { font-size: 17px; }
