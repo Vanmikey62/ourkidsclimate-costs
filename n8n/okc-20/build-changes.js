@@ -107,6 +107,8 @@ $input.all().forEach((item, i) => {
     return;
   }
   const notes = Array.isArray(p.review_notes) ? p.review_notes.filter((n) => typeof n === 'string') : [];
+  const commons = /^https:\/\/commons\.wikimedia\.org\/wiki\/File:[^\s]+$/;
+  const imageCandidate = typeof p.image_candidate === 'string' && commons.test(p.image_candidate) ? p.image_candidate : null;
   const searches = (r.usage && r.usage.server_tool_use && r.usage.server_tool_use.web_search_requests) || 0;
 
   if (p.action === 'skip') { skipped.push({ label: lead.label, reason: str(p.skip_reason) || 'No reason given' }); return; }
@@ -151,7 +153,7 @@ $input.all().forEach((item, i) => {
     const media = addMedia(event, p.add_media);
     if (!event.sources.length) notes.push('No primary source link was found; add one before merging.');
     data.events.push(event);
-    done.push({ kind: 'New event', event, costs, media, notes, confidence: p.confidence, lead, searches });
+    done.push({ kind: 'New event', event, costs, media, notes, imageCandidate, confidence: p.confidence, lead, searches });
     return;
   }
 
@@ -161,8 +163,9 @@ $input.all().forEach((item, i) => {
     const costs = addCosts(event, p.add_costs, notes);
     const media = addMedia(event, p.add_media);
     const sources = addSources(event, p.add_sources);
-    if (!costs.length && !media.length && !sources.length) { skipped.push({ label: lead.label, reason: 'Nothing new to add.' }); return; }
-    done.push({ kind: costs.length ? 'Cost update' : 'Coverage update', event, costs, media, sources, notes, confidence: p.confidence, lead, searches });
+    const picture = !event.image ? imageCandidate : null;
+    if (!costs.length && !media.length && !sources.length && !picture) { skipped.push({ label: lead.label, reason: 'Nothing new to add.' }); return; }
+    done.push({ kind: costs.length ? 'Cost update' : 'Coverage update', event, costs, media, sources, notes, imageCandidate: picture, confidence: p.confidence, lead, searches });
     return;
   }
   problems.push(`${lead.label}: unknown action "${p.action}".`);
@@ -189,6 +192,8 @@ const sections = done.map((d, n) => {
   if (d.costs.length) lines.push('| Cost | Amount (as reported) | Status | Source | Note |', '|---|---|---|---|---|', ...d.costs.map(costRow), '');
   if (d.media.length) lines.push(`**Media added (${d.media.length}):**`, ...d.media.map((m) => `- [${esc(m.headline)}](${m.url}) — ${esc(m.outlet)}, ${m.date} (${m.kind.replace(/_/g, ' ')})`), '');
   if (d.sources && d.sources.length) lines.push('**Sources added:** ' + d.sources.map((s) => `[${esc(s.label)}](${s.url})`).join(', '), '');
+  if (d.imageCandidate) lines.push(`**Suggested picture:** [Wikimedia Commons file](${d.imageCandidate}) — check it shows this event, then ask Claude to add it (or run \`npm run add-image -- ${e.id} ${d.imageCandidate}\`). Until then the card shows a ${e.hazard.replace('_', ' ')} illustration.`, '');
+  else if (!e.image) lines.push(`**Picture:** none found yet; the card shows a ${e.hazard.replace('_', ' ')} illustration.`, '');
   if (d.notes.length) lines.push('**Check before merging:**', ...d.notes.map((x) => `- ${x}`), '');
   lines.push('<details><summary>Headlines that triggered this</summary>', '', ...d.lead.headlines.map((h) => `- ${h.date} · ${esc(h.outlet)} · ${esc(h.title)}`), '', '</details>', '');
   return lines.join('\n');
@@ -196,7 +201,7 @@ const sections = done.map((d, n) => {
 const body = [
   `Proposed by the weekly watcher (n8n workflow OKC-20) on ${today}. Nothing here is live until you merge.`,
   '',
-  '**How to review:** open each source link and check the figures against it. To fix something, edit `data/events.json` on this branch (Files changed → ⋯ → Edit file). To reject everything, close this pull request. The "Check data and build" check must pass before merging. New events have no photo yet.',
+  '**How to review:** open each source link and check the figures against it. To fix something, edit `data/events.json` on this branch (Files changed → ⋯ → Edit file). To reject everything, close this pull request. The "Check data and build" check must pass before merging. New events show a hazard illustration until a free-to-use picture is added.',
   '',
   ...sections,
   skipped.length ? ['## Leads looked at but not added', ...skipped.map((s) => `- ${esc(s.label)}: ${esc(s.reason)}`), ''].join('\n') : '',

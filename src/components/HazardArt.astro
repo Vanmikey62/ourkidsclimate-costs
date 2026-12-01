@@ -1,0 +1,30 @@
+---
+// Stand-in picture for an event that has no free-to-use photo yet: a simple drawing of the
+// hazard in the hazard's colour, so every card has a picture without borrowing a photo of
+// some other disaster.
+const { hazard, name } = Astro.props;
+const ICONS = {
+  wildfire: '<path d="M60 14c4 14 18 22 18 40a18 18 0 0 1-36 0c0-9 5-15 9-19 0 7 3 11 7 12-3-11 0-23 2-33z"/><path d="M60 44c3 7 8 10 8 17a8 8 0 0 1-16 0c0-6 5-9 8-17z" fill-opacity=".45"/>',
+  flood: '<path d="M38 50 60 32l22 18v12H38z"/><path d="M14 66c8 0 8-5 16-5s8 5 16 5 8-5 16-5 8 5 16 5 8-5 16-5 8 5 12 5v8c-4 0-8-5-12-5s-8 5-16 5-8-5-16-5-8 5-16 5-8-5-16-5-8 5-16 5z"/><path d="M14 82c8 0 8-5 16-5s8 5 16 5 8-5 16-5 8 5 16 5 8-5 16-5 8 5 12 5v6H14z" fill-opacity=".45"/>',
+  extreme_heat: '<circle cx="60" cy="50" r="16"/><g stroke-width="5" stroke-linecap="round"><path d="M60 16v10M60 74v10M26 50h10M84 50h10M36 26l7 7M77 67l7 7M84 26l-7 7M43 67l-7 7"/></g>',
+  windstorm: '<g fill="none" stroke-width="6" stroke-linecap="round"><path d="M16 40h52a10 10 0 1 0-10-10"/><path d="M16 56h70a10 10 0 1 1-10 10"/><path d="M16 72h34"/></g>',
+  drought: '<path d="M14 58h92v30H14z" fill-opacity=".45"/><g fill="none" stroke-width="4" stroke-linecap="round"><path d="M40 58l6 12-5 8M70 58l-4 10 7 10M90 66l-8 6"/></g><circle cx="60" cy="32" r="12"/>',
+  landslide: '<path d="M14 88 52 26l20 26 10-10 24 46z"/><g fill-opacity=".45"><circle cx="86" cy="70" r="5"/><circle cx="96" cy="80" r="4"/><circle cx="76" cy="80" r="4"/></g>',
+  winter_storm: '<g fill="none" stroke-width="5" stroke-linecap="round"><path d="M60 18v64M32 34l56 32M88 34 32 66"/><path d="M52 22l8 8 8-8M52 78l8-8 8 8"/></g>',
+  hail: '<path d="M30 52a14 14 0 0 1 6-27 20 20 0 0 1 38-4 15 15 0 0 1 16 31z"/><g fill-opacity=".6"><circle cx="40" cy="68" r="5"/><circle cx="60" cy="76" r="5"/><circle cx="80" cy="66" r="5"/><circle cx="50" cy="88" r="4"/><circle cx="72" cy="88" r="4"/></g>',
+};
+const icon = ICONS[hazard] || ICONS.wildfire;
+---
+<figure class="art" role="img" aria-label={`${name} illustration`}>
+  <svg viewBox="0 0 120 100" width="120" height="100" fill="currentColor" stroke="currentColor" aria-hidden="true" set:html={icon}></svg>
+  <figcaption>Illustration · no free-to-use photo of this event yet</figcaption>
+</figure>
+
+<style>
+  .art { margin: -22px -22px 0; display: flex; flex-direction: column; }
+  .art svg {
+    display: block; width: 100%; height: 190px; padding: 40px 0; box-sizing: border-box;
+    color: var(--c); background: color-mix(in srgb, var(--c) 12%, #fff);
+  }
+  .art figcaption { padding: 6px 22px; font-size: 11px; line-height: 1.4; color: var(--muted); background: var(--soft); border-bottom: 1px solid #E3E9E6; }
+</style>
