@@ -85,7 +85,7 @@ const count = (key) => EVENTS.filter((e) => e.regions.includes(key)).length;
 
   <section class="panel tl-block" aria-labelledby="when">
     <h2 id="when">When it happened</h2>
-    <p class="sub">Each dot is an event in the current view. Select one to jump to it. Yearly cost bars will appear here as figures are checked.</p>
+    <p class="sub">Recorded cost each year, by type of disaster, for the region you have selected. Hover over a year for the breakdown; select it to jump to its events. <span data-bind="dollar-label">Dollars as reported at the time</span>.</p>
     <Timeline />
   </section>
 
@@ -168,6 +168,9 @@ const count = (key) => EVENTS.filter((e) => e.regions.includes(key)).length;
     document.querySelectorAll('.chip').forEach((el) => el.setAttribute('aria-pressed', String(el.dataset.region === state.region)));
     document.querySelectorAll('[data-dollars]').forEach((el) => el.setAttribute('aria-pressed', String(el.dataset.dollars === state.dollars)));
     document.querySelectorAll('[data-n]').forEach((el) => { el.textContent = el.dataset[state.dollars]; });
+
+    window.__okcView = { events, dollars: state.dollars };
+    window.dispatchEvent(new CustomEvent('okc:view', { detail: window.__okcView }));
 
     const q = new URLSearchParams(location.search);
     if (state.region === 'all') q.delete('region'); else q.set('region', state.region);

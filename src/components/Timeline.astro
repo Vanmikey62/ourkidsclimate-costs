@@ -1,47 +1,204 @@
 ---
-// One column per year; one dot per event. Years before 2014 are shaded because
-// insured figures for B.C. events are less complete before CatIQ (2014).
-import { EVENTS, HAZARDS_USED, FIRST_YEAR, LAST_YEAR } from '../lib/data.js';
-const years = [];
-for (let y = FIRST_YEAR; y <= LAST_YEAR; y++) years.push(y);
-const shadedPct = ((2014 - FIRST_YEAR) / years.length) * 100;
+// Yearly recorded cost, stacked by hazard. Drawn in the browser so it follows the region
+// filter and the dollar toggle (the page script publishes the current view as "okc:view").
+// Years before 2014 are shaded: insured figures for B.C. are less complete before CatIQ.
+import { HAZARDS } from '../lib/core.js';
+import { HAZARDS_USED, FIRST_YEAR, LAST_YEAR } from '../lib/data.js';
+const config = { first: FIRST_YEAR, last: LAST_YEAR, shadeUntil: 2013, hazards: Object.entries(HAZARDS).map(([key, h]) => ({ key, ...h })) };
 ---
-<div class="tl">
-  <div class="shade" style={`width:${shadedPct}%`}></div>
-  <span class="shade-label">{FIRST_YEAR}–2013: insured figures less complete</span>
-  <div class="cols" style={`grid-template-columns:repeat(${years.length},minmax(0,1fr))`}>
-    {years.map((y) => (
-      <div class="col">
-        {EVENTS.filter((e) => e.year === y).map((e) => (
-          <a href={`#${e.id}`} class="dot" data-regions={e.regions.join(' ')} style={`--c:${e.color}`} title={`${e.title} (${e.when})`}>
-            <span class="sr-only">{e.title}, {e.when}</span>
-          </a>
-        ))}
-        <span class="tick"></span>
-      </div>
-    ))}
+<div class="cc" data-config={JSON.stringify(config)}>
+  <div class="plot">
+    <svg class="chart" role="img" aria-label="Recorded cost by year, stacked by type of disaster"></svg>
+    <div class="tip" role="status" hidden></div>
   </div>
-  <div class="axis" style={`grid-template-columns:repeat(${years.length},minmax(0,1fr))`}>
-    {years.map((y) => <span>{y % 5 === 0 || y === LAST_YEAR ? y : ''}</span>)}
+  <div class="keys">
+    {HAZARDS_USED.map((h) => <span><i style={`background:${h.color}`}></i>{h.name}</span>)}
   </div>
-</div>
-<div class="keys">
-  {HAZARDS_USED.map((h) => <span><i style={`background:${h.color}`}></i>{h.name}</span>)}
+  <p class="cc-note" data-cc="note"></p>
+  <details class="cc-table">
+    <summary>Show as a table</summary>
+    <div data-cc="table"></div>
+  </details>
 </div>
 
 <style>
-  .tl { position: relative; padding-top: 28px; }
-  .shade { position: absolute; left: 0; top: 0; height: 100%; border-radius: 8px; background: repeating-linear-gradient(135deg, var(--soft-2) 0 6px, var(--soft) 6px 12px); }
-  .shade-label { position: absolute; left: 8px; top: 6px; font-size: 12px; color: var(--ink-3); font-weight: 600; }
-  .cols { position: relative; display: grid; align-items: end; height: 180px; padding: 0 4px; }
-  .col { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 4px; height: 100%; }
-  .dot { width: 14px; height: 14px; border-radius: 50%; background: var(--c); border: 2px solid #fff; box-shadow: 0 0 0 1px var(--c); display: block; }
-  .dot:hover { transform: scale(1.25); }
-  :global(.dot.hidden) { display: none; }
-  .tick { width: 1px; height: 12px; background: var(--line-2); }
-  .axis { position: relative; display: grid; padding: 6px 4px 0; border-top: 1px solid var(--line-2); }
-  .axis span { font-size: 11px; color: var(--ink-3); text-align: center; }
+  .cc { display: flex; flex-direction: column; gap: 12px; }
+  .plot { position: relative; }
+  .chart { display: block; width: 100%; height: 300px; overflow: visible; }
+  .tip { position: absolute; z-index: 5; pointer-events: none; min-width: 200px; max-width: 280px; background: #fff; border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 6px 20px rgba(14, 35, 25, .14); padding: 10px 12px; font-size: 13px; line-height: 1.4; color: var(--ink); }
+  .tip :global(.y) { font-weight: 700; margin-bottom: 4px; display: flex; justify-content: space-between; gap: 12px; }
+  .tip :global(.row) { display: flex; align-items: center; gap: 8px; }
+  .tip :global(.row i) { width: 10px; height: 10px; border-radius: 3px; flex: none; }
+  .tip :global(.row b) { margin-left: auto; font-weight: 600; }
+  .tip :global(.ev) { margin-top: 6px; padding-top: 6px; border-top: 1px solid var(--soft-2); color: var(--ink-3); font-size: 12px; }
+  .chart :global(.grid) { stroke: #E3E9E6; stroke-width: 1; }
+  .chart :global(.base) { stroke: var(--line-2); stroke-width: 1; }
+  .chart :global(.ylab), .chart :global(.xlab) { font-size: 11px; fill: var(--ink-3); font-family: Inter, sans-serif; }
+  .chart :global(.shade-label) { font-size: 12px; fill: var(--ink-3); font-weight: 600; font-family: Inter, sans-serif; }
+  .chart :global(.hit) { fill: transparent; cursor: pointer; }
+  .chart :global(.hit:hover), .chart :global(.hit.on) { fill: rgba(14, 35, 25, .05); }
+  .chart :global(.empty) { font-size: 14px; fill: var(--ink-3); font-family: Inter, sans-serif; }
   .keys { display: flex; flex-wrap: wrap; gap: 16px; font-size: 13px; color: var(--ink-3); }
   .keys span { display: flex; align-items: center; gap: 6px; }
-  .keys i { width: 12px; height: 12px; border-radius: 50%; display: inline-block; }
+  .keys i { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+  .cc-note { margin: 0; font-size: 13px; color: var(--ink-3); }
+  .cc-note:empty { display: none; }
+  .cc-table summary { cursor: pointer; font-size: 13px; font-weight: 600; color: var(--ink-3); }
+  .cc-table :global(table) { margin-top: 10px; border-collapse: collapse; font-size: 13px; width: 100%; }
+  .cc-table :global(th), .cc-table :global(td) { padding: 6px 8px; border-bottom: 1px solid var(--soft-2); text-align: right; white-space: nowrap; }
+  .cc-table :global(th:first-child), .cc-table :global(td:first-child) { text-align: left; }
+  .cc-table :global(thead th) { color: var(--ink-3); font-weight: 600; }
+  .cc-table :global(tbody tr:last-child td) { font-weight: 700; }
 </style>
+
+<script>
+  const root = document.querySelector('.cc');
+  const cfg = JSON.parse(root.dataset.config);
+  const svg = root.querySelector('svg');
+  const tip = root.querySelector('.tip');
+  const NS = 'http://www.w3.org/2000/svg';
+  const years = Array.from({ length: cfg.last - cfg.first + 1 }, (_, i) => cfg.first + i);
+  const HZ = Object.fromEntries(cfg.hazards.map((h) => [h.key, h]));
+  const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  const fmtM = (v) => `$${Math.round(v / 1e6).toLocaleString('en-CA')}M`;
+  const fmtAmt = (v) => (v >= 1e9 ? `$${(v / 1e9).toFixed(2).replace(/\.?0+$/, '')}B` : v >= 1e6 ? `$${(v / 1e6).toFixed(v >= 1e8 ? 0 : 1).replace(/\.0$/, '')}M` : `$${Math.round(v).toLocaleString('en-CA')}`);
+  let view = null;
+
+  const el = (tag, attrs = {}, text) => {
+    const n = document.createElementNS(NS, tag);
+    for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v);
+    if (text != null) n.textContent = text;
+    return n;
+  };
+  // A "nice" axis maximum and step in millions.
+  function niceScale(maxM) {
+    if (maxM <= 0) return { top: 100, step: 25 };
+    const raw = maxM / 4;
+    const mag = 10 ** Math.floor(Math.log10(raw));
+    const step = [1, 2, 2.5, 5, 10].map((m) => m * mag).find((s) => s >= raw);
+    return { top: Math.ceil(maxM / step) * step, step };
+  }
+  // Bar segment with rounded top corners (only the topmost segment of a bar).
+  function seg(x, y, w, h, round) {
+    const r = round ? Math.min(4, h, w / 2) : 0;
+    return `M${x},${y + h}V${y + r}${r ? `Q${x},${y} ${x + r},${y}` : ''}H${x + w - r}${r ? `Q${x + w},${y} ${x + w},${y + r}` : ''}V${y + h}Z`;
+  }
+
+  function build(v) {
+    const k = v.dollars === 'r' ? 'real' : 'nominal';
+    const amount = (e) => {
+      const a = e.insured[k]; const b = e.public[k];
+      return a == null && b == null ? null : (a || 0) + (b || 0);
+    };
+    const byYear = new Map(years.map((y) => [y, { total: 0, parts: {}, events: [] }]));
+    let uncounted = 0;
+    for (const e of v.events) {
+      const amt = amount(e);
+      if (amt == null || !byYear.has(e.year)) { uncounted += 1; continue; }
+      const y = byYear.get(e.year);
+      y.total += amt;
+      y.parts[e.hazard] = (y.parts[e.hazard] || 0) + amt;
+      y.events.push({ ...e, amt });
+    }
+    return { byYear, uncounted, counted: v.events.length - uncounted };
+  }
+
+  function draw() {
+    if (!view) return;
+    const { byYear, uncounted, counted } = build(view);
+    const W = svg.clientWidth || 700;
+    const H = 300;
+    const m = { l: 58, r: 8, t: 30, b: 26 };
+    const pw = W - m.l - m.r; const ph = H - m.t - m.b;
+    const band = pw / years.length;
+    const bw = Math.max(4, Math.min(30, band * 0.62));
+    const maxM = Math.max(0, ...[...byYear.values()].map((y) => y.total)) / 1e6;
+    const { top, step } = niceScale(maxM);
+    const yPx = (vM) => m.t + ph - (vM / top) * ph;
+    svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+    svg.replaceChildren();
+    tip.hidden = true;
+
+    // Shaded early years
+    const shadeW = (cfg.shadeUntil - cfg.first + 1) * band;
+    const defs = el('defs');
+    const pat = el('pattern', { id: 'cc-hatch', width: 8, height: 8, patternUnits: 'userSpaceOnUse', patternTransform: 'rotate(135)' });
+    pat.append(el('rect', { width: 8, height: 8, fill: '#F4F7F5' }), el('rect', { width: 4, height: 8, fill: '#EBF0ED' }));
+    defs.append(pat);
+    svg.append(defs, el('rect', { x: m.l, y: m.t - 22, width: shadeW, height: ph + 22, fill: 'url(#cc-hatch)', rx: 6 }));
+    svg.append(el('text', { x: m.l + 8, y: m.t - 8, class: 'shade-label' }, shadeW >= 260 ? `${cfg.first}–${cfg.shadeUntil}: insured figures less complete` : `Before ${cfg.shadeUntil + 1}: less complete`));
+
+    // Grid and y labels (millions)
+    for (let v = 0; v <= top + 1e-9; v += step) {
+      const y = yPx(v);
+      svg.append(el('line', { x1: m.l, x2: W - m.r, y1: y, y2: y, class: v === 0 ? 'base' : 'grid' }));
+      svg.append(el('text', { x: m.l - 8, y: y + 4, 'text-anchor': 'end', class: 'ylab' }, fmtM(v * 1e6)));
+    }
+    // x labels
+    years.forEach((yr, i) => {
+      if ((yr % 5 === 0 && cfg.last - yr > 2) || yr === cfg.last) svg.append(el('text', { x: m.l + band * i + band / 2, y: H - 6, 'text-anchor': 'middle', class: 'xlab' }, yr));
+    });
+
+    // Stacked bars, hazard order fixed; 2px surface gap between segments.
+    years.forEach((yr, i) => {
+      const d = byYear.get(yr);
+      if (!d.total) return;
+      const x = m.l + band * i + (band - bw) / 2;
+      let acc = 0;
+      const keys = cfg.hazards.map((h) => h.key).filter((key) => d.parts[key]);
+      keys.forEach((key, j) => {
+        const v0 = acc / 1e6; acc += d.parts[key]; const v1 = acc / 1e6;
+        const y1 = yPx(v1); const hgt = Math.max(1, yPx(v0) - y1 - (j > 0 ? 2 : 0));
+        svg.append(el('path', { d: seg(x, y1, bw, hgt, j === keys.length - 1), fill: HZ[key].color }));
+      });
+    });
+
+    // Hit areas (whole column, larger than the bar) for hover and click.
+    years.forEach((yr, i) => {
+      const d = byYear.get(yr);
+      if (!d.total) return;
+      const hit = el('rect', { x: m.l + band * i, y: m.t, width: band, height: ph, class: 'hit', tabindex: 0, role: 'button', 'aria-label': `${yr}: ${fmtAmt(d.total)}` });
+      const show = () => {
+        svg.querySelectorAll('.hit.on').forEach((n) => n.classList.remove('on'));
+        hit.classList.add('on');
+        const rows = cfg.hazards.filter((h) => d.parts[h.key]).map((h) => `<div class="row"><i style="background:${h.color}"></i>${esc(h.name)}<b>${fmtAmt(d.parts[h.key])}</b></div>`).join('');
+        const evs = d.events.map((e) => esc(e.title)).join('<br>');
+        tip.innerHTML = `<div class="y"><span>${yr}</span><span>${fmtAmt(d.total)}</span></div>${rows}<div class="ev">${evs}</div>`;
+        tip.hidden = false;
+        const cx = m.l + band * i + band / 2;
+        const left = Math.min(Math.max(0, cx - tip.offsetWidth / 2), W - tip.offsetWidth);
+        tip.style.left = `${left}px`;
+        tip.style.top = `${Math.max(0, yPx(d.total / 1e6) - tip.offsetHeight - 10)}px`;
+      };
+      const hide = () => { hit.classList.remove('on'); tip.hidden = true; };
+      hit.addEventListener('mouseenter', show);
+      hit.addEventListener('focus', show);
+      hit.addEventListener('mouseleave', hide);
+      hit.addEventListener('blur', hide);
+      const go = () => { const first = d.events[0]; if (first) location.hash = first.id; };
+      hit.addEventListener('click', go);
+      hit.addEventListener('keydown', (ev) => { if (ev.key === 'Enter') go(); });
+      svg.append(hit);
+    });
+
+    if (!counted) svg.append(el('text', { x: m.l + pw / 2, y: m.t + ph / 2, 'text-anchor': 'middle', class: 'empty' }, 'No checked figures yet for this view'));
+
+    // Note and table
+    root.querySelector('[data-cc="note"]').textContent = uncounted
+      ? `${uncounted} event${uncounted === 1 ? '' : 's'} in this view ${uncounted === 1 ? 'has' : 'have'} no checked figure yet and ${uncounted === 1 ? 'isn’t' : 'aren’t'} counted. Totals add insured and government / uninsured costs.`
+      : 'Totals add insured and government / uninsured costs.';
+    const used = cfg.hazards.filter((h) => [...byYear.values()].some((y) => y.parts[h.key]));
+    const rowsHtml = years.filter((y) => byYear.get(y).total).map((y) => {
+      const d = byYear.get(y);
+      return `<tr><td>${y}</td>${used.map((h) => `<td>${d.parts[h.key] ? fmtAmt(d.parts[h.key]) : '–'}</td>`).join('')}<td>${fmtAmt(d.total)}</td></tr>`;
+    });
+    const grand = [...byYear.values()].reduce((s, y) => s + y.total, 0);
+    root.querySelector('[data-cc="table"]').innerHTML = rowsHtml.length
+      ? `<table><thead><tr><th>Year</th>${used.map((h) => `<th>${esc(h.name)}</th>`).join('')}<th>Total</th></tr></thead><tbody>${rowsHtml.join('')}<tr><td>All years</td>${used.map((h) => `<td>${fmtAmt([...byYear.values()].reduce((s, y) => s + (y.parts[h.key] || 0), 0))}</td>`).join('')}<td>${fmtAmt(grand)}</td></tr></tbody></table>`
+      : '<p>No checked figures yet for this view.</p>';
+  }
+
+  window.addEventListener('okc:view', (e) => { view = e.detail; draw(); });
+  if (window.__okcView) { view = window.__okcView; draw(); }
+  new ResizeObserver(() => draw()).observe(svg);
+</script>
