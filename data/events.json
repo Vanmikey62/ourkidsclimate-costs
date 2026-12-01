@@ -637,19 +637,19 @@
       "title": "Bald Range wildfire",
       "hazard": "wildfire",
       "start": "2026-08",
-      "end": "2026-10",
-      "when": "August – October 2026",
+      "end": "2026-08",
+      "when": "August 2026",
       "regions": [
-        "okanagan-similkameen"
+        "okanagan-similkameen",
+        "central-okanagan"
       ],
       "places": [
         "Summerland",
-        "Faulder",
-        "Meadow Valley",
+        "Peachland",
         "Garnett Valley"
       ],
       "completeness": "partial",
-      "summary": "The Bald Range wildfire started west of Summerland on August 7, 2026, and grew to more than 10,000 hectares by the next afternoon. It burned about 25,000 hectares, put more than 5,000 addresses under evacuation orders and destroyed about 150 homes in Faulder, Meadow Valley and Summerland.",
+      "summary": "The Bald Range wildfire was discovered west of Summerland on Aug. 7, 2026, and grew to more than 10,000 hectares in less than a day. More than 5,000 addresses were under evacuation orders for nearly two weeks, more than 20,000 people left communities along Okanagan Lake, homes were destroyed and one person died.",
       "costs": [
         {
           "id": "insured-1",
@@ -736,8 +736,7 @@
       "when": "November 2026",
       "regions": [
         "vancouver-island",
-        "squamish-lillooet",
-        "capital"
+        "squamish-lillooet"
       ],
       "places": [
         "Black Creek",
@@ -745,16 +744,14 @@
         "Cedar",
         "Snuneymuxw First Nation",
         "Nanaimo",
-        "Parksville",
         "Tofino",
         "Ucluelet",
         "Tla-o-qui-aht First Nation",
         "Port Alberni",
-        "Squamish",
-        "Colwood"
+        "Squamish"
       ],
       "completeness": "to_verify",
-      "summary": "From Nov. 23 to 26, 2026, storms brought heavy rain, strong wind and very high king tides to B.C.'s South Coast. Floods forced people from homes on Vancouver Island, the Comox Valley and Squamish declared local emergencies, and a riverbank at Black Creek fell into the Oyster River.",
+      "summary": "From Nov. 24 to 26, 2026, heavy rain, strong wind and very high king tides brought flooding to B.C.'s South Coast. People were ordered out of homes on Vancouver Island, the Comox Valley and Squamish declared local emergencies, and a riverbank at Black Creek fell into the Oyster River.",
       "costs": [
         {
           "id": "insured-1",
@@ -814,7 +811,7 @@
           "headline": "B.C. coastal floods test the limits of property coverage"
         },
         {
-          "outlet": "CTV News",
+          "outlet": "CP24",
           "date": "2026-11",
           "kind": "at_the_time",
           "url": "https://www.cp24.com/news/canada/2026/11/26/a-perfect-storm-king-tides-heavy-rain-bring-massive-floods-to-bc-coast/",
