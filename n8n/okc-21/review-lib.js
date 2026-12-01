@@ -102,6 +102,11 @@ function applyDecisions(main, branch, body, today) {
     for (const t of ['insured', 'public']) {
       if (!e.costs.some((c) => c.type === t)) e.costs.push({ id: nextCostId(e.costs, t), type: t, program: null, amount_cad: null, dollar_year: Number(e.start.slice(0, 4)), status: 'to_verify', as_of: null, source_org: null, source_url: null, supersedes: null, in_total: true, note: 'No figure found yet' });
     }
+    // The card label follows the checked figures: both kinds = complete, one kind = partial.
+    const replaced = new Set(e.costs.map((c) => c.supersedes).filter(Boolean));
+    const has = (t) => e.costs.some((c) => c.type === t && c.amount_cad != null && !replaced.has(c.id));
+    if (has('insured') && has('public')) e.completeness = 'complete';
+    else if (has('insured') || has('public')) e.completeness = 'partial';
     // A placeholder that a kept figure replaces stays in the file (history), as on the site.
     e.costs.sort((a, b) => a.type.localeCompare(b.type) || a.id.localeCompare(b.id, undefined, { numeric: true }));
     e.media = e.media || [];
