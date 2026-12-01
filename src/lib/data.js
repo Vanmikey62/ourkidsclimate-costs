@@ -77,6 +77,9 @@ export const HAZARDS_USED = Object.entries(HAZARDS)
 /** Small per-event payload the browser uses to add up totals for a region. */
 export const CLIENT_TOTALS = EVENTS.map((e) => ({
   id: e.id,
+  title: e.title,
+  year: e.year,
+  hazard: e.hazard,
   regions: e.regions,
   insured: e.totals.insured,
   public: e.totals.public,

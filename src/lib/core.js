@@ -1,15 +1,17 @@
 // Shared, dependency-free logic used by the pages and by scripts/validate.mjs.
 // Keep this file plain JavaScript so Node can run it without Astro.
 
+// Hazard colours: a fixed categorical order, checked for colour-blind separation as listed
+// (adjacent pairs matter, because the chart stacks them in this order). Keep the order.
 export const HAZARDS = {
-  wildfire: { name: 'Wildfire', color: '#C2410C' },
-  flood: { name: 'Flood', color: '#1D4ED8' },
-  extreme_heat: { name: 'Extreme heat', color: '#9F1239' },
-  windstorm: { name: 'Windstorm', color: '#475569' },
-  drought: { name: 'Drought', color: '#A16207' },
-  landslide: { name: 'Landslide', color: '#6B4F2A' },
-  winter_storm: { name: 'Winter storm', color: '#0E7490' },
-  hail: { name: 'Hail', color: '#6D28D9' },
+  wildfire: { name: 'Wildfire', color: '#eb6834' },
+  flood: { name: 'Flood', color: '#2a78d6' },
+  extreme_heat: { name: 'Extreme heat', color: '#e34948' },
+  windstorm: { name: 'Windstorm', color: '#6250d6' },
+  drought: { name: 'Drought', color: '#eda100' },
+  winter_storm: { name: 'Winter storm', color: '#1baf7a' },
+  landslide: { name: 'Landslide', color: '#008300' },
+  hail: { name: 'Hail', color: '#e87ba4' },
 };
 
 export const COMPLETENESS = {
