@@ -631,6 +631,70 @@
           "headline": "Kelowna residents relive stories of Okanagan Mountain Park fire on its 20th anniversary"
         }
       ]
+    },
+    {
+      "id": "2026-08-bald-range-wildfire",
+      "title": "Bald Range wildfire",
+      "hazard": "wildfire",
+      "start": "2026-08",
+      "end": "2026-08",
+      "when": "August 2026",
+      "regions": [
+        "okanagan-similkameen"
+      ],
+      "places": [
+        "Summerland"
+      ],
+      "completeness": "to_verify",
+      "summary": "The Bald Range wildfire started west of Summerland on August 7, 2026, and grew to more than 10,000 hectares in less than a day. Evacuation orders covered more than 5,000 addresses for nearly two weeks, and some areas on the edge of Summerland were heavily damaged.",
+      "costs": [
+        {
+          "id": "insured-1",
+          "type": "insured",
+          "program": "IBC / CatIQ",
+          "amount_cad": 313000000,
+          "dollar_year": 2026,
+          "status": "preliminary",
+          "as_of": "2026-10-10",
+          "source_org": "CatIQ (as reported by Beinsure)",
+          "source_url": "https://beinsure.com/news/canadas-bald-range-wildfire-insured-losses/",
+          "supersedes": null,
+          "in_total": true,
+          "note": "CatIQ's first industry estimate of CAD 313 million covers the fire's effect on Summerland and nearby communities from August 7 to 18, 2026. It includes residential and commercial property, vehicle claims and extra loss-adjustment expenses, and is based on information available about three weeks after the event. as_of is the date of the Beinsure article, not CatIQ's own release date. The source_url should be replaced with the IBC or CatIQ primary release once found."
+        },
+        {
+          "id": "public-1",
+          "type": "public",
+          "program": "B.C. DFA",
+          "amount_cad": null,
+          "dollar_year": 2026,
+          "status": "to_verify",
+          "as_of": null,
+          "source_org": null,
+          "source_url": null,
+          "supersedes": null,
+          "in_total": true,
+          "note": "The Castanet headline says uninsured people are turning to grants. No figure for public recovery spending or Disaster Financial Assistance was found or fetched."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Beinsure: CatIQ insured loss estimate for the Bald Range wildfire (secondary report; primary IBC/CatIQ release not yet found)",
+          "url": "https://beinsure.com/news/canadas-bald-range-wildfire-insured-losses/"
+        }
+      ],
+      "attribution": null,
+      "image": null,
+      "media_note": null,
+      "media": [
+        {
+          "outlet": "Beinsure",
+          "date": "2026-10",
+          "kind": "at_the_time",
+          "url": "https://beinsure.com/news/canadas-bald-range-wildfire-insured-losses/",
+          "headline": "Canada’s Bald Range wildfire insured losses reach CAD 313 mn ($219 mn)"
+        }
+      ]
     }
   ]
 }
