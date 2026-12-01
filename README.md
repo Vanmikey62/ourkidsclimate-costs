@@ -17,7 +17,9 @@ This site will replace the current ourkidsclimate.ca (repo `Vanmikey62/ourkidscl
 
 **Weekly watcher (n8n OKC-20):** every Monday it scans the news, has Claude research anything new, and opens a pull request with proposed new events and revised figures for review. See `n8n/README.md`.
 
-Later phases (not built yet): official regional-district map; "Ask the data" Worker.
+Map: `src/data/bc-map.json`, built by `node scripts/build-map.mjs` from B.C. open data (legal regional district boundaries plus the Northern Rockies, clipped to land with the Freshwater Atlas watershed groups, simplified with mapshaper). Re-run it only if boundaries or `data/regions.json` change; the output is committed.
+
+Later phases (not built yet): "Ask the data" Worker.
 
 ## Editing the data
 
