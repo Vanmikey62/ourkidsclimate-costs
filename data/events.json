@@ -241,6 +241,13 @@
           "kind": "looking_back",
           "url": "https://www.cbc.ca/lite/story/1.6651668",
           "headline": "1 year later, British Columbians who lost everything reflect on devastating floods"
+        },
+        {
+          "outlet": "Test News",
+          "date": "2026-11",
+          "kind": "looking_back",
+          "url": "https://example.org/test-3",
+          "headline": "Test story B"
         }
       ]
     },
