@@ -12,7 +12,7 @@ const config = { first: FIRST_YEAR, last: LAST_YEAR, shadeUntil: 2013, hazards: 
     <div class="tip" role="status" hidden></div>
   </div>
   <div class="keys">
-    {HAZARDS_USED.map((h) => <span><i style={`background:${h.color}`}></i>{h.name}</span>)}
+    {config.hazards.map((h) => <span data-key={h.key} hidden={!HAZARDS_USED.some((u) => u.key === h.key)}><i style={`background:${h.color}`}></i>{h.name}</span>)}
   </div>
   <p class="cc-note" data-cc="note"></p>
   <details class="cc-table">
@@ -39,6 +39,7 @@ const config = { first: FIRST_YEAR, last: LAST_YEAR, shadeUntil: 2013, hazards: 
   .chart :global(.hit:hover), .chart :global(.hit.on) { fill: rgba(14, 35, 25, .05); }
   .chart :global(.empty) { font-size: 14px; fill: var(--ink-3); font-family: Inter, sans-serif; }
   .keys { display: flex; flex-wrap: wrap; gap: 16px; font-size: 13px; color: var(--ink-3); }
+  .keys span[hidden] { display: none; }
   .keys span { display: flex; align-items: center; gap: 6px; }
   .keys i { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
   .cc-note { margin: 0; font-size: 13px; color: var(--ink-3); }
@@ -97,7 +98,10 @@ const config = { first: FIRST_YEAR, last: LAST_YEAR, shadeUntil: 2013, hazards: 
       if (amt == null || !byYear.has(e.year)) { uncounted += 1; continue; }
       const y = byYear.get(e.year);
       y.total += amt;
-      y.parts[e.hazard] = (y.parts[e.hazard] || 0) + amt;
+      // Split by hazard: a cost record can name its own (the Lytton fire inside the heat dome).
+      for (const [h, t] of Object.entries(e.byHazard || { [e.hazard]: { [k]: amt } })) {
+        if (t[k] != null) y.parts[h] = (y.parts[h] || 0) + t[k];
+      }
       y.events.push({ ...e, amt });
     }
     return { byYear, uncounted, counted: v.events.length - uncounted };
@@ -188,6 +192,7 @@ const config = { first: FIRST_YEAR, last: LAST_YEAR, shadeUntil: 2013, hazards: 
       ? `${uncounted} event${uncounted === 1 ? '' : 's'} in this view ${uncounted === 1 ? 'has' : 'have'} no checked figure yet and ${uncounted === 1 ? 'isn’t' : 'aren’t'} counted. Totals add insured and government / uninsured costs.`
       : 'Totals add insured and government / uninsured costs.';
     const used = cfg.hazards.filter((h) => [...byYear.values()].some((y) => y.parts[h.key]));
+    root.querySelectorAll('.keys [data-key]').forEach((s) => { s.hidden = !used.some((h) => h.key === s.dataset.key); });
     const rowsHtml = years.filter((y) => byYear.get(y).total).map((y) => {
       const d = byYear.get(y);
       return `<tr><td>${y}</td>${used.map((h) => `<td>${d.parts[h.key] ? fmtAmt(d.parts[h.key]) : '–'}</td>`).join('')}<td>${fmtAmt(d.total)}</td></tr>`;

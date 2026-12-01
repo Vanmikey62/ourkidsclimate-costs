@@ -19,7 +19,7 @@ const TBD = 'To verify';
   ) : <HazardArt hazard={e.hazard} name={e.hazardName} />}
 
   <div class="top">
-    <span class="hazard"><i></i>{e.hazardName}</span>
+    <span class="hazard"><i></i>{e.hazardName}{e.alsoHazards.map((h) => <> · <i style={`background:${h.color}`}></i>{h.name}</>)}</span>
     <span class="flag">{e.completenessLabel}</span>
   </div>
   <div>

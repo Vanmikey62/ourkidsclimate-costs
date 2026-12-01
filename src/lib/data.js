@@ -4,7 +4,7 @@ import regionsFile from '../../data/regions.json';
 import cpi from '../../data/cpi-bc.json';
 import {
   HAZARDS, COMPLETENESS, COST_STATUS, MEDIA_KINDS,
-  activeCosts, cpiReady, eventTotals, toReal, formatCAD, formatYM,
+  activeCosts, cpiReady, eventTotals, hazardTotals, toReal, formatCAD, formatYM,
 } from './core.js';
 
 export const UPDATED = eventsFile.updated;
@@ -57,6 +57,8 @@ function prepare(e) {
     ...e,
     year: Number(e.start.slice(0, 4)),
     hazardName: HAZARDS[e.hazard].name,
+    // Other hazards named on this event's cost records (e.g. the Lytton fire in the heat dome).
+    alsoHazards: [...new Set(e.costs.map((c) => c.hazard).filter((h) => h && h !== e.hazard))].map((h) => ({ key: h, ...HAZARDS[h] })),
     color: HAZARDS[e.hazard].color,
     completenessLabel: COMPLETENESS[e.completeness],
     regionNames: e.regions.map((k) => REGION_NAME[k]),
@@ -83,6 +85,7 @@ export const CLIENT_TOTALS = EVENTS.map((e) => ({
   regions: e.regions,
   insured: e.totals.insured,
   public: e.totals.public,
+  byHazard: hazardTotals(e, cpi),
 }));
 
 export const DATA_FILES = { eventsFile, regionsFile, cpi };
