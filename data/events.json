@@ -631,6 +631,101 @@
           "headline": "Kelowna residents relive stories of Okanagan Mountain Park fire on its 20th anniversary"
         }
       ]
+    },
+    {
+      "id": "2026-08-bald-range-wildfire",
+      "title": "Bald Range wildfire",
+      "hazard": "wildfire",
+      "start": "2026-08",
+      "end": "2026-08",
+      "when": "August 2026",
+      "regions": [
+        "okanagan-similkameen",
+        "central-okanagan"
+      ],
+      "places": [
+        "Summerland",
+        "Peachland",
+        "Garnett Valley"
+      ],
+      "completeness": "partial",
+      "summary": "The Bald Range wildfire was discovered west of Summerland on Aug. 7, 2026, and grew to more than 10,000 hectares in less than a day. More than 5,000 addresses were under evacuation orders for nearly two weeks, more than 20,000 people left communities along Okanagan Lake, homes were destroyed and one person died.",
+      "costs": [
+        {
+          "id": "insured-1",
+          "type": "insured",
+          "program": "CatIQ",
+          "amount_cad": 313000000,
+          "dollar_year": 2026,
+          "status": "preliminary",
+          "as_of": "2026-09-15",
+          "source_org": "CatIQ (Catastrophe Indices and Quantification Inc.)",
+          "source_url": "https://public.catiq.com/2026/09/15/cad-313m-catiq-discloses-initial-loss-estimate-for-bald-range-fire/",
+          "supersedes": null,
+          "in_total": true,
+          "note": "CatIQ's first industry loss estimate, taken three weeks after the event (August 7–18, 2026). It covers commercial and residential property and vehicle claims, including additional loss adjustment expenses. The Castanet headline says IBC put its initial estimate at 'over $300 million'. The IBC release was not found."
+        },
+        {
+          "id": "public-1",
+          "type": "public",
+          "program": "B.C. DFA",
+          "amount_cad": null,
+          "dollar_year": 2026,
+          "status": "to_verify",
+          "as_of": null,
+          "source_org": null,
+          "source_url": null,
+          "supersedes": null,
+          "in_total": true,
+          "note": "No public recovery or DFA spending figure was found. News coverage says many owners had little or no insurance and are turning to grants from the South Okanagan Similkameen Wildfire Response Fund, which is a donation fund and not government spending."
+        }
+      ],
+      "sources": [
+        {
+          "label": "CatIQ: CAD 313M – CatIQ Discloses Initial Loss Estimate For Bald Range Fire (2026-09-15)",
+          "url": "https://public.catiq.com/2026/09/15/cad-313m-catiq-discloses-initial-loss-estimate-for-bald-range-fire/"
+        }
+      ],
+      "attribution": null,
+      "image": null,
+      "media_note": null,
+      "media": [
+        {
+          "outlet": "CBS News",
+          "date": "2026-08",
+          "kind": "at_the_time",
+          "url": "https://www.cbsnews.com/news/bald-range-wildfire-canada-british-columbia/",
+          "headline": "Fast-moving wildfire in western Canada forces more than 20,000 people to evacuate, killing at least 1"
+        },
+        {
+          "outlet": "CBC News",
+          "date": "2026-08",
+          "kind": "at_the_time",
+          "url": "https://www.cbc.ca/news/canada/british-columbia/bc-wildfire-sunday-august-9-9.7300881",
+          "headline": "What you need to know about B.C. wildfires on Aug. 9"
+        },
+        {
+          "outlet": "Revelstoke Review",
+          "date": "2026-08",
+          "kind": "at_the_time",
+          "url": "https://revelstokereview.com/2026/08/10/bald-range-wildfire-west-of-summerland-grows-to-over-15000-hectares/",
+          "headline": "Challenging overnight fire behaviour expected on Bald Range blaze in Summerland"
+        },
+        {
+          "outlet": "Castanet",
+          "date": "2026-11",
+          "kind": "looking_back",
+          "url": "https://www.castanet.net/news/Penticton/639561/Bald-Range-wildfire-leads-to-300M-plus-in-insured-damage-uninsured-turn-to-grants",
+          "headline": "Bald Range wildfire leads to $300M-plus in insured damage; uninsured turn to grants"
+        },
+        {
+          "outlet": "Castanet",
+          "date": "2026-11",
+          "kind": "looking_back",
+          "url": "https://www.castanet.net/news/Summerland/637569/First-phase-of-Bald-Range-wildfire-recovery-funds-earmarked-for-uninsured-or-underinsured-total-home-losses",
+          "headline": "First phase of Bald Range wildfire recovery funds earmarked for uninsured or underinsured total home losses"
+        }
+      ]
     }
   ]
 }
