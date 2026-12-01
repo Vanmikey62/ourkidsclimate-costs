@@ -67,6 +67,7 @@ assert.equal(d.updated, '2026-12-07');
 assert.ok(d.events.find((e) => e.id === '2021-11-atmospheric-river').costs.some((c) => c.id === 'public-9' && c.supersedes === arPublic.id));
 assert.equal(after(r).events.find((e) => e.id === '2026-07-test-creek-wildfire').costs.length, 2, 'new event keeps its placeholder');
 assert.ok(r.comment.includes('Published 6 of 6 changes as proposed'));
+assert.equal(d.events.find((e) => e.id === '2026-07-test-creek-wildfire').completeness, 'partial', 'label follows checked figures');
 console.log('Approve all: OK');
 
 // Decline with edits and rejections

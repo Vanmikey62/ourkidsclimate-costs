@@ -21,7 +21,7 @@
         "Celista",
         "Adams Lake"
       ],
-      "completeness": "to_verify",
+      "completeness": "partial",
       "summary": "Fires around West Kelowna and the Shuswap forced large evacuations and destroyed homes in both areas.",
       "costs": [
         {
@@ -149,7 +149,7 @@
         "Princeton",
         "Chilliwack"
       ],
-      "completeness": "to_verify",
+      "completeness": "complete",
       "summary": "Record rainfall flooded the Sumas Prairie, Merritt and Princeton and cut every highway link between the Lower Mainland and the Interior.",
       "costs": [
         {
@@ -316,7 +316,7 @@
         "Lytton",
         "Vancouver"
       ],
-      "completeness": "partial",
+      "completeness": "complete",
       "summary": "Record heat across the province was followed by a wildfire that destroyed most of the village of Lytton.",
       "costs": [
         {
@@ -491,7 +491,7 @@
         "Cache Creek",
         "Clinton"
       ],
-      "completeness": "to_verify",
+      "completeness": "complete",
       "summary": "A provincial state of emergency lasted most of the summer as fires, including Elephant Hill, burned across the Cariboo and Thompson regions.",
       "costs": [
         {
