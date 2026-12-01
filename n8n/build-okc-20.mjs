@@ -120,7 +120,7 @@ const nodes = [
     parameters: { method: 'POST', url: 'https://api.anthropic.com/v1/messages', authentication: 'predefinedCredentialType', nodeCredentialType: 'anthropicApi',
       sendHeaders: true, headerParameters: { parameters: [{ name: 'anthropic-version', value: '2023-06-01' }, { name: 'anthropic-beta', value: 'server-side-fallback-2026-07-01' }] },
       sendBody: true, specifyBody: 'json',
-      jsonBody: expr("={{ JSON.stringify({ model: 'claude-opus-5-5', max_tokens: 16000, output_config: { effort: 'medium' }, fallbacks: 'default', system: $('Prompts').first().json.research_system, tools: [ { type: 'web_search_20260209', name: 'web_search', max_uses: 5, user_location: { type: 'approximate', region: 'British Columbia', country: 'CA', timezone: 'America/Vancouver' } }, { type: 'web_fetch_20260209', name: 'web_fetch', max_uses: 4 } ], messages: [ { role: 'user', content: $json.researchInput } ] }) }}"),
+      jsonBody: expr("={{ JSON.stringify({ model: 'claude-opus-5-5', max_tokens: 16000, output_config: { effort: 'medium' }, fallbacks: 'default', system: $('Prompts').first().json.research_system, tools: [ { type: 'web_search_20260209', name: 'web_search', max_uses: 15, user_location: { type: 'approximate', region: 'British Columbia', country: 'CA', timezone: 'America/Vancouver' } }, { type: 'web_fetch_20260209', name: 'web_fetch', max_uses: 10 } ], messages: [ { role: 'user', content: $json.researchInput } ] }) }}"),
       options: { timeout: 600000, batching: { batch: { batchSize: 1, batchInterval: 2000 } } } },
     credentials: anthropicCred },
   { id: 'c3', name: 'Build changes', type: 'n8n-nodes-base.code', typeVersion: 2, position: [2640, -160], onError: 'continueErrorOutput',
