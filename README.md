@@ -19,8 +19,6 @@ This site will replace the current ourkidsclimate.ca (repo `Vanmikey62/ourkidscl
 
 Map: `src/data/bc-map.json`, built by `node scripts/build-map.mjs` from B.C. open data (legal regional district boundaries plus the Northern Rockies, clipped to land with the Freshwater Atlas watershed groups, simplified with mapshaper). Re-run it only if boundaries or `data/regions.json` change; the output is committed.
 
-Later phases (not built yet): "Ask the data" Worker.
-
 ## Editing the data
 
 1. Make the change on a branch and open a pull request (n8n will do this automatically later).
