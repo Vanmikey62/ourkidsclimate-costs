@@ -1,6 +1,6 @@
 {
   "_note": "Source of truth for the site. One object per event. Cost figures are never overwritten: add a new cost record and set its 'supersedes' to the id it replaces. amount_cad stays null until the figure is checked against its source. See data/README.md.",
-  "updated": "2026-11-30",
+  "updated": "2026-12-01",
   "events": [
     {
       "id": "2023-08-okanagan-shuswap-wildfires",
@@ -21,7 +21,7 @@
         "Celista",
         "Adams Lake"
       ],
-      "completeness": "to_verify",
+      "completeness": "partial",
       "summary": "Fires around West Kelowna and the Shuswap forced large evacuations and destroyed homes in both areas.",
       "costs": [
         {
@@ -37,6 +37,20 @@
           "supersedes": null,
           "in_total": true,
           "note": "IBC release · status to confirm"
+        },
+        {
+          "id": "insured-2",
+          "type": "insured",
+          "program": "IBC / CatIQ",
+          "amount_cad": 720000000,
+          "dollar_year": 2023,
+          "status": "preliminary",
+          "as_of": "2023-10-03",
+          "source_org": "Insurance Bureau of Canada",
+          "source_url": "https://www.ibc.ca/news-insights/news/okanagan-and-shuswap-area-wildfires-cause-over-720-million-in-insured-damage",
+          "supersedes": "insured-1",
+          "in_total": true,
+          "note": "CatIQ initial estimate; more than $720M"
         },
         {
           "id": "public-1",
@@ -56,7 +70,7 @@
       "sources": [
         {
           "label": "IBC release",
-          "url": null
+          "url": "https://www.ibc.ca/news-insights/news/okanagan-and-shuswap-area-wildfires-cause-over-720-million-in-insured-damage"
         },
         {
           "label": "CDD record",
@@ -135,7 +149,7 @@
         "Princeton",
         "Chilliwack"
       ],
-      "completeness": "to_verify",
+      "completeness": "complete",
       "summary": "Record rainfall flooded the Sumas Prairie, Merritt and Princeton and cut every highway link between the Lower Mainland and the Interior.",
       "costs": [
         {
@@ -167,6 +181,34 @@
           "note": "Revised insured estimate"
         },
         {
+          "id": "insured-3",
+          "type": "insured",
+          "program": "IBC / CatIQ",
+          "amount_cad": 450000000,
+          "dollar_year": 2021,
+          "status": "preliminary",
+          "as_of": "2021-12-09",
+          "source_org": "Insurance Bureau of Canada",
+          "source_url": "https://newswire.ca/news-releases/british-columbia-floods-cause-450-million-in-insured-damage-866808993.html",
+          "supersedes": "insured-2",
+          "in_total": true,
+          "note": "CatIQ preliminary estimate"
+        },
+        {
+          "id": "insured-4",
+          "type": "insured",
+          "program": "IBC / CatIQ",
+          "amount_cad": 675000000,
+          "dollar_year": 2021,
+          "status": "revised",
+          "as_of": "2022-06-15",
+          "source_org": "Insurance Bureau of Canada",
+          "source_url": "https://www.ibc.ca/news-insights/news/insured-losses-from-2021-floods-in-bc-now-675-million",
+          "supersedes": "insured-3",
+          "in_total": true,
+          "note": "CatIQ updated estimate, June 2022"
+        },
+        {
           "id": "public-1",
           "type": "public",
           "program": "Federal DFAA",
@@ -179,12 +221,26 @@
           "supersedes": null,
           "in_total": true,
           "note": "Payments ongoing"
+        },
+        {
+          "id": "public-2",
+          "type": "public",
+          "program": "Federal DFAA",
+          "amount_cad": 1000000000,
+          "dollar_year": 2021,
+          "status": "preliminary",
+          "as_of": "2023-02-23",
+          "source_org": "Public Safety Canada",
+          "source_url": "https://www.canada.ca/en/public-safety-canada/news/2023/02/government-of-canada-provides-disaster-recovery-funding-to-british-columbia-for-2021-flood.html",
+          "supersedes": "public-1",
+          "in_total": true,
+          "note": "Federal DFAA advances to Feb. 2023: over $1B"
         }
       ],
       "sources": [
         {
           "label": "IBC release",
-          "url": null
+          "url": "https://www.ibc.ca/news-insights/news/insured-losses-from-2021-floods-in-bc-now-675-million"
         },
         {
           "label": "CDD record",
@@ -278,6 +334,20 @@
           "note": "Lytton fire only · to confirm"
         },
         {
+          "id": "insured-2",
+          "type": "insured",
+          "program": "IBC / CatIQ",
+          "amount_cad": 102000000,
+          "dollar_year": 2021,
+          "status": "revised",
+          "as_of": "2022-01-13",
+          "source_org": "Insurance Bureau of Canada",
+          "source_url": "https://www.ibc.ca/news-insights/news/insured-losses-in-lytton-bc-increase-to-102-million",
+          "supersedes": "insured-1",
+          "in_total": true,
+          "note": "Lytton fire only; CatIQ updated estimate"
+        },
+        {
           "id": "public-1",
           "type": "public",
           "program": "Lytton rebuild funding",
@@ -290,16 +360,72 @@
           "supersedes": null,
           "in_total": true,
           "note": "Rebuild funding · to confirm"
+        },
+        {
+          "id": "public-2",
+          "type": "public",
+          "program": "B.C. Lytton recovery",
+          "amount_cad": 21000000,
+          "dollar_year": 2022,
+          "status": "preliminary",
+          "as_of": "2022-06-23",
+          "source_org": "Province of B.C.",
+          "source_url": "https://news.gov.bc.ca/releases/2022PSSG0042-001003",
+          "supersedes": "public-1",
+          "in_total": true,
+          "note": "Lytton rebuild: B.C. and federal funding"
+        },
+        {
+          "id": "public-3",
+          "type": "public",
+          "program": "B.C. Lytton recovery",
+          "amount_cad": 18400000,
+          "dollar_year": 2021,
+          "status": "preliminary",
+          "as_of": "2022-06-23",
+          "source_org": "Province of B.C.",
+          "source_url": "https://news.gov.bc.ca/releases/2022PSSG0042-001003",
+          "supersedes": null,
+          "in_total": true,
+          "note": null
+        },
+        {
+          "id": "public-4",
+          "type": "public",
+          "program": "B.C. Lytton recovery",
+          "amount_cad": 9300000,
+          "dollar_year": 2021,
+          "status": "preliminary",
+          "as_of": "2022-06-23",
+          "source_org": "Province of B.C.",
+          "source_url": "https://news.gov.bc.ca/releases/2022PSSG0042-001003",
+          "supersedes": null,
+          "in_total": true,
+          "note": null
+        },
+        {
+          "id": "public-5",
+          "type": "public",
+          "program": "Federal Lytton rebuild",
+          "amount_cad": 77000000,
+          "dollar_year": 2022,
+          "status": "preliminary",
+          "as_of": "2025-01-23",
+          "source_org": "Public Safety Canada",
+          "source_url": "https://www.publicsafety.gc.ca/cnt/trnsprnc/brfng-mtrls/prlmntry-bndrs/20250130/10-en.aspx",
+          "supersedes": null,
+          "in_total": true,
+          "note": null
         }
       ],
       "sources": [
         {
           "label": "IBC release",
-          "url": null
+          "url": "https://www.ibc.ca/news-insights/news/insured-losses-in-lytton-bc-increase-to-102-million"
         },
         {
           "label": "B.C. Gov News",
-          "url": null
+          "url": "https://news.gov.bc.ca/releases/2022PSSG0042-001003"
         }
       ],
       "attribution": {
@@ -365,7 +491,7 @@
         "Cache Creek",
         "Clinton"
       ],
-      "completeness": "to_verify",
+      "completeness": "complete",
       "summary": "A provincial state of emergency lasted most of the summer as fires, including Elephant Hill, burned across the Cariboo and Thompson regions.",
       "costs": [
         {
@@ -383,6 +509,20 @@
           "note": "IBC release · to confirm"
         },
         {
+          "id": "insured-2",
+          "type": "insured",
+          "program": "IBC / CatIQ",
+          "amount_cad": 127000000,
+          "dollar_year": 2017,
+          "status": "preliminary",
+          "as_of": "2017-09-27",
+          "source_org": "Insurance Bureau of Canada",
+          "source_url": "https://newswire.ca/news-releases/british-columbia-wildfires-cause-more-than-127-million-in-insured-damage-648225973.html",
+          "supersedes": "insured-1",
+          "in_total": true,
+          "note": "Williams Lake and Elephant Hill fires only"
+        },
+        {
           "id": "public-1",
           "type": "public",
           "program": "Federal DFAA",
@@ -395,12 +535,26 @@
           "supersedes": null,
           "in_total": true,
           "note": "DFAA · to confirm"
+        },
+        {
+          "id": "public-2",
+          "type": "public",
+          "program": "Federal DFAA",
+          "amount_cad": 175000000,
+          "dollar_year": 2017,
+          "status": "preliminary",
+          "as_of": "2018-01-04",
+          "source_org": "Public Safety Canada",
+          "source_url": "https://www.canada.ca/en/public-safety-canada/news/2018/01/government_of_canadamakes175millionpaymenttobcforwildfirerecover.html",
+          "supersedes": "public-1",
+          "in_total": true,
+          "note": "Federal DFAA advance, Jan. 2018"
         }
       ],
       "sources": [
         {
           "label": "IBC release",
-          "url": null
+          "url": "https://newswire.ca/news-releases/british-columbia-wildfires-cause-more-than-127-million-in-insured-damage-648225973.html"
         },
         {
           "label": "CDD record",
@@ -495,6 +649,20 @@
           "supersedes": null,
           "in_total": true,
           "note": "CDD · to confirm"
+        },
+        {
+          "id": "public-2",
+          "type": "public",
+          "program": "Federal contribution",
+          "amount_cad": 2000000,
+          "dollar_year": 2007,
+          "status": "preliminary",
+          "as_of": "2007-01-18",
+          "source_org": "Government of Canada",
+          "source_url": "https://www.canada.ca/en/news/archive/2007/01/canada-new-government-provides-2-million-stanley-park-restoration.html",
+          "supersedes": "public-1",
+          "in_total": true,
+          "note": "Federal Stanley Park contribution only"
         }
       ],
       "sources": [
@@ -571,6 +739,20 @@
           "supersedes": null,
           "in_total": true,
           "note": "May be unavailable"
+        },
+        {
+          "id": "insured-2",
+          "type": "insured",
+          "program": "IBC",
+          "amount_cad": 200000000,
+          "dollar_year": 2003,
+          "status": "preliminary",
+          "as_of": "2023-10-03",
+          "source_org": "Insurance Bureau of Canada",
+          "source_url": "https://www.ibc.ca/news-insights/news/okanagan-and-shuswap-area-wildfires-cause-over-720-million-in-insured-damage",
+          "supersedes": "insured-1",
+          "in_total": true,
+          "note": "Okanagan Mountain Park fire only"
         },
         {
           "id": "public-1",
