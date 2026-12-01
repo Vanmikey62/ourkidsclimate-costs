@@ -39,6 +39,13 @@ test('inflation adjustment uses CPI(base) / CPI(year)', () => {
   assert.equal(cpiReady([e], { base_year: null, values: {} }), false);
 });
 
+test('a year newer than the CPI table uses the latest value; a gap inside it does not', () => {
+  assert.equal(toReal(168e6, 2027, cpi), 168e6);
+  assert.equal(toReal(100e6, 2019, cpi), null);
+  const e = event([rec({ id: 'i1', type: 'insured', amount_cad: 1e6, dollar_year: 2027, status: 'final' })]);
+  assert.equal(cpiReady([e], cpi), true);
+});
+
 test('unchecked figures stay out of totals', () => {
   const e = event([rec({ id: 'i1', type: 'insured', amount_cad: null, status: 'to_verify', source_url: null })]);
   assert.deepEqual(eventTotals(e, cpi).insured, { nominal: null, real: null });

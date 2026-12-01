@@ -40,17 +40,29 @@ export function activeCosts(event) {
   return event.costs.filter((c) => !replaced.has(c.id));
 }
 
+/** Latest year in the CPI table. */
+const latestCpiYear = (cpi) => Math.max(...Object.keys(cpi.values || {}).map(Number));
+
+/**
+ * CPI value for a year. A year newer than the table (a figure from early in a year whose
+ * monthly index isn't out yet) uses the latest value, so it is shown about as reported.
+ */
+export function cpiFor(year, cpi) {
+  if (cpi.values[year] != null) return cpi.values[year];
+  return year > latestCpiYear(cpi) ? cpi.values[latestCpiYear(cpi)] ?? null : null;
+}
+
 /** True when base_year and every dollar_year that carries an amount have a CPI value. */
 export function cpiReady(events, cpi) {
   if (!cpi.base_year || cpi.values[cpi.base_year] == null) return false;
   return events.every((e) =>
-    e.costs.every((c) => c.amount_cad == null || cpi.values[c.dollar_year] != null));
+    e.costs.every((c) => c.amount_cad == null || cpiFor(c.dollar_year, cpi) != null));
 }
 
 /** Amount restated in base-year dollars (null when it can't be). */
 export function toReal(amount, dollarYear, cpi) {
   if (amount == null) return null;
-  const from = cpi.values[dollarYear];
+  const from = cpiFor(dollarYear, cpi);
   const to = cpi.values[cpi.base_year];
   if (from == null || to == null) return null;
   return Math.round((amount * to) / from);
@@ -135,7 +147,7 @@ export function validate(data, regionsFile, cpi) {
         if (!isUrl(c.source_url)) err(`${cat}: a figure needs an https source_url`);
         if (!nonEmpty(c.source_org)) err(`${cat}: a figure needs a source_org`);
         if (!YMD.test(c.as_of || '')) err(`${cat}: a figure needs as_of (YYYY-MM-DD, the date the source published it)`);
-        if (cpi.base_year && cpi.values[c.dollar_year] == null) err(`${cat}: no CPI value for ${c.dollar_year} in data/cpi-bc.json`);
+        if (cpi.base_year && cpiFor(c.dollar_year, cpi) == null) err(`${cat}: no CPI value for ${c.dollar_year} in data/cpi-bc.json`);
       }
       if (c.source_url != null && !isUrl(c.source_url)) err(`${cat}: source_url must be https`);
     });
