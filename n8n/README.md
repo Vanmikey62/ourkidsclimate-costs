@@ -10,7 +10,7 @@ What it does:
 2. **Screen** (Claude Haiku 5.5, structured output): groups the headlines by disaster and keeps up to 5 leads, labelled `cost_update`, `new_event` or `media_only`.
 3. **Research** (Claude Opus 5.5 with web search and web fetch, one lead at a time): finds the primary source and proposes changes as JSON. A dollar figure must come from a page it fetched.
 4. **Build changes** (Code): applies the proposals to `data/events.json` without overwriting anything (revisions are new cost records with `supersedes`), drops figures without a source, link or date, and writes the pull request text.
-5. Commits to a new branch `okc-20/<date-time>`, opens a pull request (holding the proposal and a fingerprint (SHA-256) of a secret review token), and emails REVIEWER_EMAIL_SET_IN_N8N with **Approve** and **Decline / edit** buttons. Nothing is published until a button on the review page (OKC-21, below) is pressed. Don't merge these pull requests on GitHub.
+5. Commits to a new branch `okc-20/<date-time>`, opens a pull request (holding the proposal and a fingerprint (SHA-256) of a secret review token), and emails the reviewer (address set in the n8n Gmail nodes, not stored here) with **Approve** and **Decline / edit** buttons. Nothing is published until a button on the review page (OKC-21, below) is pressed. Don't merge these pull requests on GitHub.
 
 A quiet week opens no pull request and sends no email. Any error goes to the same address as "OKC-20 weekly watcher: N error(s)".
 

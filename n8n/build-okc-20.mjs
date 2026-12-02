@@ -15,7 +15,9 @@ const regions = JSON.parse(readFileSync(join(here, '..', 'data', 'regions.json')
 
 const REPO = 'Vanmikey62/ourkidsclimate-costs';
 const GH = `https://api.github.com/repos/${REPO}`;
-const REVIEWER = 'REVIEWER_EMAIL_SET_IN_N8N';
+// The reviewer's address is kept out of the repo: the live n8n nodes hold it. Set OKC_REVIEWER_EMAIL
+// when rebuilding the workflow file to import it; otherwise the file has a placeholder to fill in n8n.
+const REVIEWER = process.env.OKC_REVIEWER_EMAIL || 'REVIEWER_EMAIL_SET_IN_N8N';
 
 const gn = (q) => `https://news.google.com/rss/search?hl=en-CA&gl=CA&ceid=CA:en&q=${encodeURIComponent(q).replace(/%20/g, '+')}`;
 const FEEDS = [
