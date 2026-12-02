@@ -13,7 +13,7 @@ const TBD = 'To verify';
         {e.image.credit}{e.image.licence_url
           ? <>, <a href={e.image.licence_url} target="_blank" rel="noopener license">{e.image.licence}</a></>
           : <>, {e.image.licence}</>}
-        {e.image.source_url && <>, via <a href={e.image.source_url} target="_blank" rel="noopener">Wikimedia Commons</a> (resized)</>}
+        {e.image.source_url && <>, via <a href={e.image.source_url} target="_blank" rel="noopener">{/pixabay\.com/.test(e.image.source_url) ? 'Pixabay' : 'Wikimedia Commons'}</a> (resized)</>}
       </figcaption>
     </figure>
   ) : <HazardArt hazard={e.hazard} name={e.hazardName} />}
