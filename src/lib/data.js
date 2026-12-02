@@ -34,11 +34,17 @@ function prepare(e) {
     const recs = active.filter((c) => c.type === type);
     const t = totals[type];
     const latest = recs[recs.length - 1];
+    // Nothing counted here, but figures counted on another card (in_total: false): show those, muted.
+    const elsewhere = t.nominal == null ? recs.filter((c) => c.amount_cad != null) : [];
+    const sumOf = (f) => { const v = elsewhere.map(f); return !v.length || v.some((x) => x == null) ? null : v.reduce((s, x) => s + x, 0); };
+    const en = sumOf((c) => c.amount_cad);
+    const er = sumOf((c) => toReal(c.amount_cad, c.dollar_year, cpi));
     return {
-      n: formatCAD(t.nominal),
-      r: formatCAD(t.real) || formatCAD(t.nominal),
+      n: formatCAD(t.nominal) || formatCAD(en),
+      r: formatCAD(t.real) || formatCAD(t.nominal) || formatCAD(er) || formatCAD(en),
       known: t.nominal != null,
-      note: recs.map((c) => c.note).filter(Boolean).join(' · ') || (latest ? COST_STATUS[latest.status] : 'No record yet'),
+      elsewhere: en != null,
+      note: [...new Set(recs.map((c) => c.note).filter(Boolean))].join(' · ') || (latest ? COST_STATUS[latest.status] : 'No record yet'),
       status: latest ? COST_STATUS[latest.status] : null,
     };
   };

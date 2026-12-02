@@ -32,12 +32,12 @@ const TBD = 'To verify';
   <div class="money">
     <div class="box ins">
       <span class="k">Insured</span>
-      <span class="v" data-n={e.insured.n || TBD} data-r={e.insured.r || TBD}>{e.insured.n || TBD}</span>
+      <span class:list={['v', { elsewhere: e.insured.elsewhere }]} data-n={e.insured.n || TBD} data-r={e.insured.r || TBD}>{e.insured.n || TBD}</span>
       <span class="note">{e.insured.note}</span>
     </div>
     <div class="box pub">
       <span class="k">Government / uninsured</span>
-      <span class="v" data-n={e.public.n || TBD} data-r={e.public.r || TBD}>{e.public.n || TBD}</span>
+      <span class:list={['v', { elsewhere: e.public.elsewhere }]} data-n={e.public.n || TBD} data-r={e.public.r || TBD}>{e.public.n || TBD}</span>
       <span class="note">{e.public.note}</span>
     </div>
   </div>
@@ -105,6 +105,7 @@ const TBD = 'To verify';
   .box .note { font-size: 11px; }
   .ins { background: var(--blue-tint); color: var(--blue-dark); } .ins .v { color: var(--blue); }
   .pub { background: var(--amber-tint); color: var(--amber-dark); } .pub .v { color: var(--amber); }
+  .box .v.elsewhere { color: var(--ink-3); font-weight: 600; }
   .history { border: 1px solid var(--line); border-radius: 10px; padding: 12px; display: flex; flex-direction: column; gap: 8px; }
   .h { font-size: 12px; font-weight: 700; color: var(--ink); display: inline-flex; align-items: center; gap: 6px; }
   .row { display: flex; justify-content: space-between; gap: 8px; font-size: 12px; color: var(--ink-3); }
