@@ -1,3 +1,2 @@
-# Pre-launch: keep this preview out of search engines until it replaces ourkidsclimate.ca.
 User-agent: *
-Disallow: /
+Allow: /
