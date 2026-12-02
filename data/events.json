@@ -1097,7 +1097,15 @@
         }
       ],
       "attribution": null,
-      "image": null,
+      "image": {
+        "file": "/img/events/2009-01-fraser-valley-rainstorm.jpg",
+        "position": "center",
+        "alt": "Farm fields under floodwater near Abbotsford",
+        "credit": "Flooded fields near Abbotsford, Jan. 19, 2009. Image: Murray Foubister",
+        "licence": "CC BY-SA 2.0",
+        "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Flooded_fields_around_Abbottsford,_BC_(19345612851).jpg"
+      },
       "media_note": null,
       "media": []
     },
@@ -1171,7 +1179,15 @@
         }
       ],
       "attribution": null,
-      "image": null,
+      "image": {
+        "file": "/img/events/2015-08-south-coast-windstorm.jpg",
+        "position": "center",
+        "alt": "A large tree uprooted onto a Vancouver street after the windstorm",
+        "credit": "Uprooted tree in Vancouver, Aug. 30, 2015. Image: Rod Raglin",
+        "licence": "CC BY-SA 2.0",
+        "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Vancouver_Windstorm_Aug._29,_2015_(20984437342).jpg"
+      },
       "media_note": null,
       "media": []
     },
@@ -1417,7 +1433,15 @@
         }
       ],
       "attribution": null,
-      "image": null,
+      "image": {
+        "file": "/img/events/2024-10-south-coast-atmospheric-river.jpg",
+        "position": "center",
+        "alt": "Farmland in Surrey under floodwater after the atmospheric river",
+        "credit": "Flooded farmland in Surrey, Oct. 19, 2024. Image: DJ Cane",
+        "licence": "CC BY-SA 4.0",
+        "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Surrey_flood_2024-10-19.jpeg"
+      },
       "media_note": null,
       "media": []
     },
@@ -1576,7 +1600,15 @@
         }
       ],
       "attribution": null,
-      "image": null,
+      "image": {
+        "file": "/img/events/2009-05-wildfire-season.jpg",
+        "position": "center",
+        "alt": "Smoke rising from the Terrace Mountain fire above Okanagan Lake",
+        "credit": "Terrace Mountain fire, August 2009. Image: Jack Borno",
+        "licence": "CC BY-SA 3.0",
+        "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Terrace_Mountain_Fire_2009_-_panoramio.jpg"
+      },
       "media_note": null,
       "media": []
     },
@@ -1673,7 +1705,15 @@
         }
       ],
       "attribution": null,
-      "image": null,
+      "image": {
+        "file": "/img/events/2018-08-wildfire-season.jpg",
+        "position": "center",
+        "alt": "Satellite view of smoke from many wildfires covering central B.C.",
+        "credit": "Wildfires over B.C., Aug. 8, 2018. NASA",
+        "licence": "Public domain",
+        "licence_url": null,
+        "source_url": "https://commons.wikimedia.org/wiki/File:British_columbia_fires_august_8.jpg"
+      },
       "media_note": null,
       "media": []
     },
@@ -1770,7 +1810,15 @@
         }
       ],
       "attribution": null,
-      "image": null,
+      "image": {
+        "file": "/img/events/2021-07-wildfire-season.jpg",
+        "position": "center",
+        "alt": "Flames crowning through trees in the Sparks Lake fire",
+        "credit": "Sparks Lake fire near Red Lake, July 9, 2021. Image: Murray Foubister",
+        "licence": "CC BY-SA 2.0",
+        "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:The_Sparks_Lake_fire_crowning_just_SW_of_Red_Lake.jpg"
+      },
       "media_note": null,
       "media": []
     },
@@ -1872,7 +1920,15 @@
         }
       ],
       "attribution": null,
-      "image": null,
+      "image": {
+        "file": "/img/events/2023-04-wildfire-season.jpg",
+        "position": "center",
+        "alt": "Satellite view of the Donnie Creek fire burning in northeast B.C.",
+        "credit": "Donnie Creek fire, May 18, 2023. European Space Agency (contains Copernicus Sentinel data)",
+        "licence": "Attribution",
+        "licence_url": null,
+        "source_url": "https://commons.wikimedia.org/wiki/File:Donnie_Creek_fire_ESA24921348.jpg"
+      },
       "media_note": null,
       "media": []
     },
@@ -1965,7 +2021,15 @@
         }
       ],
       "attribution": null,
-      "image": null,
+      "image": {
+        "file": "/img/events/2024-05-wildfire-season.jpg",
+        "position": "center",
+        "alt": "Satellite view of wildfires burning near Fort Nelson",
+        "credit": "Fires near Fort Nelson, May 11, 2024. Copernicus Sentinel data processed by Pierre Markuse",
+        "licence": "CC BY 2.0",
+        "licence_url": "https://creativecommons.org/licenses/by/2.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Fires_near_Fort_Nelson,_British_Columbia,_Canada_-_May_11th,_2024_(53716226486).jpg"
+      },
       "media_note": null,
       "media": []
     },
@@ -2023,7 +2087,15 @@
         }
       ],
       "attribution": null,
-      "image": null,
+      "image": {
+        "file": "/img/events/2010-07-wildfire-season.jpg",
+        "position": "center",
+        "alt": "A large smoke plume from the Binta Lake fire over forest",
+        "credit": "Binta Lake fire, Aug. 1, 2010. Image: Roger Ahlbrand",
+        "licence": "CC BY 2.0",
+        "licence_url": "https://creativecommons.org/licenses/by/2.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Binta_Lake_Fire,_August_2010.jpg"
+      },
       "media_note": null,
       "media": []
     },
@@ -2342,7 +2414,15 @@
         }
       ],
       "attribution": null,
-      "image": null,
+      "image": {
+        "file": "/img/events/2015-07-wildfire-season.jpg",
+        "position": "center",
+        "alt": "Satellite view of wildfire smoke drifting across southern B.C.",
+        "credit": "Fires and smoke over B.C., July 2015. NASA MODIS (Jeff Schmaltz, NASA GSFC)",
+        "licence": "Public domain",
+        "licence_url": null,
+        "source_url": "https://commons.wikimedia.org/wiki/File:Fires_and_smoke_in_British_Columbia_(MODIS_2015-07-27).jpg"
+      },
       "media_note": null,
       "media": []
     },
@@ -2465,7 +2545,15 @@
         }
       ],
       "attribution": null,
-      "image": null,
+      "image": {
+        "file": "/img/events/2019-07-wildfire-season.jpg",
+        "position": "center",
+        "alt": "False-colour satellite view of the Richter Creek fire burn scar west of Osoyoos",
+        "credit": "Richter Creek fire west of Osoyoos, May 15, 2019. Copernicus Sentinel data processed by Pierre Markuse",
+        "licence": "CC BY 2.0",
+        "licence_url": "https://creativecommons.org/licenses/by/2.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Richter_Creek_Wildfire_12_kilometers_west_of_Osoyoos,_British_Columbia,_Canada_-_May_15th,_2019_(47814224902).jpg"
+      },
       "media_note": null,
       "media": []
     },
@@ -2524,7 +2612,15 @@
         }
       ],
       "attribution": null,
-      "image": null,
+      "image": {
+        "file": "/img/events/2020-07-wildfire-season.jpg",
+        "position": "center",
+        "alt": "Satellite view of smoke from the Talbott Creek fire in the Kootenays",
+        "credit": "Talbott Creek fire, Central Kootenay, Sept. 11, 2020. Copernicus Sentinel data processed by Pierre Markuse",
+        "licence": "CC BY 2.0",
+        "licence_url": "https://creativecommons.org/licenses/by/2.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Talbott_Creek_wildfire_(N51250),_Central_Kootenay,_British_Columbia,_Canada_-_September_11th,_2020_(50333723787).jpg"
+      },
       "media_note": null,
       "media": []
     },
@@ -2602,7 +2698,15 @@
         }
       ],
       "attribution": null,
-      "image": null,
+      "image": {
+        "file": "/img/events/2022-07-wildfire-season.jpg",
+        "position": "center",
+        "alt": "Satellite view of thick wildfire smoke over southwestern B.C.",
+        "credit": "Late-season wildfire smoke over southwest B.C., Oct. 18, 2022. NASA MODIS",
+        "licence": "Public domain",
+        "licence_url": null,
+        "source_url": "https://commons.wikimedia.org/wiki/File:Smoke_from_Late-Season_Wildfires_Drops_Air_Quality_in_Vancouver_and_Seattle_(MODIS).jpg"
+      },
       "media_note": null,
       "media": []
     },
@@ -2659,7 +2763,15 @@
         }
       ],
       "attribution": null,
-      "image": null,
+      "image": {
+        "file": "/img/events/2025-07-wildfire-season.jpg",
+        "position": "center",
+        "alt": "Aerial view of wildfire smoke rising from forest on Vancouver Island",
+        "credit": "Wildfire near Cameron Lake, Vancouver Island, Aug. 10, 2025. Image: Joe Carr",
+        "licence": "CC BY-SA 4.0",
+        "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:2025_Cameron_Lake_wildfire.jpg"
+      },
       "media_note": null,
       "media": []
     },
