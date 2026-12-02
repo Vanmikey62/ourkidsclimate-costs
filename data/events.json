@@ -1792,6 +1792,700 @@
       "image": null,
       "media_note": null,
       "media": []
+    },
+    {
+      "id": "2010-07-wildfire-season",
+      "title": "2010 wildfire season",
+      "hazard": "wildfire",
+      "start": "2010-07",
+      "end": null,
+      "when": "2010",
+      "regions": [
+        "cariboo"
+      ],
+      "places": [],
+      "completeness": "partial",
+      "summary": "About 1,670 wildfires burned 337,000 hectares, three times the average, forcing numerous evacuations throughout the Cariboo. The largest single fire, at Binta Lake south of Burns Lake, burned 40,000 hectares.",
+      "costs": [
+        {
+          "id": "insured-1",
+          "type": "insured",
+          "program": null,
+          "amount_cad": null,
+          "dollar_year": 2010,
+          "status": "to_verify",
+          "as_of": null,
+          "source_org": null,
+          "source_url": null,
+          "supersedes": null,
+          "in_total": true,
+          "note": "No figure found yet"
+        },
+        {
+          "id": "public-1",
+          "type": "public",
+          "program": "B.C. wildfire suppression",
+          "amount_cad": 212200000,
+          "dollar_year": 2010,
+          "status": "preliminary",
+          "as_of": "2026-02-03",
+          "source_org": "BC Wildfire Service",
+          "source_url": "https://www2.gov.bc.ca/gov/content/safety/wildfire-status/about-bcws/wildfire-statistics/wildfire-averages",
+          "supersedes": null,
+          "in_total": true,
+          "note": "B.C. firefighting cost"
+        }
+      ],
+      "sources": [
+        {
+          "label": "B.C. Wildfire Service: wildfire season summary",
+          "url": "https://www2.gov.bc.ca/gov/content/safety/wildfire-status/about-bcws/wildfire-history/wildfire-season-summary"
+        },
+        {
+          "label": "B.C. Wildfire Service: wildfire averages (cost by year)",
+          "url": "https://www2.gov.bc.ca/gov/content/safety/wildfire-status/about-bcws/wildfire-statistics/wildfire-averages"
+        }
+      ],
+      "attribution": null,
+      "image": null,
+      "media_note": null,
+      "media": []
+    },
+    {
+      "id": "2011-07-wildfire-season",
+      "title": "2011 wildfire season",
+      "hazard": "wildfire",
+      "start": "2011-07",
+      "end": null,
+      "when": "2011",
+      "regions": [
+        "central-okanagan"
+      ],
+      "places": [
+        "West Kelowna"
+      ],
+      "completeness": "partial",
+      "summary": "A quiet season: about 650 wildfires burned 12,600 hectares. Only one fire, the Bear Creek Park fire in West Kelowna, caused an evacuation order.",
+      "costs": [
+        {
+          "id": "insured-1",
+          "type": "insured",
+          "program": null,
+          "amount_cad": null,
+          "dollar_year": 2011,
+          "status": "to_verify",
+          "as_of": null,
+          "source_org": null,
+          "source_url": null,
+          "supersedes": null,
+          "in_total": true,
+          "note": "No figure found yet"
+        },
+        {
+          "id": "public-1",
+          "type": "public",
+          "program": "B.C. wildfire suppression",
+          "amount_cad": 53500000,
+          "dollar_year": 2011,
+          "status": "preliminary",
+          "as_of": "2026-02-03",
+          "source_org": "BC Wildfire Service",
+          "source_url": "https://www2.gov.bc.ca/gov/content/safety/wildfire-status/about-bcws/wildfire-statistics/wildfire-averages",
+          "supersedes": null,
+          "in_total": true,
+          "note": "B.C. firefighting cost"
+        }
+      ],
+      "sources": [
+        {
+          "label": "B.C. Wildfire Service: wildfire season summary",
+          "url": "https://www2.gov.bc.ca/gov/content/safety/wildfire-status/about-bcws/wildfire-history/wildfire-season-summary"
+        },
+        {
+          "label": "B.C. Wildfire Service: wildfire averages (cost by year)",
+          "url": "https://www2.gov.bc.ca/gov/content/safety/wildfire-status/about-bcws/wildfire-statistics/wildfire-averages"
+        }
+      ],
+      "attribution": null,
+      "image": null,
+      "media_note": null,
+      "media": []
+    },
+    {
+      "id": "2012-07-wildfire-season",
+      "title": "2012 wildfire season",
+      "hazard": "wildfire",
+      "start": "2012-07",
+      "end": null,
+      "when": "2012",
+      "regions": [
+        "central-okanagan",
+        "northern-rockies"
+      ],
+      "places": [
+        "Peachland"
+      ],
+      "completeness": "partial",
+      "summary": "About 1,650 wildfires burned 102,000 hectares. Fires near Peachland (Trepanier Creek) and east of Fort Nelson (White Spruce Creek) caused evacuation orders.",
+      "costs": [
+        {
+          "id": "insured-1",
+          "type": "insured",
+          "program": null,
+          "amount_cad": null,
+          "dollar_year": 2012,
+          "status": "to_verify",
+          "as_of": null,
+          "source_org": null,
+          "source_url": null,
+          "supersedes": null,
+          "in_total": true,
+          "note": "No figure found yet"
+        },
+        {
+          "id": "public-1",
+          "type": "public",
+          "program": "B.C. wildfire suppression",
+          "amount_cad": 133600000,
+          "dollar_year": 2012,
+          "status": "preliminary",
+          "as_of": "2026-02-03",
+          "source_org": "BC Wildfire Service",
+          "source_url": "https://www2.gov.bc.ca/gov/content/safety/wildfire-status/about-bcws/wildfire-statistics/wildfire-averages",
+          "supersedes": null,
+          "in_total": true,
+          "note": "B.C. firefighting cost"
+        }
+      ],
+      "sources": [
+        {
+          "label": "B.C. Wildfire Service: wildfire season summary",
+          "url": "https://www2.gov.bc.ca/gov/content/safety/wildfire-status/about-bcws/wildfire-history/wildfire-season-summary"
+        },
+        {
+          "label": "B.C. Wildfire Service: wildfire averages (cost by year)",
+          "url": "https://www2.gov.bc.ca/gov/content/safety/wildfire-status/about-bcws/wildfire-statistics/wildfire-averages"
+        }
+      ],
+      "attribution": null,
+      "image": null,
+      "media_note": null,
+      "media": []
+    },
+    {
+      "id": "2013-07-wildfire-season",
+      "title": "2013 wildfire season",
+      "hazard": "wildfire",
+      "start": "2013-07",
+      "end": null,
+      "when": "2013",
+      "regions": [
+        "thompson-nicola"
+      ],
+      "places": [
+        "Ashcroft"
+      ],
+      "completeness": "partial",
+      "summary": "About 1,860 wildfires burned 18,300 hectares. The Spatsum Creek fire south of Ashcroft caused an evacuation order and briefly closed Highway 97C.",
+      "costs": [
+        {
+          "id": "insured-1",
+          "type": "insured",
+          "program": null,
+          "amount_cad": null,
+          "dollar_year": 2013,
+          "status": "to_verify",
+          "as_of": null,
+          "source_org": null,
+          "source_url": null,
+          "supersedes": null,
+          "in_total": true,
+          "note": "No figure found yet"
+        },
+        {
+          "id": "public-1",
+          "type": "public",
+          "program": "B.C. wildfire suppression",
+          "amount_cad": 122200000,
+          "dollar_year": 2013,
+          "status": "preliminary",
+          "as_of": "2026-02-03",
+          "source_org": "BC Wildfire Service",
+          "source_url": "https://www2.gov.bc.ca/gov/content/safety/wildfire-status/about-bcws/wildfire-statistics/wildfire-averages",
+          "supersedes": null,
+          "in_total": true,
+          "note": "B.C. firefighting cost"
+        }
+      ],
+      "sources": [
+        {
+          "label": "B.C. Wildfire Service: wildfire season summary",
+          "url": "https://www2.gov.bc.ca/gov/content/safety/wildfire-status/about-bcws/wildfire-history/wildfire-season-summary"
+        },
+        {
+          "label": "B.C. Wildfire Service: wildfire averages (cost by year)",
+          "url": "https://www2.gov.bc.ca/gov/content/safety/wildfire-status/about-bcws/wildfire-statistics/wildfire-averages"
+        }
+      ],
+      "attribution": null,
+      "image": null,
+      "media_note": null,
+      "media": []
+    },
+    {
+      "id": "2014-07-wildfire-season",
+      "title": "2014 wildfire season",
+      "hazard": "wildfire",
+      "start": "2014-07",
+      "end": null,
+      "when": "2014",
+      "regions": [
+        "cariboo",
+        "central-okanagan",
+        "thompson-nicola",
+        "okanagan-similkameen",
+        "bulkley-nechako"
+      ],
+      "places": [
+        "West Kelowna",
+        "Lytton",
+        "Houston"
+      ],
+      "completeness": "partial",
+      "summary": "About 1,480 wildfires burned 369,000 hectares. More than 4,500 people were under evacuation orders during the season, from fires near Quesnel, West Kelowna, Lytton, Penticton and Houston.",
+      "costs": [
+        {
+          "id": "insured-1",
+          "type": "insured",
+          "program": null,
+          "amount_cad": null,
+          "dollar_year": 2014,
+          "status": "to_verify",
+          "as_of": null,
+          "source_org": null,
+          "source_url": null,
+          "supersedes": null,
+          "in_total": true,
+          "note": "No figure found yet"
+        },
+        {
+          "id": "public-1",
+          "type": "public",
+          "program": "B.C. wildfire suppression",
+          "amount_cad": 297900000,
+          "dollar_year": 2014,
+          "status": "preliminary",
+          "as_of": "2026-02-03",
+          "source_org": "BC Wildfire Service",
+          "source_url": "https://www2.gov.bc.ca/gov/content/safety/wildfire-status/about-bcws/wildfire-statistics/wildfire-averages",
+          "supersedes": null,
+          "in_total": true,
+          "note": "B.C. firefighting cost"
+        }
+      ],
+      "sources": [
+        {
+          "label": "B.C. Wildfire Service: wildfire season summary",
+          "url": "https://www2.gov.bc.ca/gov/content/safety/wildfire-status/about-bcws/wildfire-history/wildfire-season-summary"
+        },
+        {
+          "label": "B.C. Wildfire Service: wildfire averages (cost by year)",
+          "url": "https://www2.gov.bc.ca/gov/content/safety/wildfire-status/about-bcws/wildfire-statistics/wildfire-averages"
+        }
+      ],
+      "attribution": null,
+      "image": null,
+      "media_note": null,
+      "media": []
+    },
+    {
+      "id": "2015-07-wildfire-season",
+      "title": "2015 wildfire season",
+      "hazard": "wildfire",
+      "start": "2015-07",
+      "end": null,
+      "when": "2015",
+      "regions": [
+        "cariboo",
+        "squamish-lillooet",
+        "vancouver-island",
+        "coast",
+        "thompson-nicola",
+        "central-okanagan",
+        "okanagan-similkameen",
+        "fraser-fort-george",
+        "kootenays"
+      ],
+      "places": [
+        "Rock Creek",
+        "Puntzi Lake",
+        "Oliver",
+        "Sechelt",
+        "Sproat Lake"
+      ],
+      "completeness": "partial",
+      "summary": "About 1,860 wildfires burned 281,000 hectares. More than 50 structures were destroyed, with major losses at Puntzi Lake and Rock Creek, and 1,144 homes were evacuated.",
+      "costs": [
+        {
+          "id": "insured-1",
+          "type": "insured",
+          "program": null,
+          "amount_cad": null,
+          "dollar_year": 2015,
+          "status": "to_verify",
+          "as_of": null,
+          "source_org": null,
+          "source_url": null,
+          "supersedes": null,
+          "in_total": true,
+          "note": "No figure found yet"
+        },
+        {
+          "id": "public-1",
+          "type": "public",
+          "program": "B.C. wildfire suppression",
+          "amount_cad": 277000000,
+          "dollar_year": 2015,
+          "status": "preliminary",
+          "as_of": "2026-02-03",
+          "source_org": "BC Wildfire Service",
+          "source_url": "https://www2.gov.bc.ca/gov/content/safety/wildfire-status/about-bcws/wildfire-statistics/wildfire-averages",
+          "supersedes": null,
+          "in_total": true,
+          "note": "B.C. firefighting cost"
+        }
+      ],
+      "sources": [
+        {
+          "label": "B.C. Wildfire Service: wildfire season summary",
+          "url": "https://www2.gov.bc.ca/gov/content/safety/wildfire-status/about-bcws/wildfire-history/wildfire-season-summary"
+        },
+        {
+          "label": "B.C. Wildfire Service: wildfire averages (cost by year)",
+          "url": "https://www2.gov.bc.ca/gov/content/safety/wildfire-status/about-bcws/wildfire-statistics/wildfire-averages"
+        }
+      ],
+      "attribution": null,
+      "image": null,
+      "media_note": null,
+      "media": []
+    },
+    {
+      "id": "2016-04-wildfire-season",
+      "title": "2016 wildfire season",
+      "hazard": "wildfire",
+      "start": "2016-04",
+      "end": null,
+      "when": "April – September 2016",
+      "regions": [
+        "peace-river"
+      ],
+      "places": [
+        "Fort St. John",
+        "Baldonnel",
+        "Charlie Lake",
+        "Taylor"
+      ],
+      "completeness": "partial",
+      "summary": "About 1,050 wildfires burned 100,000 hectares, most of them in an early spring outbreak around Fort St. John that led to evacuation orders near Baldonnel, Charlie Lake and Taylor.",
+      "costs": [
+        {
+          "id": "insured-1",
+          "type": "insured",
+          "program": null,
+          "amount_cad": null,
+          "dollar_year": 2016,
+          "status": "to_verify",
+          "as_of": null,
+          "source_org": null,
+          "source_url": null,
+          "supersedes": null,
+          "in_total": true,
+          "note": "No figure found yet"
+        },
+        {
+          "id": "public-1",
+          "type": "public",
+          "program": "B.C. wildfire suppression",
+          "amount_cad": 129000000,
+          "dollar_year": 2016,
+          "status": "preliminary",
+          "as_of": "2026-02-03",
+          "source_org": "BC Wildfire Service",
+          "source_url": "https://www2.gov.bc.ca/gov/content/safety/wildfire-status/about-bcws/wildfire-statistics/wildfire-averages",
+          "supersedes": null,
+          "in_total": true,
+          "note": "B.C. firefighting cost"
+        }
+      ],
+      "sources": [
+        {
+          "label": "B.C. Wildfire Service: wildfire season summary",
+          "url": "https://www2.gov.bc.ca/gov/content/safety/wildfire-status/about-bcws/wildfire-history/wildfire-season-summary"
+        },
+        {
+          "label": "B.C. Wildfire Service: wildfire averages (cost by year)",
+          "url": "https://www2.gov.bc.ca/gov/content/safety/wildfire-status/about-bcws/wildfire-statistics/wildfire-averages"
+        }
+      ],
+      "attribution": null,
+      "image": null,
+      "media_note": null,
+      "media": []
+    },
+    {
+      "id": "2019-07-wildfire-season",
+      "title": "2019 wildfire season",
+      "hazard": "wildfire",
+      "start": "2019-07",
+      "end": null,
+      "when": "2019",
+      "regions": [
+        "bulkley-nechako"
+      ],
+      "places": [
+        "Fraser Lake"
+      ],
+      "completeness": "partial",
+      "summary": "A quieter season: about 825 wildfires burned 21,000 hectares. The Lejac fire near Fraser Lake caused an evacuation order.",
+      "costs": [
+        {
+          "id": "insured-1",
+          "type": "insured",
+          "program": null,
+          "amount_cad": null,
+          "dollar_year": 2019,
+          "status": "to_verify",
+          "as_of": null,
+          "source_org": null,
+          "source_url": null,
+          "supersedes": null,
+          "in_total": true,
+          "note": "No figure found yet"
+        },
+        {
+          "id": "public-1",
+          "type": "public",
+          "program": "B.C. wildfire suppression",
+          "amount_cad": 182500000,
+          "dollar_year": 2019,
+          "status": "preliminary",
+          "as_of": "2026-02-03",
+          "source_org": "BC Wildfire Service",
+          "source_url": "https://www2.gov.bc.ca/gov/content/safety/wildfire-status/about-bcws/wildfire-statistics/wildfire-averages",
+          "supersedes": null,
+          "in_total": true,
+          "note": "B.C. firefighting cost"
+        }
+      ],
+      "sources": [
+        {
+          "label": "B.C. Wildfire Service: wildfire season summary",
+          "url": "https://www2.gov.bc.ca/gov/content/safety/wildfire-status/about-bcws/wildfire-history/wildfire-season-summary"
+        },
+        {
+          "label": "B.C. Wildfire Service: wildfire averages (cost by year)",
+          "url": "https://www2.gov.bc.ca/gov/content/safety/wildfire-status/about-bcws/wildfire-statistics/wildfire-averages"
+        }
+      ],
+      "attribution": null,
+      "image": null,
+      "media_note": null,
+      "media": []
+    },
+    {
+      "id": "2020-07-wildfire-season",
+      "title": "2020 wildfire season",
+      "hazard": "wildfire",
+      "start": "2020-07",
+      "end": null,
+      "when": "2020",
+      "regions": [
+        "okanagan-similkameen",
+        "kootenays"
+      ],
+      "places": [],
+      "completeness": "partial",
+      "summary": "A quiet season: about 670 wildfires burned 14,500 hectares. Fires of note included Christie Mountain in the Okanagan and Doctor Creek in the East Kootenay.",
+      "costs": [
+        {
+          "id": "insured-1",
+          "type": "insured",
+          "program": null,
+          "amount_cad": null,
+          "dollar_year": 2020,
+          "status": "to_verify",
+          "as_of": null,
+          "source_org": null,
+          "source_url": null,
+          "supersedes": null,
+          "in_total": true,
+          "note": "No figure found yet"
+        },
+        {
+          "id": "public-1",
+          "type": "public",
+          "program": "B.C. wildfire suppression",
+          "amount_cad": 193700000,
+          "dollar_year": 2020,
+          "status": "preliminary",
+          "as_of": "2026-02-03",
+          "source_org": "BC Wildfire Service",
+          "source_url": "https://www2.gov.bc.ca/gov/content/safety/wildfire-status/about-bcws/wildfire-statistics/wildfire-averages",
+          "supersedes": null,
+          "in_total": true,
+          "note": "B.C. firefighting cost"
+        }
+      ],
+      "sources": [
+        {
+          "label": "B.C. Wildfire Service: wildfire season summary",
+          "url": "https://www2.gov.bc.ca/gov/content/safety/wildfire-status/about-bcws/wildfire-history/wildfire-season-summary"
+        },
+        {
+          "label": "B.C. Wildfire Service: wildfire averages (cost by year)",
+          "url": "https://www2.gov.bc.ca/gov/content/safety/wildfire-status/about-bcws/wildfire-statistics/wildfire-averages"
+        }
+      ],
+      "attribution": null,
+      "image": null,
+      "media_note": null,
+      "media": []
+    },
+    {
+      "id": "2022-07-wildfire-season",
+      "title": "2022 wildfire season",
+      "hazard": "wildfire",
+      "start": "2022-07",
+      "end": null,
+      "when": "2022",
+      "regions": [
+        "thompson-nicola"
+      ],
+      "places": [
+        "Lytton"
+      ],
+      "completeness": "partial",
+      "summary": "About 1,800 wildfires burned 135,000 hectares, with record fire numbers in late August and October. The Nohomin Creek fire burned near Lytton a year after the Lytton Creek fire.",
+      "costs": [
+        {
+          "id": "insured-1",
+          "type": "insured",
+          "program": null,
+          "amount_cad": null,
+          "dollar_year": 2022,
+          "status": "to_verify",
+          "as_of": null,
+          "source_org": null,
+          "source_url": null,
+          "supersedes": null,
+          "in_total": true,
+          "note": "No figure found yet"
+        },
+        {
+          "id": "public-1",
+          "type": "public",
+          "program": "B.C. wildfire suppression",
+          "amount_cad": 411900000,
+          "dollar_year": 2022,
+          "status": "preliminary",
+          "as_of": "2026-02-03",
+          "source_org": "BC Wildfire Service",
+          "source_url": "https://www2.gov.bc.ca/gov/content/safety/wildfire-status/about-bcws/wildfire-statistics/wildfire-averages",
+          "supersedes": null,
+          "in_total": true,
+          "note": "B.C. firefighting cost"
+        },
+        {
+          "id": "public-2",
+          "type": "public",
+          "program": "Federal DFAA",
+          "amount_cad": 12299630,
+          "dollar_year": 2022,
+          "status": "preliminary",
+          "as_of": "2024-12-09",
+          "source_org": "Public Safety Canada",
+          "source_url": "https://www.canada.ca/en/public-safety-canada/news/2024/12/government-of-canada-provides-disaster-recovery-funding-to-british-columbia-for-wildfires-and-floods.html",
+          "supersedes": null,
+          "in_total": true,
+          "note": "Federal DFAA advance, Dec. 2024"
+        }
+      ],
+      "sources": [
+        {
+          "label": "B.C. Wildfire Service: wildfire season summary",
+          "url": "https://www2.gov.bc.ca/gov/content/safety/wildfire-status/about-bcws/wildfire-history/wildfire-season-summary"
+        },
+        {
+          "label": "B.C. Wildfire Service: wildfire averages (cost by year)",
+          "url": "https://www2.gov.bc.ca/gov/content/safety/wildfire-status/about-bcws/wildfire-statistics/wildfire-averages"
+        },
+        {
+          "label": "Federal DFAA payments (Dec. 2024)",
+          "url": "https://www.canada.ca/en/public-safety-canada/news/2024/12/government-of-canada-provides-disaster-recovery-funding-to-british-columbia-for-wildfires-and-floods.html"
+        }
+      ],
+      "attribution": null,
+      "image": null,
+      "media_note": null,
+      "media": []
+    },
+    {
+      "id": "2025-07-wildfire-season",
+      "title": "2025 wildfire season",
+      "hazard": "wildfire",
+      "start": "2025-07",
+      "end": null,
+      "when": "2025",
+      "regions": [
+        "peace-river",
+        "northern-rockies",
+        "cariboo",
+        "vancouver-island"
+      ],
+      "places": [],
+      "completeness": "partial",
+      "summary": "About 1,370 wildfires burned 886,000 hectares, most of it in the Prince George Fire Centre. About 30 communities were affected by evacuation orders and alerts, with about 2,670 evacuees.",
+      "costs": [
+        {
+          "id": "insured-1",
+          "type": "insured",
+          "program": null,
+          "amount_cad": null,
+          "dollar_year": 2025,
+          "status": "to_verify",
+          "as_of": null,
+          "source_org": null,
+          "source_url": null,
+          "supersedes": null,
+          "in_total": true,
+          "note": "No figure found yet"
+        },
+        {
+          "id": "public-1",
+          "type": "public",
+          "program": "B.C. wildfire suppression",
+          "amount_cad": 510000000,
+          "dollar_year": 2025,
+          "status": "preliminary",
+          "as_of": "2026-01-02",
+          "source_org": "BC Wildfire Service",
+          "source_url": "https://www2.gov.bc.ca/gov/content/safety/wildfire-status/about-bcws/wildfire-history/wildfire-season-summary",
+          "supersedes": null,
+          "in_total": true,
+          "note": "B.C. firefighting cost to Nov. 1, 2025"
+        }
+      ],
+      "sources": [
+        {
+          "label": "B.C. Wildfire Service: wildfire season summary",
+          "url": "https://www2.gov.bc.ca/gov/content/safety/wildfire-status/about-bcws/wildfire-history/wildfire-season-summary"
+        }
+      ],
+      "attribution": null,
+      "image": null,
+      "media_note": null,
+      "media": []
     }
   ]
 }
