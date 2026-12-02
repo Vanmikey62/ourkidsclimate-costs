@@ -21,11 +21,16 @@ import { CPI } from '../lib/data.js';
   <section id="costs">
     <h2>Two kinds of cost, counted once</h2>
     <ul>
-      <li><strong>Insured payouts</strong> come from Insurance Bureau of Canada releases, which cite CatIQ. CatIQ data starts in 2014 and covers events above a minimum insured loss, so smaller local events can be missing.</li>
+      <li><strong>Insured payouts</strong> come from Insurance Bureau of Canada and CatIQ releases, and for some older events from insurance payments recorded in the Canadian Disaster Database. CatIQ data starts in 2014 and covers events above a minimum insured loss, so smaller local events can be missing.</li>
       <li><strong>Government and uninsured recovery</strong> covers B.C.'s Disaster Financial Assistance (DFA) and the federal Disaster Financial Assistance Arrangements (DFAA). DFAA partly reimburses the province for DFA, so adding the two would count the same money twice. Each record says which program paid it, and only one is counted.</li>
       <li><strong>Wildfire firefighting</strong> is the B.C. Wildfire Service's cost of fighting each season's fires, from its season summaries. It is counted as a government cost alongside federal disaster aid, because federal DFAA does not pay for fighting wildfires (only for evacuations, pre-emptive work and repairs when a fire threatens a community). It is a season figure, so it sits on the season's card, not on single fires.</li>
     </ul>
     <p>The two are shown side by side and never blended without saying so. The headline total is the sum of checked figures only.</p>
+    <p>Some figures are shown on a card but marked <strong>not counted in totals</strong>, so no dollar is counted twice:</p>
+    <ul>
+      <li><strong>Figures that belong to two cards.</strong> A single fire also sits inside its wildfire season. Its insured losses are counted on the fire's own card, and the season's firefighting and federal disaster aid on the season card. Each card shows the other's figures in grey, with a note saying where they are counted.</li>
+      <li><strong>Farm recovery programs</strong> (federal-provincial AgriRecovery) are announced as "up to" amounts, not money paid, so they are shown for context only.</li>
+    </ul>
   </section>
 
   <section id="inflation">
@@ -38,11 +43,11 @@ import { CPI } from '../lib/data.js';
     <h2>A blank is not a zero</h2>
     <p>Each event carries a completeness flag:</p>
     <ul>
-      <li><strong>Complete</strong>: insured and public figures from primary sources.</li>
-      <li><strong>Partial</strong>: one kind of cost is missing or covers only part of the event.</li>
-      <li><strong>Event only</strong>: the event is documented but no public cost figure exists.</li>
-      <li><strong>To verify</strong>: figures exist but have not yet been checked against the source. These show as “To verify” and are left out of totals.</li>
+      <li><strong>Complete</strong>: the card has both an insured figure and a government figure, each from a published source.</li>
+      <li><strong>Partial</strong>: only one of the two has been found.</li>
+      <li><strong>Event only</strong>: the event is documented but no published cost figure exists.</li>
     </ul>
+    <p>Where no figure has been found, the card shows <strong>To verify</strong> instead of a number. That means no published figure was found, not that the cost was zero. Insurers rarely publish losses for older floods or whole wildfire seasons, so many cards will stay Partial.</p>
     <p>Before about 2014, B.C.-specific insured figures are patchy. The timeline shades those years.</p>
   </section>
 
@@ -67,9 +72,11 @@ import { CPI } from '../lib/data.js';
     <h2>Sources</h2>
     <ul>
       <li>Canadian Disaster Database, Public Safety Canada (Open Government Licence – Canada)</li>
-      <li>Insurance Bureau of Canada news releases, citing CatIQ</li>
+      <li>Insurance Bureau of Canada news releases, citing CatIQ, and CatIQ's public loss estimates</li>
       <li>B.C. Gov News and Emergency Management and Climate Readiness releases</li>
-      <li>Public Safety Canada DFAA payment reporting</li>
+      <li>Public Safety Canada DFAA payment reporting, including archived releases in the Library and Archives Canada web archive</li>
+      <li>B.C. Wildfire Service season summaries and wildfire averages (firefighting costs)</li>
+      <li>Agriculture and Agri-Food Canada AgriRecovery announcements</li>
       <li>{CPI.source}</li>
     </ul>
   </section>
