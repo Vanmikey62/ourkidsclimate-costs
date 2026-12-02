@@ -1,6 +1,6 @@
 {
   "_note": "Source of truth for the site. One object per event. Cost figures are never overwritten: add a new cost record and set its 'supersedes' to the id it replaces. amount_cad stays null until the figure is checked against its source. See data/README.md.",
-  "updated": "2026-12-01",
+  "updated": "2026-12-02",
   "events": [
     {
       "id": "2023-08-okanagan-shuswap-wildfires",
@@ -923,6 +923,418 @@
           "headline": "First phase of Bald Range wildfire recovery funds earmarked for uninsured or underinsured total home losses"
         }
       ]
+    },
+    {
+      "id": "2009-01-fraser-valley-rainstorm",
+      "title": "January 2009 rainstorm",
+      "hazard": "flood",
+      "start": "2009-01",
+      "end": "2009-01",
+      "when": "January 2009",
+      "regions": [
+        "fraser-valley",
+        "metro-vancouver"
+      ],
+      "places": [],
+      "completeness": "partial",
+      "summary": "A severe rainstorm in January 2009 hit the Fraser Valley and Greater Vancouver regional districts.",
+      "costs": [
+        {
+          "id": "insured-1",
+          "type": "insured",
+          "program": null,
+          "amount_cad": null,
+          "dollar_year": 2009,
+          "status": "to_verify",
+          "as_of": null,
+          "source_org": null,
+          "source_url": null,
+          "supersedes": null,
+          "in_total": true,
+          "note": "No figure found yet"
+        },
+        {
+          "id": "public-1",
+          "type": "public",
+          "program": "Federal DFAA",
+          "amount_cad": 2000000,
+          "dollar_year": 2009,
+          "status": "preliminary",
+          "as_of": "2012-06-27",
+          "source_org": "Government of Canada",
+          "source_url": "https://www.canada.ca/en/news/archive/2012/06/harper-government-announces-dfaa-payments-natural-disasters-british-columbia.html",
+          "supersedes": null,
+          "in_total": true,
+          "note": "Federal DFAA interim payment, June 2012"
+        }
+      ],
+      "sources": [
+        {
+          "label": "Federal DFAA payments (June 2012)",
+          "url": "https://www.canada.ca/en/news/archive/2012/06/harper-government-announces-dfaa-payments-natural-disasters-british-columbia.html"
+        }
+      ],
+      "attribution": null,
+      "image": null,
+      "media_note": null,
+      "media": []
+    },
+    {
+      "id": "2015-08-south-coast-windstorm",
+      "title": "August 2015 windstorm",
+      "hazard": "windstorm",
+      "start": "2015-08",
+      "end": "2015-08",
+      "when": "August 29, 2015",
+      "regions": [
+        "metro-vancouver"
+      ],
+      "places": [
+        "Vancouver"
+      ],
+      "completeness": "partial",
+      "summary": "A windstorm on Aug. 29, 2015 brought down trees, fences and power lines across southern B.C., leaving hundreds of thousands of people without power.",
+      "costs": [
+        {
+          "id": "insured-1",
+          "type": "insured",
+          "program": "IBC / CatIQ",
+          "amount_cad": 25000000,
+          "dollar_year": 2015,
+          "status": "preliminary",
+          "as_of": "2015-10-06",
+          "source_org": "Insurance Bureau of Canada",
+          "source_url": "https://newswire.ca/news-releases/august-windstorm-tops-25-million-in-insured-damage-530920411.html",
+          "supersedes": null,
+          "in_total": true,
+          "note": "CatIQ preliminary estimate; more than $25M"
+        },
+        {
+          "id": "public-1",
+          "type": "public",
+          "program": null,
+          "amount_cad": null,
+          "dollar_year": 2015,
+          "status": "to_verify",
+          "as_of": null,
+          "source_org": null,
+          "source_url": null,
+          "supersedes": null,
+          "in_total": true,
+          "note": "No figure found yet"
+        }
+      ],
+      "sources": [
+        {
+          "label": "IBC release (Oct. 2015)",
+          "url": "https://newswire.ca/news-releases/august-windstorm-tops-25-million-in-insured-damage-530920411.html"
+        }
+      ],
+      "attribution": null,
+      "image": null,
+      "media_note": null,
+      "media": []
+    },
+    {
+      "id": "2017-05-interior-spring-floods",
+      "title": "2017 spring floods",
+      "hazard": "flood",
+      "start": "2017-05",
+      "end": "2017-07",
+      "when": "May – July 2017",
+      "regions": [
+        "thompson-nicola",
+        "central-okanagan",
+        "columbia-shuswap",
+        "okanagan-similkameen"
+      ],
+      "places": [],
+      "completeness": "partial",
+      "summary": "Flooding that began on May 4, 2017 lasted into late July. The Province offered disaster financial assistance in five Interior regional districts, from Thompson-Nicola to the Okanagan.",
+      "costs": [
+        {
+          "id": "insured-1",
+          "type": "insured",
+          "program": null,
+          "amount_cad": null,
+          "dollar_year": 2017,
+          "status": "to_verify",
+          "as_of": null,
+          "source_org": null,
+          "source_url": null,
+          "supersedes": null,
+          "in_total": true,
+          "note": "No figure found yet"
+        },
+        {
+          "id": "public-1",
+          "type": "public",
+          "program": "Federal DFAA",
+          "amount_cad": 46137882,
+          "dollar_year": 2017,
+          "status": "preliminary",
+          "as_of": "2023-04-19",
+          "source_org": "Public Safety Canada",
+          "source_url": "https://www.canada.ca/en/public-safety-canada/news/2023/05/government-of-canada-provides-disaster-recovery-funding-to-british-columbia-for-spring-floods.html",
+          "supersedes": null,
+          "in_total": true,
+          "note": "Federal DFAA interim payment, April 2023"
+        }
+      ],
+      "sources": [
+        {
+          "label": "B.C. Gov News: assistance for flooding (Aug. 2017)",
+          "url": "https://news.gov.bc.ca/releases/2017PSSG0041-001379"
+        },
+        {
+          "label": "Federal DFAA payments for 2017 and 2018 spring floods",
+          "url": "https://www.canada.ca/en/public-safety-canada/news/2023/05/government-of-canada-provides-disaster-recovery-funding-to-british-columbia-for-spring-floods.html"
+        }
+      ],
+      "attribution": null,
+      "image": null,
+      "media_note": null,
+      "media": []
+    },
+    {
+      "id": "2018-05-interior-spring-floods",
+      "title": "2018 spring floods",
+      "hazard": "flood",
+      "start": "2018-05",
+      "end": null,
+      "when": "May 2018",
+      "regions": [
+        "kootenays",
+        "okanagan-similkameen",
+        "central-okanagan",
+        "columbia-shuswap",
+        "thompson-nicola",
+        "cariboo",
+        "fraser-fort-george"
+      ],
+      "places": [
+        "Grand Forks",
+        "Quesnel"
+      ],
+      "completeness": "partial",
+      "summary": "Flooding that began on May 7, 2018 hit the Kootenay Boundary, including Grand Forks, and other Interior regions. The Province offered disaster financial assistance across the Southern and Central Interior and the Cariboo.",
+      "costs": [
+        {
+          "id": "insured-1",
+          "type": "insured",
+          "program": null,
+          "amount_cad": null,
+          "dollar_year": 2018,
+          "status": "to_verify",
+          "as_of": null,
+          "source_org": null,
+          "source_url": null,
+          "supersedes": null,
+          "in_total": true,
+          "note": "No figure found yet"
+        },
+        {
+          "id": "public-1",
+          "type": "public",
+          "program": "Federal DFAA",
+          "amount_cad": 106558243,
+          "dollar_year": 2018,
+          "status": "preliminary",
+          "as_of": "2023-04-19",
+          "source_org": "Public Safety Canada",
+          "source_url": "https://www.canada.ca/en/public-safety-canada/news/2023/05/government-of-canada-provides-disaster-recovery-funding-to-british-columbia-for-spring-floods.html",
+          "supersedes": null,
+          "in_total": true,
+          "note": "Federal DFAA interim payment, April 2023"
+        }
+      ],
+      "sources": [
+        {
+          "label": "B.C. Gov News: assistance for flood-affected communities (May 2018)",
+          "url": "https://news.gov.bc.ca/releases/2018PSSG0035-000911"
+        },
+        {
+          "label": "Federal DFAA payments for 2017 and 2018 spring floods",
+          "url": "https://www.canada.ca/en/public-safety-canada/news/2023/05/government-of-canada-provides-disaster-recovery-funding-to-british-columbia-for-spring-floods.html"
+        }
+      ],
+      "attribution": null,
+      "image": null,
+      "media_note": null,
+      "media": []
+    },
+    {
+      "id": "2021-08-white-rock-lake-wildfire",
+      "title": "White Rock Lake wildfire",
+      "hazard": "wildfire",
+      "start": "2021-08",
+      "end": null,
+      "when": "August 2021",
+      "regions": [
+        "central-okanagan",
+        "thompson-nicola"
+      ],
+      "places": [
+        "Killiney Beach",
+        "Monte Lake"
+      ],
+      "completeness": "partial",
+      "summary": "The White Rock Lake wildfire started on Aug. 2, 2021. Insurers expected more than 800 claims, most of them for homes, in communities including Killiney Beach and Monte Lake.",
+      "costs": [
+        {
+          "id": "insured-1",
+          "type": "insured",
+          "program": "IBC / CatIQ",
+          "amount_cad": 77000000,
+          "dollar_year": 2021,
+          "status": "preliminary",
+          "as_of": "2021-09-23",
+          "source_org": "Insurance Bureau of Canada",
+          "source_url": "https://www.ibc.ca/news-insights/news/white-rock-lake-wildfire-causes-77-million-in-insured-damage",
+          "supersedes": null,
+          "in_total": true,
+          "note": "CatIQ initial estimate"
+        },
+        {
+          "id": "public-1",
+          "type": "public",
+          "program": null,
+          "amount_cad": null,
+          "dollar_year": 2021,
+          "status": "to_verify",
+          "as_of": null,
+          "source_org": null,
+          "source_url": null,
+          "supersedes": null,
+          "in_total": true,
+          "note": "No figure found yet"
+        }
+      ],
+      "sources": [
+        {
+          "label": "IBC release (Sept. 2021)",
+          "url": "https://www.ibc.ca/news-insights/news/white-rock-lake-wildfire-causes-77-million-in-insured-damage"
+        }
+      ],
+      "attribution": null,
+      "image": null,
+      "media_note": null,
+      "media": []
+    },
+    {
+      "id": "2024-10-south-coast-atmospheric-river",
+      "title": "October 2024 atmospheric river",
+      "hazard": "flood",
+      "start": "2024-10",
+      "end": "2024-10",
+      "when": "October 18 – 20, 2024",
+      "regions": [
+        "metro-vancouver"
+      ],
+      "places": [
+        "North Vancouver",
+        "West Vancouver",
+        "Coquitlam",
+        "Burnaby",
+        "Surrey"
+      ],
+      "completeness": "partial",
+      "summary": "An atmospheric river from Oct. 18 to 20, 2024 flooded homes, roads and parking garages across Metro Vancouver. North Vancouver declared a local state of emergency.",
+      "costs": [
+        {
+          "id": "insured-1",
+          "type": "insured",
+          "program": "IBC / CatIQ",
+          "amount_cad": 110000000,
+          "dollar_year": 2024,
+          "status": "preliminary",
+          "as_of": "2024-11-15",
+          "source_org": "Insurance Bureau of Canada",
+          "source_url": "https://www.ibc.ca/news-insights/news/insured-damage-from-october-storms-in-southern-bc-surpass-110-million",
+          "supersedes": null,
+          "in_total": true,
+          "note": "CatIQ initial estimate; more than $110M"
+        },
+        {
+          "id": "public-1",
+          "type": "public",
+          "program": null,
+          "amount_cad": null,
+          "dollar_year": 2024,
+          "status": "to_verify",
+          "as_of": null,
+          "source_org": null,
+          "source_url": null,
+          "supersedes": null,
+          "in_total": true,
+          "note": "No figure found yet"
+        }
+      ],
+      "sources": [
+        {
+          "label": "IBC release (Nov. 2024)",
+          "url": "https://www.ibc.ca/news-insights/news/insured-damage-from-october-storms-in-southern-bc-surpass-110-million"
+        }
+      ],
+      "attribution": null,
+      "image": null,
+      "media_note": null,
+      "media": []
+    },
+    {
+      "id": "2025-12-fraser-valley-floods",
+      "title": "December 2025 floods",
+      "hazard": "flood",
+      "start": "2025-12",
+      "end": "2025-12",
+      "when": "December 2025",
+      "regions": [
+        "fraser-valley",
+        "vancouver-island"
+      ],
+      "places": [],
+      "completeness": "partial",
+      "summary": "Severe weather and flooding in December 2025 damaged homes, businesses and farms in southern B.C., with most of the insured losses in the Fraser Valley.",
+      "costs": [
+        {
+          "id": "insured-1",
+          "type": "insured",
+          "program": "IBC / CatIQ",
+          "amount_cad": 74000000,
+          "dollar_year": 2025,
+          "status": "preliminary",
+          "as_of": "2026-01-16",
+          "source_org": "Insurance Bureau of Canada",
+          "source_url": "https://www.ibc.ca/news-insights/news/december-floods-in-british-columbia-cause-nearly-90-million-in-insured-damage",
+          "supersedes": null,
+          "in_total": true,
+          "note": "Fraser Valley share of about $90M (incl. Alberta)"
+        },
+        {
+          "id": "public-1",
+          "type": "public",
+          "program": null,
+          "amount_cad": null,
+          "dollar_year": 2025,
+          "status": "to_verify",
+          "as_of": null,
+          "source_org": null,
+          "source_url": null,
+          "supersedes": null,
+          "in_total": true,
+          "note": "No figure found yet"
+        }
+      ],
+      "sources": [
+        {
+          "label": "IBC release (Jan. 2026)",
+          "url": "https://www.ibc.ca/news-insights/news/december-floods-in-british-columbia-cause-nearly-90-million-in-insured-damage"
+        }
+      ],
+      "attribution": null,
+      "image": null,
+      "media_note": null,
+      "media": []
     }
   ]
 }
