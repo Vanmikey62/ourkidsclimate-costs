@@ -2766,6 +2766,69 @@
       "image": null,
       "media_note": null,
       "media": []
+    },
+    {
+      "id": "2007-05-northern-spring-floods",
+      "title": "2007 northern B.C. spring floods",
+      "hazard": "flood",
+      "start": "2007-05",
+      "end": "2007-08",
+      "when": "May 27 – August 10, 2007",
+      "regions": [
+        "peace-river",
+        "fraser-fort-george",
+        "bulkley-nechako",
+        "northwest"
+      ],
+      "places": [
+        "Prince George",
+        "Terrace",
+        "Smithers",
+        "Telkwa",
+        "Hazelton"
+      ],
+      "completeness": "partial",
+      "summary": "Extreme snowmelt and rain from May 27 to Aug. 10, 2007 caused severe flooding along most major northern B.C. rivers, damaging homes, farms and highways.",
+      "costs": [
+        {
+          "id": "insured-1",
+          "type": "insured",
+          "program": null,
+          "amount_cad": null,
+          "dollar_year": 2007,
+          "status": "to_verify",
+          "as_of": null,
+          "source_org": null,
+          "source_url": null,
+          "supersedes": null,
+          "in_total": true,
+          "note": "No figure found yet"
+        },
+        {
+          "id": "public-1",
+          "type": "public",
+          "program": "Federal DFAA",
+          "amount_cad": 2000000,
+          "dollar_year": 2007,
+          "status": "preliminary",
+          "as_of": "2011-08-02",
+          "source_org": "Government of Canada",
+          "source_url": "https://bac-lac.wayback.archive-it.org/web/2012/http://www.publicsafety.gc.ca/media/nr/2011/nr20110802-eng.aspx",
+          "supersedes": null,
+          "in_total": true,
+          "note": "Federal DFAA payment, Aug. 2011"
+        }
+      ],
+      "sources": [
+        {
+          "label": "Federal DFAA payment for 2007 spring flood (Aug. 2011, archived copy)",
+          "url": "https://bac-lac.wayback.archive-it.org/web/2012/http://www.publicsafety.gc.ca/media/nr/2011/nr20110802-eng.aspx"
+        }
+      ],
+      "attribution": null,
+      "image": null,
+      "media_note": null,
+      "media": []
     }
   ]
 }
