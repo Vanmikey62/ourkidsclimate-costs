@@ -59,7 +59,11 @@ npm run build      # validates data, then builds ./dist
 ## Hosting
 
 - Cloudflare Worker `ourkidsclimate-costs`, built by Workers Builds from `main` (`npx wrangler deploy` after `npm run build`).
-- Switching ourkidsclimate.ca over (later): remove the custom domain from the old `ourkidsclimate` Worker, add it to this one, delete `public/robots.txt`'s `Disallow`, the `X-Robots-Tag` line in `public/_headers`, the `noindex` meta tag and the preview banner in `Base.astro`, and add a sitemap.
+- Live at https://ourkidsclimate.ca since 2026-12-02 (custom domain moved from the old `ourkidsclimate` Worker; old-site paths redirect via `public/_redirects`).
+
+## Licence
+
+Code: MIT (see `LICENSE`). Data (`data/`, CSV and JSON downloads): CC BY 4.0 (see `data/LICENSE.md`); credit OurKidsClimate (ourkidsclimate.ca). Images keep the licences shown with each one.
 
 ## Credits
 
