@@ -1248,7 +1248,15 @@
         }
       ],
       "attribution": null,
-      "image": null,
+      "image": {
+        "file": "/img/events/2017-05-interior-spring-floods.jpg",
+        "position": "center",
+        "alt": "Trees standing in high lake water",
+        "credit": "Illustrative photo, not taken at this event. Image: Peggychoucair",
+        "licence": "Pixabay Content License",
+        "licence_url": "https://pixabay.com/service/license-summary/",
+        "source_url": "https://pixabay.com/photos/river-reflection-trees-water-5738150/"
+      },
       "media_note": null,
       "media": []
     },
@@ -1315,7 +1323,15 @@
         }
       ],
       "attribution": null,
-      "image": null,
+      "image": {
+        "file": "/img/events/2018-05-interior-spring-floods.jpg",
+        "position": "center",
+        "alt": "Park benches standing in floodwater",
+        "credit": "Illustrative photo, not taken at this event. Image: LTapsaH",
+        "licence": "Pixabay Content License",
+        "licence_url": "https://pixabay.com/service/license-summary/",
+        "source_url": "https://pixabay.com/photos/bench-flood-calamity-river-6758067/"
+      },
       "media_note": null,
       "media": []
     },
@@ -1373,7 +1389,15 @@
         }
       ],
       "attribution": null,
-      "image": null,
+      "image": {
+        "file": "/img/events/2021-08-white-rock-lake-wildfire.jpg",
+        "position": "center",
+        "alt": "A line of wildfire burning on hills above a lake at night",
+        "credit": "Illustrative photo, not taken at this event. Image: sippakorn",
+        "licence": "Pixabay Content License",
+        "licence_url": "https://pixabay.com/service/license-summary/",
+        "source_url": "https://pixabay.com/photos/wildfire-bushfire-fire-forest-4755030/"
+      },
       "media_note": null,
       "media": []
     },
@@ -1496,7 +1520,15 @@
         }
       ],
       "attribution": null,
-      "image": null,
+      "image": {
+        "file": "/img/events/2025-12-fraser-valley-floods.jpg",
+        "position": "center",
+        "alt": "A farm field under floodwater",
+        "credit": "Illustrative photo, not taken at this event. Image: Dmitry_Bukhantsov",
+        "licence": "Pixabay Content License",
+        "licence_url": "https://pixabay.com/service/license-summary/",
+        "source_url": "https://pixabay.com/photos/swamp-field-landscape-puddle-water-6394643/"
+      },
       "media_note": null,
       "media": []
     },
@@ -2155,7 +2187,15 @@
         }
       ],
       "attribution": null,
-      "image": null,
+      "image": {
+        "file": "/img/events/2011-07-wildfire-season.jpg",
+        "position": "center",
+        "alt": "Smoke rising from a wildfire on a forested hillside",
+        "credit": "Illustrative photo, not taken at this event. Image: Saiho",
+        "licence": "Pixabay Content License",
+        "licence_url": "https://pixabay.com/service/license-summary/",
+        "source_url": "https://pixabay.com/photos/wildfire-fire-smoke-flame-1826204/"
+      },
       "media_note": null,
       "media": []
     },
@@ -2216,7 +2256,15 @@
         }
       ],
       "attribution": null,
-      "image": null,
+      "image": {
+        "file": "/img/events/2012-07-wildfire-season.jpg",
+        "position": "center",
+        "alt": "Wildfire smoke rising behind a forested ridge",
+        "credit": "Illustrative photo, not taken at this event. Image: 12019",
+        "licence": "Pixabay Content License",
+        "licence_url": "https://pixabay.com/service/license-summary/",
+        "source_url": "https://pixabay.com/photos/colorado-landscape-forest-mountains-78233/"
+      },
       "media_note": null,
       "media": []
     },
@@ -2276,7 +2324,15 @@
         }
       ],
       "attribution": null,
-      "image": null,
+      "image": {
+        "file": "/img/events/2013-07-wildfire-season.jpg",
+        "position": "center",
+        "alt": "Wildfire smoke drifting across a mountain valley",
+        "credit": "Illustrative photo, not taken at this event. Image: jkburton",
+        "licence": "Pixabay Content License",
+        "licence_url": "https://pixabay.com/service/license-summary/",
+        "source_url": "https://pixabay.com/photos/smoke-forest-fire-forest-wildfire-1261752/"
+      },
       "media_note": null,
       "media": []
     },
@@ -2342,7 +2398,15 @@
         }
       ],
       "attribution": null,
-      "image": null,
+      "image": {
+        "file": "/img/events/2014-07-wildfire-season.jpg",
+        "position": "center",
+        "alt": "A helicopter drops water on a smoky forest fire",
+        "credit": "Illustrative photo, not taken at this event. Image: 12019",
+        "licence": "Pixabay Content License",
+        "licence_url": "https://pixabay.com/service/license-summary/",
+        "source_url": "https://pixabay.com/photos/colorado-springs-colorado-forest-81135/"
+      },
       "media_note": null,
       "media": []
     },
@@ -2485,7 +2549,15 @@
         }
       ],
       "attribution": null,
-      "image": null,
+      "image": {
+        "file": "/img/events/2016-04-wildfire-season.jpg",
+        "position": "center",
+        "alt": "A tall column of wildfire smoke above a mountain slope",
+        "credit": "Illustrative photo, not taken at this event. Image: Leo_Fontes",
+        "licence": "Pixabay Content License",
+        "licence_url": "https://pixabay.com/service/license-summary/",
+        "source_url": "https://pixabay.com/photos/fire-mountain-forest-wildlife-burn-5458900/"
+      },
       "media_note": null,
       "media": []
     },
@@ -2846,7 +2918,15 @@
         }
       ],
       "attribution": null,
-      "image": null,
+      "image": {
+        "file": "/img/events/2001-06-peace-river-flood.jpg",
+        "position": "center",
+        "alt": "A road marker post standing in floodwater",
+        "credit": "Illustrative photo, not taken at this event. Image: jhenning",
+        "licence": "Pixabay Content License",
+        "licence_url": "https://pixabay.com/service/license-summary/",
+        "source_url": "https://pixabay.com/photos/flood-water-pole-flooding-flooded-5978320/"
+      },
       "media_note": null,
       "media": []
     },
@@ -2922,7 +3002,15 @@
         }
       ],
       "attribution": null,
-      "image": null,
+      "image": {
+        "file": "/img/events/2003-10-southwest-floods.jpg",
+        "position": "center",
+        "alt": "Fast, muddy floodwater in a swollen river",
+        "credit": "Illustrative photo, not taken at this event. Image: Hans",
+        "licence": "Pixabay Content License",
+        "licence_url": "https://pixabay.com/service/license-summary/",
+        "source_url": "https://pixabay.com/photos/flood-waves-splash-swirl-dangerous-123200/"
+      },
       "media_note": null,
       "media": []
     },
@@ -2999,7 +3087,15 @@
         }
       ],
       "attribution": null,
-      "image": null,
+      "image": {
+        "file": "/img/events/2018-12-south-coast-windstorm.jpg",
+        "position": "center",
+        "alt": "Trees blown down across a road after a windstorm",
+        "credit": "Illustrative photo, not taken at this event. Image: Jan-Mallander",
+        "licence": "Pixabay Content License",
+        "licence_url": "https://pixabay.com/service/license-summary/",
+        "source_url": "https://pixabay.com/photos/storm-thunderstorm-tree-road-567664/"
+      },
       "media_note": null,
       "media": []
     },
@@ -3069,7 +3165,15 @@
         }
       ],
       "attribution": null,
-      "image": null,
+      "image": {
+        "file": "/img/events/2023-04-interior-spring-floods.jpg",
+        "position": "center",
+        "alt": "Sandbags lining a riverbank in front of a town",
+        "credit": "Illustrative photo, not taken at this event. Image: papannon",
+        "licence": "Pixabay Content License",
+        "licence_url": "https://pixabay.com/service/license-summary/",
+        "source_url": "https://pixabay.com/photos/budapest-flood-sand-bags-danube-184935/"
+      },
       "media_note": null,
       "media": []
     },
@@ -3150,7 +3254,15 @@
         }
       ],
       "attribution": null,
-      "image": null,
+      "image": {
+        "file": "/img/events/2007-05-northern-spring-floods.jpg",
+        "position": "center",
+        "alt": "A rural house beside a river that has spilled over its banks",
+        "credit": "Illustrative photo, not taken at this event. Image: anvel",
+        "licence": "Pixabay Content License",
+        "licence_url": "https://pixabay.com/service/license-summary/",
+        "source_url": "https://pixabay.com/photos/russian-north-lalsk-spring-flood-5095268/"
+      },
       "media_note": null,
       "media": []
     },
@@ -3205,7 +3317,15 @@
         }
       ],
       "attribution": null,
-      "image": null,
+      "image": {
+        "file": "/img/events/2001-07-northern-rainstorm-floods.jpg",
+        "position": "center",
+        "alt": "A road disappearing under floodwater",
+        "credit": "Illustrative photo, not taken at this event. Image: Frankenduden",
+        "licence": "Pixabay Content License",
+        "licence_url": "https://pixabay.com/service/license-summary/",
+        "source_url": "https://pixabay.com/photos/roadblock-hurdle-obstacle-mistake-2475346/"
+      },
       "media_note": null,
       "media": []
     },
@@ -3261,7 +3381,15 @@
         }
       ],
       "attribution": null,
-      "image": null,
+      "image": {
+        "file": "/img/events/2005-01-north-vancouver-landslide.jpg",
+        "position": "center",
+        "alt": "Mud and debris from a landslide below a forested hillside",
+        "credit": "Illustrative photo, not taken at this event. Image: Mhy",
+        "licence": "Pixabay Content License",
+        "licence_url": "https://pixabay.com/service/license-summary/",
+        "source_url": "https://pixabay.com/photos/environment-flood-river-mud-water-391429/"
+      },
       "media_note": null,
       "media": []
     },
@@ -3317,7 +3445,15 @@
         }
       ],
       "attribution": null,
-      "image": null,
+      "image": {
+        "file": "/img/events/2006-02-delta-storm-surge.jpg",
+        "position": "center",
+        "alt": "Storm waves crashing over a sea wall",
+        "credit": "Illustrative photo, not taken at this event. Image: fiquetdidier1",
+        "licence": "Pixabay Content License",
+        "licence_url": "https://pixabay.com/service/license-summary/",
+        "source_url": "https://pixabay.com/photos/storm-ocean-waves-storm-clouds-sea-7018311/"
+      },
       "media_note": null,
       "media": []
     },
@@ -3373,7 +3509,15 @@
         }
       ],
       "attribution": null,
-      "image": null,
+      "image": {
+        "file": "/img/events/2007-12-prince-george-ice-jam.jpg",
+        "position": "center",
+        "alt": "Broken river ice piled along the banks",
+        "credit": "Illustrative photo, not taken at this event. Image: sergei_spas",
+        "licence": "Pixabay Content License",
+        "licence_url": "https://pixabay.com/service/license-summary/",
+        "source_url": "https://pixabay.com/photos/ice-river-hummocks-melting-nature-4132215/"
+      },
       "media_note": null,
       "media": []
     },
@@ -3430,7 +3574,15 @@
         }
       ],
       "attribution": null,
-      "image": null,
+      "image": {
+        "file": "/img/events/2012-06-sicamous-flash-flood.jpg",
+        "position": "center",
+        "alt": "Mud and debris left by a flood in a mountain valley",
+        "credit": "Illustrative photo, not taken at this event. Image: Mhy",
+        "licence": "Pixabay Content License",
+        "licence_url": "https://pixabay.com/service/license-summary/",
+        "source_url": "https://pixabay.com/photos/church-lake-sunken-mud-nature-391432/"
+      },
       "media_note": null,
       "media": []
     },
@@ -3487,7 +3639,15 @@
         }
       ],
       "attribution": null,
-      "image": null,
+      "image": {
+        "file": "/img/events/2013-06-southeast-rainstorm-floods.jpg",
+        "position": "center",
+        "alt": "A mountain creek in full flood over boulders",
+        "credit": "Illustrative photo, not taken at this event. Image: Hans",
+        "licence": "Pixabay Content License",
+        "licence_url": "https://pixabay.com/service/license-summary/",
+        "source_url": "https://pixabay.com/photos/flow-stone-water-cold-rush-177304/"
+      },
       "media_note": null,
       "media": []
     },
@@ -3544,7 +3704,15 @@
         }
       ],
       "attribution": null,
-      "image": null,
+      "image": {
+        "file": "/img/events/2016-06-peace-river-floods.jpg",
+        "position": "center",
+        "alt": "Cars driving through a flooded street",
+        "credit": "Illustrative photo, not taken at this event. Image: AllThingsCoastal",
+        "licence": "Pixabay Content License",
+        "licence_url": "https://pixabay.com/service/license-summary/",
+        "source_url": "https://pixabay.com/photos/flooded-road-flood-flooding-storm-5330617/"
+      },
       "media_note": null,
       "media": []
     }
