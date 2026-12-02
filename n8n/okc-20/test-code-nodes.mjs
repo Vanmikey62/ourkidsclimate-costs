@@ -3,6 +3,7 @@
 // Usage: node n8n/okc-20/test-code-nodes.mjs   (needs network for the live feed check)
 import { readFileSync } from 'node:fs';
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import { validate } from '../../src/lib/core.js';
 
 const wf = JSON.parse(readFileSync(new URL('../okc-20-weekly-watcher.json', import.meta.url), 'utf8'));
@@ -109,6 +110,9 @@ assert.ok(b.body.includes('npm run add-image -- 2026-07-test-creek-wildfire'));
 assert.ok(!b.body.includes('Suggested picture:** [Wikimedia Commons file](undefined'));
 assert.ok(b.body.includes('okc20-seen') && b.body.includes('Leads looked at but not added'));
 assert.ok(b.newText.endsWith('}\n'));
+assert.match(b.reviewToken, /^[a-f0-9]{32}$/);
+assert.ok(!b.body.includes(b.reviewToken), 'review token not in the pull request');
+assert.ok(b.body.includes(`<!-- okc20-token-sha256 ${createHash('sha256').update(b.reviewToken).digest('hex')} -->`), 'token hash in the pull request');
 // Only the intended lines change.
 const changed = b.newText.split('\n').length - eventsText.split('\n').length;
 console.log(`Build changes: "${b.title}", +${changed} lines, branch ${b.branch}`);

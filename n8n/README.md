@@ -10,7 +10,7 @@ What it does:
 2. **Screen** (Claude Haiku 5.5, structured output): groups the headlines by disaster and keeps up to 5 leads, labelled `cost_update`, `new_event` or `media_only`.
 3. **Research** (Claude Opus 5.5 with web search and web fetch, one lead at a time): finds the primary source and proposes changes as JSON. A dollar figure must come from a page it fetched.
 4. **Build changes** (Code): applies the proposals to `data/events.json` without overwriting anything (revisions are new cost records with `supersedes`), drops figures without a source, link or date, and writes the pull request text.
-5. Commits to a new branch `okc-20/<date-time>`, opens a pull request (holding the proposal and a secret review token), and emails REVIEWER_EMAIL_SET_IN_N8N with **Approve** and **Decline / edit** buttons. Nothing is published until a button on the review page (OKC-21, below) is pressed. Don't merge these pull requests on GitHub.
+5. Commits to a new branch `okc-20/<date-time>`, opens a pull request (holding the proposal and a fingerprint (SHA-256) of a secret review token), and emails REVIEWER_EMAIL_SET_IN_N8N with **Approve** and **Decline / edit** buttons. Nothing is published until a button on the review page (OKC-21, below) is pressed. Don't merge these pull requests on GitHub.
 
 A quiet week opens no pull request and sends no email. Any error goes to the same address as "OKC-20 weekly watcher: N error(s)".
 
@@ -40,7 +40,7 @@ n8n workflow id `BIbP54xhcLjEWaPz`, always active. It serves the pages behind th
 - `GET /webhook/okc21-review?pr=<n>&t=<token>[&mode=approve]` lists every proposed change (new event, cost figure, story, source) with Keep / Reject and editable fields. With `mode=approve` (the Approve button) it also shows one "Publish all" button. Opening the page changes nothing, so email link scanners can't publish anything.
 - `POST /webhook/okc21-decide` (the page's form) checks the token, rebuilds `data/events.json` from **main** plus the kept and edited changes, runs the site's own validator (`src/lib/core.js`, copied into the Code node) and, if it passes, commits straight to main, comments on the pull request with what was published and rejected, closes it and deletes its branch. "Reject everything" (or rejecting every item) only closes it. If the data check fails, the page lists the problems and nothing is saved.
 
-The token is in a hidden `<!-- okc20-token ... -->` comment in the pull request, so a link only works for its own open pull request.
+The email link carries a random review token. The pull request holds only its SHA-256, in a hidden `<!-- okc20-token-sha256 ... -->` comment, so a link only works for its own open pull request, and reading a public pull request gives nobody a working link. The SHA-256 code (`n8n/sha256.js`) is plain JavaScript added to the top of the Code nodes. For a pull request opened by hand, put `<!-- okc20-token-sha256 $(node -e "console.log(require('crypto').createHash('sha256').update('TOKEN').digest('hex'))") -->` in its body and use TOKEN in the link.
 
 Source files: `okc-21/review-lib.js` (shared), `okc-21/review-page.js`, `okc-21/apply-decisions.js`, `okc-21/result-helpers.js`, `build-okc-21.mjs` (wiring). After editing run:
 

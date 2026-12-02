@@ -49,7 +49,8 @@ const SCREEN_SCHEMA = {
   },
 };
 
-const code = (f) => src(f)
+// build-changes.js writes only the SHA-256 of the review token into the PR, so it gets sha256.js.
+const code = (f) => (f === 'build-changes.js' ? `${readFileSync(join(here, 'sha256.js'), 'utf8')}\n` : '') + src(f)
   .replace('__REGIONS__', JSON.stringify(regions.map(({ key, name, districts }) => ({ key, name, districts }))))
   .replace('__HAZARDS__', JSON.stringify(Object.keys(HAZARDS)))
   .replace('__FEED_COUNT__', String(FEEDS.length));

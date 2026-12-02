@@ -7,14 +7,15 @@ const REPO_URL = 'https://github.com/__REPO__';
 
 const esc = (s) => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const dollars = (n) => (n == null ? 'To verify' : `$${Number(n).toLocaleString('en-CA')}`);
-const tokenOf = (pr) => ((pr && pr.body) || '').match(/<!-- okc20-token ([a-f0-9]{32}) -->/)?.[1] || null;
+// The pull request holds only the SHA-256 of the review token (see n8n/sha256.js); the token is in the email link.
+const tokenHashOf = (pr) => ((pr && pr.body) || '').match(/<!-- okc20-token-sha256 ([a-f0-9]{64}) -->/)?.[1] || null;
 const parseFile = (text) => JSON.parse(typeof text === 'string' ? text : JSON.stringify(text));
 
 /** Checks the link and the pull request; returns an error message or null. */
 function checkAccess(pr, token) {
   if (!pr || pr.error || !pr.number) return 'This pull request could not be found.';
   if (!/^okc-20\//.test(pr.head && pr.head.ref)) return 'This page only reviews weekly watcher (OKC-20) pull requests.';
-  if (!tokenOf(pr) || tokenOf(pr) !== String(token || '')) return 'This review link is not valid. Use the link in the latest OKC-20 email.';
+  if (!tokenHashOf(pr) || !/^[a-f0-9]{32}$/.test(String(token || '')) || tokenHashOf(pr) !== sha256Hex(String(token))) return 'This review link is not valid. Use the link in the latest OKC-20 email.';
   if (pr.state !== 'open') return pr.merged_at ? 'These changes were already published.' : 'This pull request is closed: these changes were already decided.';
   return null;
 }

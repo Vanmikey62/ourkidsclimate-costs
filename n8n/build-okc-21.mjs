@@ -16,7 +16,7 @@ const DECIDE_PATH = 'okc21-decide';
 
 // The site's validator, without its ES module exports, so the Code node can run it.
 const core = read('../src/lib/core.js').replace(/^export /gm, '');
-const lib = read('okc-21/review-lib.js')
+const lib = `${read('sha256.js')}\n${read('okc-21/review-lib.js')}`
   .replace('__REGIONS__', JSON.stringify(regions.map(({ key, name }) => ({ key, name }))))
   .replace('__REVIEW_URL__', `${N8N}/webhook/${REVIEW_PATH}`)
   .replace('__DECIDE_URL__', `${N8N}/webhook/${DECIDE_PATH}`)

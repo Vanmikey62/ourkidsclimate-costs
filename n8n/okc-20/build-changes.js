@@ -182,7 +182,9 @@ const newText = `${JSON.stringify(data, null, 2)}\n`;
 
 // Pull request text
 // The review token makes the Approve / Decline links in the email work only for this pull request.
-const reviewToken = Array.from({ length: 32 }, () => Math.floor(Math.random() * 16).toString(16)).join('');
+// It goes only in the email; the pull request gets its SHA-256, so a public PR can't be used to publish.
+const randomBytes16 = () => (globalThis.crypto && globalThis.crypto.getRandomValues ? Array.from(globalThis.crypto.getRandomValues(new Uint8Array(16))) : Array.from({ length: 16 }, () => Math.floor(Math.random() * 256)));
+const reviewToken = randomBytes16().map((x) => x.toString(16).padStart(2, '0')).join('');
 const costRow = (c) => `| ${c.type === 'insured' ? 'Insured' : 'Government / uninsured'} | ${c.amount_cad == null ? 'To verify' : money(c.amount_cad) + ` (${c.dollar_year} dollars)`} | ${c.status}${c.supersedes ? `, replaces ${c.supersedes}` : ''}${c.in_total ? '' : ', not counted in totals'} | ${c.source_url ? `[${esc(c.source_org || 'source')}](${c.source_url})` : '—'} | ${esc(c.note || '')} |`;
 const sections = done.map((d, n) => {
   const e = d.event;
@@ -210,7 +212,7 @@ const body = [
   skipped.length ? ['## Leads looked at but not added', ...skipped.map((s) => `- ${esc(s.label)}: ${esc(s.reason)}`), ''].join('\n') : '',
   problems.length ? ['## Problems', ...problems.map((p) => `- ${esc(p)}`), ''].join('\n') : '',
   `<!-- okc20-seen ${JSON.stringify([...new Set(seenLinks)])} -->`,
-  `<!-- okc20-token ${reviewToken} -->`,
+  `<!-- okc20-token-sha256 ${sha256Hex(reviewToken)} -->`,
 ].join('\n');
 
 const counts = { new: done.filter((d) => d.kind === 'New event').length, upd: done.filter((d) => d.kind !== 'New event').length };

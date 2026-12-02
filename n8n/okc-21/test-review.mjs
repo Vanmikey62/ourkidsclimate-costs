@@ -3,6 +3,7 @@
 // Usage: node n8n/okc-21/test-review.mjs   (writes n8n/okc-21/sample-review.html for a look)
 import { readFileSync, writeFileSync } from 'node:fs';
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import { codeOf } from '../build-okc-21.mjs';
 
 const repo = (p) => readFileSync(new URL(`../../${p}`, import.meta.url), 'utf8');
@@ -29,7 +30,7 @@ ar.costs.push({ id: 'public-9', type: 'public', program: 'B.C. DFA', amount_cad:
 ar.media.push({ outlet: 'CBC News', date: '2026-11', kind: 'looking_back', url: 'https://www.cbc.ca/x', headline: 'Five years on' });
 const branchText = `${JSON.stringify(branch, null, 2)}\n`;
 
-const pr = { number: 7, title: 'Weekly watcher 2026-12-07: 1 new event, 1 update', state: 'open', merged_at: null, html_url: 'https://github.com/x/pull/7', head: { ref: 'okc-20/2026-12-07-0700' }, body: `x\n<!-- okc20-token ${TOKEN} -->` };
+const pr = { number: 7, title: 'Weekly watcher 2026-12-07: 1 new event, 1 update', state: 'open', merged_at: null, html_url: 'https://github.com/x/pull/7', head: { ref: 'okc-20/2026-12-07-0700' }, body: `x\n<!-- okc20-token-sha256 ${createHash('sha256').update(TOKEN).digest('hex')} -->` };
 const now = { setZone: () => ({ toFormat: () => '2026-12-07' }) };
 
 function run(file, nodes) {
@@ -55,6 +56,8 @@ assert.ok(html.includes('Fire &lt;b&gt;grows'), 'text is escaped');
 assert.ok(html.includes('Publish all 6 changes'), 'approve mode shows the publish-all button');
 assert.ok(!page({ pr: '7', t: TOKEN }).html.includes('Publish all'), 'decline mode has no publish-all button');
 assert.ok(page({ pr: '7', t: 'b'.repeat(32) }).html.includes('not valid'), 'wrong token refused');
+assert.ok(page({ pr: '7', t: createHash('sha256').update(TOKEN).digest('hex') }).html.includes('not valid'), 'the hash in the PR is not itself a key');
+assert.ok(page({ pr: '7', t: TOKEN }, { ...pr, body: `x\n<!-- okc20-token ${TOKEN} -->` }).html.includes('not valid'), 'old raw-token PRs refused');
 assert.ok(page({ pr: '7', t: TOKEN }, { ...pr, state: 'closed', merged_at: null }).html.includes('already decided'), 'closed PR refused');
 console.log('Review page: OK (sample saved to n8n/okc-21/sample-review.html)');
 
