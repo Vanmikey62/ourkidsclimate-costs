@@ -556,6 +556,34 @@
           "supersedes": "public-1",
           "in_total": true,
           "note": "Federal DFAA advance, Jan. 2018"
+        },
+        {
+          "id": "public-3",
+          "type": "public",
+          "program": "Federal DFAA",
+          "amount_cad": 191910549,
+          "dollar_year": 2017,
+          "status": "revised",
+          "as_of": "2022-05-13",
+          "source_org": "Natural Resources Canada",
+          "source_url": "https://www.canada.ca/en/natural-resources-canada/news/2022/05/the-government-of-canada-is-committed-to-supporting-canadians-through-the-2022-wildfire-season.html",
+          "supersedes": "public-2",
+          "in_total": true,
+          "note": "Federal DFAA paid to May 2022"
+        },
+        {
+          "id": "public-4",
+          "type": "public",
+          "program": "B.C. wildfire suppression",
+          "amount_cad": 649000000,
+          "dollar_year": 2017,
+          "status": "preliminary",
+          "as_of": "2026-01-02",
+          "source_org": "BC Wildfire Service",
+          "source_url": "https://www2.gov.bc.ca/gov/content/safety/wildfire-status/about-bcws/wildfire-history/wildfire-season-summary",
+          "supersedes": null,
+          "in_total": true,
+          "note": "B.C. firefighting cost: over $649M"
         }
       ],
       "sources": [
@@ -566,6 +594,14 @@
         {
           "label": "CDD record",
           "url": null
+        },
+        {
+          "label": "Federal DFAA paid to date (May 2022)",
+          "url": "https://www.canada.ca/en/natural-resources-canada/news/2022/05/the-government-of-canada-is-committed-to-supporting-canadians-through-the-2022-wildfire-season.html"
+        },
+        {
+          "label": "B.C. Wildfire Service: wildfire season summary",
+          "url": "https://www2.gov.bc.ca/gov/content/safety/wildfire-status/about-bcws/wildfire-history/wildfire-season-summary"
         }
       ],
       "attribution": null,
@@ -730,7 +766,7 @@
         "Louis Creek",
         "McLure"
       ],
-      "completeness": "partial",
+      "completeness": "complete",
       "summary": "The Okanagan Mountain Park fire burned into Kelowna, and the McLure fire destroyed homes and businesses in the North Thompson valley.",
       "costs": [
         {
@@ -774,6 +810,20 @@
           "supersedes": null,
           "in_total": true,
           "note": "DFAA · to confirm"
+        },
+        {
+          "id": "public-2",
+          "type": "public",
+          "program": "B.C. wildfire suppression",
+          "amount_cad": 375000000,
+          "dollar_year": 2003,
+          "status": "preliminary",
+          "as_of": "2026-01-02",
+          "source_org": "BC Wildfire Service",
+          "source_url": "https://www2.gov.bc.ca/gov/content/safety/wildfire-status/about-bcws/wildfire-history/wildfire-season-summary",
+          "supersedes": "public-1",
+          "in_total": true,
+          "note": "Firefighting cost of the whole 2003 season"
         }
       ],
       "sources": [
@@ -784,6 +834,10 @@
         {
           "label": "Provincial review (Firestorm 2003)",
           "url": null
+        },
+        {
+          "label": "B.C. Wildfire Service: wildfire season summary",
+          "url": "https://www2.gov.bc.ca/gov/content/safety/wildfire-status/about-bcws/wildfire-history/wildfire-season-summary"
         }
       ],
       "attribution": null,
@@ -1329,6 +1383,409 @@
         {
           "label": "IBC release (Jan. 2026)",
           "url": "https://www.ibc.ca/news-insights/news/december-floods-in-british-columbia-cause-nearly-90-million-in-insured-damage"
+        }
+      ],
+      "attribution": null,
+      "image": null,
+      "media_note": null,
+      "media": []
+    },
+    {
+      "id": "2009-05-wildfire-season",
+      "title": "2009 wildfire season",
+      "hazard": "wildfire",
+      "start": "2009-05",
+      "end": "2009-11",
+      "when": "May – November 2009",
+      "regions": [
+        "central-okanagan",
+        "squamish-lillooet",
+        "thompson-nicola",
+        "cariboo",
+        "coast",
+        "northern-rockies"
+      ],
+      "places": [
+        "West Kelowna",
+        "Fintry",
+        "Lillooet",
+        "Gold Bridge",
+        "Pemberton",
+        "Bella Coola",
+        "Brookmere",
+        "70 Mile House"
+      ],
+      "completeness": "partial",
+      "summary": "A record number of wildfires burned from May on. At least 27 led to evacuation orders, including the Glenrosa and Rose Valley fires in West Kelowna, the Terrace Mountain fire near Fintry and fires around Lillooet.",
+      "costs": [
+        {
+          "id": "insured-1",
+          "type": "insured",
+          "program": null,
+          "amount_cad": null,
+          "dollar_year": 2009,
+          "status": "to_verify",
+          "as_of": null,
+          "source_org": null,
+          "source_url": null,
+          "supersedes": null,
+          "in_total": true,
+          "note": "No figure found yet"
+        },
+        {
+          "id": "public-1",
+          "type": "public",
+          "program": "Federal DFAA",
+          "amount_cad": 22500000,
+          "dollar_year": 2009,
+          "status": "preliminary",
+          "as_of": "2012-06-27",
+          "source_org": "Government of Canada",
+          "source_url": "https://www.canada.ca/en/news/archive/2012/06/harper-government-announces-dfaa-payments-natural-disasters-british-columbia.html",
+          "supersedes": null,
+          "in_total": true,
+          "note": "Federal DFAA interim payment, June 2012"
+        },
+        {
+          "id": "public-2",
+          "type": "public",
+          "program": "B.C. wildfire suppression",
+          "amount_cad": 400000000,
+          "dollar_year": 2009,
+          "status": "preliminary",
+          "as_of": "2026-01-02",
+          "source_org": "BC Wildfire Service",
+          "source_url": "https://www2.gov.bc.ca/gov/content/safety/wildfire-status/about-bcws/wildfire-history/wildfire-season-summary",
+          "supersedes": null,
+          "in_total": true,
+          "note": "B.C. firefighting cost: nearly $400M"
+        }
+      ],
+      "sources": [
+        {
+          "label": "B.C. Wildfire Service: wildfire season summary",
+          "url": "https://www2.gov.bc.ca/gov/content/safety/wildfire-status/about-bcws/wildfire-history/wildfire-season-summary"
+        },
+        {
+          "label": "Federal DFAA payments (June 2012)",
+          "url": "https://www.canada.ca/en/news/archive/2012/06/harper-government-announces-dfaa-payments-natural-disasters-british-columbia.html"
+        }
+      ],
+      "attribution": null,
+      "image": null,
+      "media_note": null,
+      "media": []
+    },
+    {
+      "id": "2018-08-wildfire-season",
+      "title": "2018 wildfire season",
+      "hazard": "wildfire",
+      "start": "2018-08",
+      "end": "2018-09",
+      "when": "Summer 2018",
+      "regions": [
+        "bulkley-nechako",
+        "northwest",
+        "cariboo",
+        "coast"
+      ],
+      "places": [],
+      "completeness": "partial",
+      "summary": "More than 2,000 wildfires burned about 1.35 million hectares, most of it in the Northwest, including the Shovel Lake and Nadina Lake fires. A provincial state of emergency ran from Aug. 15 to Sept. 7, 2018.",
+      "costs": [
+        {
+          "id": "insured-1",
+          "type": "insured",
+          "program": null,
+          "amount_cad": null,
+          "dollar_year": 2018,
+          "status": "to_verify",
+          "as_of": null,
+          "source_org": null,
+          "source_url": null,
+          "supersedes": null,
+          "in_total": true,
+          "note": "No figure found yet"
+        },
+        {
+          "id": "public-1",
+          "type": "public",
+          "program": "Federal DFAA",
+          "amount_cad": 65950243,
+          "dollar_year": 2018,
+          "status": "preliminary",
+          "as_of": "2022-05-13",
+          "source_org": "Natural Resources Canada",
+          "source_url": "https://www.canada.ca/en/natural-resources-canada/news/2022/05/the-government-of-canada-is-committed-to-supporting-canadians-through-the-2022-wildfire-season.html",
+          "supersedes": null,
+          "in_total": true,
+          "note": "Federal DFAA paid to May 2022"
+        },
+        {
+          "id": "public-2",
+          "type": "public",
+          "program": "B.C. wildfire suppression",
+          "amount_cad": 615000000,
+          "dollar_year": 2018,
+          "status": "preliminary",
+          "as_of": "2026-01-02",
+          "source_org": "BC Wildfire Service",
+          "source_url": "https://www2.gov.bc.ca/gov/content/safety/wildfire-status/about-bcws/wildfire-history/wildfire-season-summary",
+          "supersedes": null,
+          "in_total": true,
+          "note": "B.C. firefighting cost"
+        }
+      ],
+      "sources": [
+        {
+          "label": "B.C. Wildfire Service: wildfire season summary",
+          "url": "https://www2.gov.bc.ca/gov/content/safety/wildfire-status/about-bcws/wildfire-history/wildfire-season-summary"
+        },
+        {
+          "label": "B.C. Gov News: state of emergency extended (Aug. 2018)",
+          "url": "https://news.gov.bc.ca/releases/2018PSSG0064-001656"
+        },
+        {
+          "label": "Federal DFAA paid to date (May 2022)",
+          "url": "https://www.canada.ca/en/natural-resources-canada/news/2022/05/the-government-of-canada-is-committed-to-supporting-canadians-through-the-2022-wildfire-season.html"
+        }
+      ],
+      "attribution": null,
+      "image": null,
+      "media_note": null,
+      "media": []
+    },
+    {
+      "id": "2021-07-wildfire-season",
+      "title": "2021 wildfire season",
+      "hazard": "wildfire",
+      "start": "2021-07",
+      "end": "2021-09",
+      "when": "Summer 2021",
+      "regions": [
+        "thompson-nicola",
+        "cariboo",
+        "central-okanagan",
+        "columbia-shuswap",
+        "kootenays",
+        "okanagan-similkameen"
+      ],
+      "places": [
+        "Canim Lake"
+      ],
+      "completeness": "partial",
+      "summary": "About 1,600 wildfires burned about 869,000 hectares, including the Sparks Lake, Lytton Creek and White Rock Lake fires. A provincial state of emergency ran from July 21 to Sept. 14, 2021. The Lytton and White Rock Lake fires also have their own cards.",
+      "costs": [
+        {
+          "id": "insured-1",
+          "type": "insured",
+          "program": null,
+          "amount_cad": null,
+          "dollar_year": 2021,
+          "status": "to_verify",
+          "as_of": null,
+          "source_org": null,
+          "source_url": null,
+          "supersedes": null,
+          "in_total": true,
+          "note": "No figure found yet"
+        },
+        {
+          "id": "public-1",
+          "type": "public",
+          "program": "Federal DFAA",
+          "amount_cad": 207000000,
+          "dollar_year": 2021,
+          "status": "preliminary",
+          "as_of": "2022-06-10",
+          "source_org": "Government of Canada",
+          "source_url": "https://www.canada.ca/en/intergovernmental-affairs/news/2022/06/minister-blair-announces-over-200-million-to-support-disaster-recovery-and-climate-resilience-in-british-columbia.html",
+          "supersedes": null,
+          "in_total": true,
+          "note": "Federal DFAA advance, June 2022"
+        },
+        {
+          "id": "public-2",
+          "type": "public",
+          "program": "B.C. wildfire suppression",
+          "amount_cad": 718800000,
+          "dollar_year": 2021,
+          "status": "preliminary",
+          "as_of": "2026-01-02",
+          "source_org": "BC Wildfire Service",
+          "source_url": "https://www2.gov.bc.ca/gov/content/safety/wildfire-status/about-bcws/wildfire-history/wildfire-season-summary",
+          "supersedes": null,
+          "in_total": true,
+          "note": "B.C. firefighting cost, Apr. 2021 – Mar. 2022"
+        }
+      ],
+      "sources": [
+        {
+          "label": "B.C. Wildfire Service: wildfire season summary",
+          "url": "https://www2.gov.bc.ca/gov/content/safety/wildfire-status/about-bcws/wildfire-history/wildfire-season-summary"
+        },
+        {
+          "label": "Federal DFAA advance for 2021 wildfires (June 2022)",
+          "url": "https://www.canada.ca/en/intergovernmental-affairs/news/2022/06/minister-blair-announces-over-200-million-to-support-disaster-recovery-and-climate-resilience-in-british-columbia.html"
+        }
+      ],
+      "attribution": null,
+      "image": null,
+      "media_note": null,
+      "media": []
+    },
+    {
+      "id": "2023-04-wildfire-season",
+      "title": "2023 wildfire season",
+      "hazard": "wildfire",
+      "start": "2023-04",
+      "end": "2023-10",
+      "when": "April – October 2023",
+      "regions": [
+        "peace-river",
+        "central-okanagan",
+        "columbia-shuswap",
+        "okanagan-similkameen",
+        "fraser-valley",
+        "squamish-lillooet",
+        "vancouver-island"
+      ],
+      "places": [
+        "West Kelowna",
+        "Keremeos",
+        "Boston Bar",
+        "Gold Bridge",
+        "Shalalth"
+      ],
+      "completeness": "partial",
+      "summary": "A record 2.84 million hectares burned in 2,245 wildfires, including the Donnie Creek fire in the northeast and the McDougall Creek and Bush Creek East fires, which have their own card. B.C. was under a provincial state of emergency for 28 days.",
+      "costs": [
+        {
+          "id": "insured-1",
+          "type": "insured",
+          "program": null,
+          "amount_cad": null,
+          "dollar_year": 2023,
+          "status": "to_verify",
+          "as_of": null,
+          "source_org": null,
+          "source_url": null,
+          "supersedes": null,
+          "in_total": true,
+          "note": "No figure found yet"
+        },
+        {
+          "id": "public-1",
+          "type": "public",
+          "program": "Federal DFAA",
+          "amount_cad": 132484006,
+          "dollar_year": 2023,
+          "status": "preliminary",
+          "as_of": "2024-12-09",
+          "source_org": "Public Safety Canada",
+          "source_url": "https://www.canada.ca/en/public-safety-canada/news/2024/12/government-of-canada-provides-disaster-recovery-funding-to-british-columbia-for-wildfires-and-floods.html",
+          "supersedes": null,
+          "in_total": true,
+          "note": "Federal DFAA advance, Dec. 2024"
+        },
+        {
+          "id": "public-2",
+          "type": "public",
+          "program": "B.C. wildfire suppression",
+          "amount_cad": 1094800000,
+          "dollar_year": 2023,
+          "status": "preliminary",
+          "as_of": "2026-01-02",
+          "source_org": "BC Wildfire Service",
+          "source_url": "https://www2.gov.bc.ca/gov/content/safety/wildfire-status/about-bcws/wildfire-history/wildfire-season-summary",
+          "supersedes": null,
+          "in_total": true,
+          "note": "B.C. firefighting cost (estimate)"
+        }
+      ],
+      "sources": [
+        {
+          "label": "B.C. Wildfire Service: wildfire season summary",
+          "url": "https://www2.gov.bc.ca/gov/content/safety/wildfire-status/about-bcws/wildfire-history/wildfire-season-summary"
+        },
+        {
+          "label": "Federal DFAA payments (Dec. 2024)",
+          "url": "https://www.canada.ca/en/public-safety-canada/news/2024/12/government-of-canada-provides-disaster-recovery-funding-to-british-columbia-for-wildfires-and-floods.html"
+        }
+      ],
+      "attribution": null,
+      "image": null,
+      "media_note": null,
+      "media": []
+    },
+    {
+      "id": "2024-05-wildfire-season",
+      "title": "2024 wildfire season",
+      "hazard": "wildfire",
+      "start": "2024-05",
+      "end": null,
+      "when": "2024",
+      "regions": [
+        "northern-rockies",
+        "thompson-nicola",
+        "kootenays",
+        "cariboo"
+      ],
+      "places": [],
+      "completeness": "partial",
+      "summary": "More than 1,680 wildfires burned about 1.08 million hectares, including the Parker Lake, Shetland Creek and Slocan Lake fires. There were 51 evacuation orders affecting more than 4,100 properties.",
+      "costs": [
+        {
+          "id": "insured-1",
+          "type": "insured",
+          "program": null,
+          "amount_cad": null,
+          "dollar_year": 2024,
+          "status": "to_verify",
+          "as_of": null,
+          "source_org": null,
+          "source_url": null,
+          "supersedes": null,
+          "in_total": true,
+          "note": "No figure found yet"
+        },
+        {
+          "id": "public-1",
+          "type": "public",
+          "program": "Federal DFAA",
+          "amount_cad": 35000000,
+          "dollar_year": 2024,
+          "status": "preliminary",
+          "as_of": "2025-03-06",
+          "source_org": "Public Safety Canada",
+          "source_url": "https://www.canada.ca/en/public-safety-canada/news/2025/03/minister-sajjan-announces-funding-to-british-columbia-for-2024-wildfires.html",
+          "supersedes": null,
+          "in_total": true,
+          "note": "Federal DFAA payments; more than $35M"
+        },
+        {
+          "id": "public-2",
+          "type": "public",
+          "program": "B.C. wildfire suppression",
+          "amount_cad": 621000000,
+          "dollar_year": 2024,
+          "status": "preliminary",
+          "as_of": "2026-01-02",
+          "source_org": "BC Wildfire Service",
+          "source_url": "https://www2.gov.bc.ca/gov/content/safety/wildfire-status/about-bcws/wildfire-history/wildfire-season-summary",
+          "supersedes": null,
+          "in_total": true,
+          "note": "B.C. firefighting cost to Nov. 1, 2024"
+        }
+      ],
+      "sources": [
+        {
+          "label": "B.C. Wildfire Service: wildfire season summary",
+          "url": "https://www2.gov.bc.ca/gov/content/safety/wildfire-status/about-bcws/wildfire-history/wildfire-season-summary"
+        },
+        {
+          "label": "Federal DFAA payments for 2024 wildfires (Mar. 2025)",
+          "url": "https://www.canada.ca/en/public-safety-canada/news/2025/03/minister-sajjan-announces-funding-to-british-columbia-for-2024-wildfires.html"
         }
       ],
       "attribution": null,
