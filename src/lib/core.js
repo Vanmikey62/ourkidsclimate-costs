@@ -86,14 +86,22 @@ export function eventTotals(event, cpi) {
   return out;
 }
 
+/** A B.C. Wildfire Service firefighting (suppression) cost record. */
+export const isFirefighting = (c) => /wildfire suppression/i.test(c.program || '');
+
+/** Chart-only slice for firefighting; checked for colour separation next to wildfire orange. */
+export const FIREFIGHTING = { key: 'wildfire_firefighting', name: 'Wildfire firefighting', color: '#a8431b' };
+
 /**
  * Totals split by hazard. A cost record may name its own hazard (for example the Lytton
  * fire's costs inside the 2021 heat dome event); otherwise it takes the event's.
  */
 export function hazardTotals(event, cpi) {
-  const keys = [...new Set(event.costs.map((c) => c.hazard || event.hazard))];
+  // Firefighting (wildfire suppression) is its own slice, so the chart can show it apart from payouts.
+  const key = (c) => (isFirefighting(c) ? 'wildfire_firefighting' : c.hazard || event.hazard);
+  const keys = [...new Set(event.costs.map(key))];
   return Object.fromEntries(keys.map((h) => {
-    const t = eventTotals({ ...event, costs: event.costs.filter((c) => (c.hazard || event.hazard) === h) }, cpi);
+    const t = eventTotals({ ...event, costs: event.costs.filter((c) => key(c) === h) }, cpi);
     const sum = (k) => (t.insured[k] == null && t.public[k] == null ? null : (t.insured[k] || 0) + (t.public[k] || 0));
     return [h, { nominal: sum('nominal'), real: sum('real') }];
   }));
