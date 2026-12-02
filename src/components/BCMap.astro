@@ -6,7 +6,7 @@ import MAP from '../data/bc-map.json';
 
 const NAME = Object.fromEntries(REGIONS.map((r) => [r.key, r.name]));
 const count = (key) => EVENTS.filter((e) => e.regions.includes(key)).length;
-const level = (n) => (n === 0 ? 'l0' : n === 1 ? 'l1' : 'l2');
+const level = (n) => (n < 6 ? 'l0' : n <= 10 ? 'l1' : 'l2');
 const districtsOf = (key) => MAP.districts.filter((d) => d.region === key).map((d) => d.name);
 
 // Labels sit on the map; the small southern regions get theirs below, with a pointer line.
@@ -56,9 +56,9 @@ const labels = MAP.regions.map((r) => {
   </g>
 </svg>
 <div class="legend">
-  <span><i class="sw l0"></i>No events yet</span>
-  <span><i class="sw l1"></i>1 event</span>
-  <span><i class="sw l2"></i>2 or more</span>
+  <span><i class="sw l0"></i>Fewer than 6 events</span>
+  <span><i class="sw l1"></i>6 – 10</span>
+  <span><i class="sw l2"></i>More than 10</span>
   <span><i class="sw sel"></i>Selected</span>
 </div>
 <p class="credit">Boundaries: B.C. regional districts (legal boundaries, simplified), clipped to the coastline. Contains information licensed under the <a href="https://www2.gov.bc.ca/gov/content/data/policy-standards/open-data/open-government-licence-bc" target="_blank" rel="noopener license">Open Government Licence – British Columbia</a>.</p>
@@ -66,7 +66,7 @@ const labels = MAP.regions.map((r) => {
 <style>
   .bcmap { width: 100%; height: auto; display: block; background: #EAF2F6; border-radius: 12px; }
   .rgn { stroke: none; cursor: pointer; transition: fill .15s; }
-  .l0 { fill: #E3E9E6; } .l1 { fill: var(--green-light); } .l2 { fill: var(--green-mid); }
+  .l0 { fill: var(--green-tint); } .l1 { fill: var(--green-light); } .l2 { fill: var(--green-mid); }
   .rgn:hover { fill: #7FBF9C; }
   :global(.rgn.selected) { fill: var(--green); }
   .districts path { fill: none; stroke: #fff; stroke-width: .6px; stroke-opacity: .8; stroke-linejoin: round; pointer-events: none; }
@@ -77,7 +77,7 @@ const labels = MAP.regions.map((r) => {
   .legend { display: flex; flex-wrap: wrap; gap: 16px; font-size: 13px; color: var(--ink-3); }
   .legend span { display: flex; align-items: center; gap: 6px; }
   .sw { width: 14px; height: 14px; border-radius: 3px; display: inline-block; }
-  .sw.l0 { background: #E3E9E6; border: 1px solid var(--line-2); } .sw.l1 { background: var(--green-light); }
+  .sw.l0 { background: var(--green-tint); border: 1px solid var(--line-2); } .sw.l1 { background: var(--green-light); }
   .sw.l2 { background: var(--green-mid); } .sw.sel { background: var(--green); }
   .credit { margin: 0; font-size: 11px; line-height: 1.45; color: var(--muted); }
 </style>
