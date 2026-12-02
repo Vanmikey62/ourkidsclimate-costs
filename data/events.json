@@ -2522,6 +2522,250 @@
       "image": null,
       "media_note": null,
       "media": []
+    },
+    {
+      "id": "2001-06-peace-river-flood",
+      "title": "June 2001 Peace River floods",
+      "hazard": "flood",
+      "start": "2001-06",
+      "end": "2001-06",
+      "when": "June 2001",
+      "regions": [
+        "peace-river"
+      ],
+      "places": [
+        "Pink Mountain",
+        "Halfway River"
+      ],
+      "completeness": "partial",
+      "summary": "In June 2001, intense wet weather caused flooding in the Peace River, Pink Mountain and Halfway River area.",
+      "costs": [
+        {
+          "id": "insured-1",
+          "type": "insured",
+          "program": null,
+          "amount_cad": null,
+          "dollar_year": 2001,
+          "status": "to_verify",
+          "as_of": null,
+          "source_org": null,
+          "source_url": null,
+          "supersedes": null,
+          "in_total": true,
+          "note": "No figure found yet"
+        },
+        {
+          "id": "public-1",
+          "type": "public",
+          "program": "Federal DFAA",
+          "amount_cad": 10691352,
+          "dollar_year": 2001,
+          "status": "final",
+          "as_of": "2006-03-24",
+          "source_org": "Government of Canada",
+          "source_url": "https://bac-lac.wayback.archive-it.org/web/20061025210737/http://psepc.gc.ca/media/nr/2006/nr20060324-en.asp",
+          "supersedes": null,
+          "in_total": true,
+          "note": "Federal DFAA final payment, March 2006"
+        }
+      ],
+      "sources": [
+        {
+          "label": "Federal DFAA payments (March 2006, archived copy)",
+          "url": "https://bac-lac.wayback.archive-it.org/web/20061025210737/http://psepc.gc.ca/media/nr/2006/nr20060324-en.asp"
+        }
+      ],
+      "attribution": null,
+      "image": null,
+      "media_note": null,
+      "media": []
+    },
+    {
+      "id": "2003-10-southwest-floods",
+      "title": "October 2003 floods",
+      "hazard": "flood",
+      "start": "2003-10",
+      "end": "2003-10",
+      "when": "October 2003",
+      "regions": [
+        "vancouver-island",
+        "squamish-lillooet"
+      ],
+      "places": [
+        "Squamish",
+        "Pemberton"
+      ],
+      "completeness": "partial",
+      "summary": "In October 2003, severe flooding hit Vancouver Island and the southwest of the province, including the Squamish and Pemberton areas.",
+      "costs": [
+        {
+          "id": "insured-1",
+          "type": "insured",
+          "program": null,
+          "amount_cad": null,
+          "dollar_year": 2003,
+          "status": "to_verify",
+          "as_of": null,
+          "source_org": null,
+          "source_url": null,
+          "supersedes": null,
+          "in_total": true,
+          "note": "No figure found yet"
+        },
+        {
+          "id": "public-1",
+          "type": "public",
+          "program": "Federal DFAA",
+          "amount_cad": 1351046,
+          "dollar_year": 2003,
+          "status": "preliminary",
+          "as_of": "2006-03-24",
+          "source_org": "Government of Canada",
+          "source_url": "https://bac-lac.wayback.archive-it.org/web/20061025210737/http://psepc.gc.ca/media/nr/2006/nr20060324-en.asp",
+          "supersedes": null,
+          "in_total": true,
+          "note": "Federal DFAA advance, March 2006"
+        }
+      ],
+      "sources": [
+        {
+          "label": "Federal DFAA payments (March 2006, archived copy)",
+          "url": "https://bac-lac.wayback.archive-it.org/web/20061025210737/http://psepc.gc.ca/media/nr/2006/nr20060324-en.asp"
+        }
+      ],
+      "attribution": null,
+      "image": null,
+      "media_note": null,
+      "media": []
+    },
+    {
+      "id": "2018-12-south-coast-windstorm",
+      "title": "December 2018 windstorm",
+      "hazard": "windstorm",
+      "start": "2018-12",
+      "end": "2018-12",
+      "when": "December 20, 2018",
+      "regions": [
+        "metro-vancouver",
+        "vancouver-island",
+        "capital",
+        "coast"
+      ],
+      "places": [
+        "White Rock"
+      ],
+      "completeness": "partial",
+      "summary": "A windstorm on Dec. 20, 2018 hit the Lower Mainland, Vancouver Island, the Southern Gulf Islands and the Sunshine Coast. The Tseshaht First Nation declared a state of emergency.",
+      "costs": [
+        {
+          "id": "insured-1",
+          "type": "insured",
+          "program": "IBC",
+          "amount_cad": 37000000,
+          "dollar_year": 2018,
+          "status": "preliminary",
+          "as_of": "2019-01-16",
+          "source_org": "Insurance Bureau of Canada",
+          "source_url": "https://www.newswire.ca/news-releases/bc-storms-cause-37-million-in-insured-damage-868979173.html",
+          "supersedes": null,
+          "in_total": true,
+          "note": "IBC estimate; more than $37M"
+        },
+        {
+          "id": "public-1",
+          "type": "public",
+          "program": null,
+          "amount_cad": null,
+          "dollar_year": 2018,
+          "status": "to_verify",
+          "as_of": null,
+          "source_org": null,
+          "source_url": null,
+          "supersedes": null,
+          "in_total": true,
+          "note": "No figure found yet"
+        }
+      ],
+      "sources": [
+        {
+          "label": "IBC release (Jan. 2019)",
+          "url": "https://www.newswire.ca/news-releases/bc-storms-cause-37-million-in-insured-damage-868979173.html"
+        }
+      ],
+      "attribution": null,
+      "image": null,
+      "media_note": null,
+      "media": []
+    },
+    {
+      "id": "2023-04-interior-spring-floods",
+      "title": "2023 spring floods",
+      "hazard": "flood",
+      "start": "2023-04",
+      "end": "2023-05",
+      "when": "April 27 – May 22, 2023",
+      "regions": [
+        "thompson-nicola",
+        "central-okanagan",
+        "okanagan-similkameen",
+        "kootenays",
+        "cariboo",
+        "northwest"
+      ],
+      "places": [
+        "Cache Creek",
+        "West Kelowna",
+        "Oliver",
+        "Grand Forks",
+        "Fruitvale",
+        "Midway"
+      ],
+      "completeness": "partial",
+      "summary": "Spring flooding from April 27 to May 22, 2023 hit communities in the southern and central Interior, including Cache Creek, West Kelowna, Oliver and Grand Forks.",
+      "costs": [
+        {
+          "id": "insured-1",
+          "type": "insured",
+          "program": null,
+          "amount_cad": null,
+          "dollar_year": 2023,
+          "status": "to_verify",
+          "as_of": null,
+          "source_org": null,
+          "source_url": null,
+          "supersedes": null,
+          "in_total": true,
+          "note": "No figure found yet"
+        },
+        {
+          "id": "public-1",
+          "type": "public",
+          "program": "Federal DFAA",
+          "amount_cad": 4034091,
+          "dollar_year": 2023,
+          "status": "preliminary",
+          "as_of": "2024-12-09",
+          "source_org": "Public Safety Canada",
+          "source_url": "https://www.canada.ca/en/public-safety-canada/news/2024/12/government-of-canada-provides-disaster-recovery-funding-to-british-columbia-for-wildfires-and-floods.html",
+          "supersedes": null,
+          "in_total": true,
+          "note": "Federal DFAA advance, Dec. 2024"
+        }
+      ],
+      "sources": [
+        {
+          "label": "B.C. Gov News: assistance for flooding (May 2023)",
+          "url": "https://news.gov.bc.ca/releases/2023EMCR0030-000748"
+        },
+        {
+          "label": "Federal DFAA payments (Dec. 2024)",
+          "url": "https://www.canada.ca/en/public-safety-canada/news/2024/12/government-of-canada-provides-disaster-recovery-funding-to-british-columbia-for-wildfires-and-floods.html"
+        }
+      ],
+      "attribution": null,
+      "image": null,
+      "media_note": null,
+      "media": []
     }
   ]
 }
