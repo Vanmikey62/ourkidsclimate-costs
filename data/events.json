@@ -1020,12 +1020,30 @@
           "supersedes": null,
           "in_total": true,
           "note": "Federal DFAA interim payment, June 2012"
+        },
+        {
+          "id": "public-2",
+          "type": "public",
+          "program": "Federal + provincial DFAA",
+          "amount_cad": 13191884,
+          "dollar_year": 2009,
+          "status": "revised",
+          "as_of": "2026-12-02",
+          "source_org": "Public Safety Canada (Canadian Disaster Database)",
+          "source_url": "https://cdd.publicsafety.gc.ca/dtpg-eng.aspx?cultureCode=en-Ca&provinces=2&eventTypes=%27FL%27&normalizedCostYear=1&dynamic=false&eventId=562",
+          "supersedes": "public-1",
+          "in_total": true,
+          "note": "Federal and provincial disaster aid (total)"
         }
       ],
       "sources": [
         {
           "label": "Federal DFAA payments (June 2012)",
           "url": "https://www.canada.ca/en/news/archive/2012/06/harper-government-announces-dfaa-payments-natural-disasters-british-columbia.html"
+        },
+        {
+          "label": "Canadian Disaster Database record",
+          "url": "https://cdd.publicsafety.gc.ca/dtpg-eng.aspx?cultureCode=en-Ca&provinces=2&eventTypes=%27FL%27&normalizedCostYear=1&dynamic=false&eventId=562"
         }
       ],
       "attribution": null,
@@ -1064,6 +1082,20 @@
           "note": "CatIQ preliminary estimate"
         },
         {
+          "id": "insured-2",
+          "type": "insured",
+          "program": "Insurance payments (CDD)",
+          "amount_cad": 34768000,
+          "dollar_year": 2015,
+          "status": "revised",
+          "as_of": "2026-12-02",
+          "source_org": "Public Safety Canada (Canadian Disaster Database)",
+          "source_url": "https://cdd.publicsafety.gc.ca/dtpg-eng.aspx?cultureCode=en-Ca&provinces=2&eventTypes=%27FL%27&normalizedCostYear=1&dynamic=false&eventId=1095",
+          "supersedes": "insured-1",
+          "in_total": true,
+          "note": "Insured losses (CDD)"
+        },
+        {
           "id": "public-1",
           "type": "public",
           "program": null,
@@ -1082,6 +1114,10 @@
         {
           "label": "IBC release (Oct. 2015)",
           "url": "https://newswire.ca/news-releases/august-windstorm-tops-25-million-in-insured-damage-530920411.html"
+        },
+        {
+          "label": "Canadian Disaster Database record",
+          "url": "https://cdd.publicsafety.gc.ca/dtpg-eng.aspx?cultureCode=en-Ca&provinces=2&eventTypes=%27FL%27&normalizedCostYear=1&dynamic=false&eventId=1095"
         }
       ],
       "attribution": null,
@@ -2567,12 +2603,30 @@
           "supersedes": null,
           "in_total": true,
           "note": "Federal DFAA final payment, March 2006"
+        },
+        {
+          "id": "public-2",
+          "type": "public",
+          "program": "Federal + provincial DFAA",
+          "amount_cad": 20942391,
+          "dollar_year": 2001,
+          "status": "revised",
+          "as_of": "2026-12-02",
+          "source_org": "Public Safety Canada (Canadian Disaster Database)",
+          "source_url": "https://cdd.publicsafety.gc.ca/dtpg-eng.aspx?cultureCode=en-Ca&provinces=2&eventTypes=%27FL%27&normalizedCostYear=1&dynamic=false&eventId=338",
+          "supersedes": "public-1",
+          "in_total": true,
+          "note": "Federal and provincial disaster aid (total)"
         }
       ],
       "sources": [
         {
           "label": "Federal DFAA payments (March 2006, archived copy)",
           "url": "https://bac-lac.wayback.archive-it.org/web/20061025210737/http://psepc.gc.ca/media/nr/2006/nr20060324-en.asp"
+        },
+        {
+          "label": "Canadian Disaster Database record",
+          "url": "https://cdd.publicsafety.gc.ca/dtpg-eng.aspx?cultureCode=en-Ca&provinces=2&eventTypes=%27FL%27&normalizedCostYear=1&dynamic=false&eventId=338"
         }
       ],
       "attribution": null,
@@ -2625,12 +2679,30 @@
           "supersedes": null,
           "in_total": true,
           "note": "Federal DFAA advance, March 2006"
+        },
+        {
+          "id": "public-2",
+          "type": "public",
+          "program": "Federal + provincial DFAA",
+          "amount_cad": 8958966,
+          "dollar_year": 2003,
+          "status": "revised",
+          "as_of": "2026-12-02",
+          "source_org": "Public Safety Canada (Canadian Disaster Database)",
+          "source_url": "https://cdd.publicsafety.gc.ca/dtpg-eng.aspx?cultureCode=en-Ca&provinces=2&eventTypes=%27FL%27&normalizedCostYear=1&dynamic=false&eventId=377",
+          "supersedes": "public-1",
+          "in_total": true,
+          "note": "Federal disaster aid (total)"
         }
       ],
       "sources": [
         {
           "label": "Federal DFAA payments (March 2006, archived copy)",
           "url": "https://bac-lac.wayback.archive-it.org/web/20061025210737/http://psepc.gc.ca/media/nr/2006/nr20060324-en.asp"
+        },
+        {
+          "label": "Canadian Disaster Database record",
+          "url": "https://cdd.publicsafety.gc.ca/dtpg-eng.aspx?cultureCode=en-Ca&provinces=2&eventTypes=%27FL%27&normalizedCostYear=1&dynamic=false&eventId=377"
         }
       ],
       "attribution": null,
@@ -2672,6 +2744,20 @@
           "note": "IBC estimate; more than $37M"
         },
         {
+          "id": "insured-2",
+          "type": "insured",
+          "program": "Insurance payments (CDD)",
+          "amount_cad": 52765000,
+          "dollar_year": 2018,
+          "status": "revised",
+          "as_of": "2026-12-02",
+          "source_org": "Public Safety Canada (Canadian Disaster Database)",
+          "source_url": "https://cdd.publicsafety.gc.ca/dtpg-eng.aspx?cultureCode=en-Ca&provinces=2&eventTypes=%27FL%27&normalizedCostYear=1&dynamic=false&eventId=1164",
+          "supersedes": "insured-1",
+          "in_total": true,
+          "note": "Insured losses (CDD)"
+        },
+        {
           "id": "public-1",
           "type": "public",
           "program": null,
@@ -2690,6 +2776,10 @@
         {
           "label": "IBC release (Jan. 2019)",
           "url": "https://www.newswire.ca/news-releases/bc-storms-cause-37-million-in-insured-damage-868979173.html"
+        },
+        {
+          "label": "Canadian Disaster Database record",
+          "url": "https://cdd.publicsafety.gc.ca/dtpg-eng.aspx?cultureCode=en-Ca&provinces=2&eventTypes=%27FL%27&normalizedCostYear=1&dynamic=false&eventId=1164"
         }
       ],
       "attribution": null,
@@ -2817,12 +2907,424 @@
           "supersedes": null,
           "in_total": true,
           "note": "Federal DFAA payment, Aug. 2011"
+        },
+        {
+          "id": "public-2",
+          "type": "public",
+          "program": "Federal + provincial DFAA",
+          "amount_cad": 9600000,
+          "dollar_year": 2007,
+          "status": "revised",
+          "as_of": "2026-12-02",
+          "source_org": "Public Safety Canada (Canadian Disaster Database)",
+          "source_url": "https://cdd.publicsafety.gc.ca/dtpg-eng.aspx?cultureCode=en-Ca&provinces=2&eventTypes=%27FL%27&normalizedCostYear=1&dynamic=false&eventId=435",
+          "supersedes": "public-1",
+          "in_total": true,
+          "note": "Federal disaster aid (total)"
         }
       ],
       "sources": [
         {
           "label": "Federal DFAA payment for 2007 spring flood (Aug. 2011, archived copy)",
           "url": "https://bac-lac.wayback.archive-it.org/web/2012/http://www.publicsafety.gc.ca/media/nr/2011/nr20110802-eng.aspx"
+        },
+        {
+          "label": "Canadian Disaster Database record",
+          "url": "https://cdd.publicsafety.gc.ca/dtpg-eng.aspx?cultureCode=en-Ca&provinces=2&eventTypes=%27FL%27&normalizedCostYear=1&dynamic=false&eventId=435"
+        }
+      ],
+      "attribution": null,
+      "image": null,
+      "media_note": null,
+      "media": []
+    },
+    {
+      "id": "2001-07-northern-rainstorm-floods",
+      "title": "July 2001 rainstorm floods",
+      "hazard": "flood",
+      "start": "2001-07",
+      "end": "2001-07",
+      "when": "July 2001",
+      "regions": [
+        "peace-river",
+        "fraser-fort-george"
+      ],
+      "places": [],
+      "completeness": "partial",
+      "summary": "A severe five-day rainstorm in northeast and central B.C. damaged 100 homes, washed out roads and bridges, and derailed two trains.",
+      "costs": [
+        {
+          "id": "insured-1",
+          "type": "insured",
+          "program": null,
+          "amount_cad": null,
+          "dollar_year": 2001,
+          "status": "to_verify",
+          "as_of": null,
+          "source_org": null,
+          "source_url": null,
+          "supersedes": null,
+          "in_total": true,
+          "note": "No figure found yet"
+        },
+        {
+          "id": "public-1",
+          "type": "public",
+          "program": "Federal + provincial DFAA",
+          "amount_cad": 9323887,
+          "dollar_year": 2001,
+          "status": "preliminary",
+          "as_of": "2026-12-02",
+          "source_org": "Public Safety Canada (Canadian Disaster Database)",
+          "source_url": "https://cdd.publicsafety.gc.ca/dtpg-eng.aspx?cultureCode=en-Ca&provinces=2&eventTypes=%27FL%27&normalizedCostYear=1&dynamic=false&eventId=340",
+          "supersedes": null,
+          "in_total": true,
+          "note": "Federal and provincial disaster aid"
+        }
+      ],
+      "sources": [
+        {
+          "label": "Canadian Disaster Database record",
+          "url": "https://cdd.publicsafety.gc.ca/dtpg-eng.aspx?cultureCode=en-Ca&provinces=2&eventTypes=%27FL%27&normalizedCostYear=1&dynamic=false&eventId=340"
+        }
+      ],
+      "attribution": null,
+      "image": null,
+      "media_note": null,
+      "media": []
+    },
+    {
+      "id": "2005-01-north-vancouver-landslide",
+      "title": "North Vancouver landslide",
+      "hazard": "landslide",
+      "start": "2005-01",
+      "end": "2005-01",
+      "when": "January 2005",
+      "regions": [
+        "metro-vancouver"
+      ],
+      "places": [
+        "North Vancouver"
+      ],
+      "completeness": "partial",
+      "summary": "A landslide of mud, debris and snow, set off by more than 320 mm of rain, destroyed two homes in North Vancouver. One person died and nearly 100 homes were evacuated.",
+      "costs": [
+        {
+          "id": "insured-1",
+          "type": "insured",
+          "program": null,
+          "amount_cad": null,
+          "dollar_year": 2005,
+          "status": "to_verify",
+          "as_of": null,
+          "source_org": null,
+          "source_url": null,
+          "supersedes": null,
+          "in_total": true,
+          "note": "No figure found yet"
+        },
+        {
+          "id": "public-1",
+          "type": "public",
+          "program": "Federal DFAA",
+          "amount_cad": 4337646,
+          "dollar_year": 2005,
+          "status": "preliminary",
+          "as_of": "2026-12-02",
+          "source_org": "Public Safety Canada (Canadian Disaster Database)",
+          "source_url": "https://cdd.publicsafety.gc.ca/dtpg-eng.aspx?cultureCode=en-Ca&provinces=2&eventTypes=%27FL%27&normalizedCostYear=1&dynamic=false&eventId=388",
+          "supersedes": null,
+          "in_total": true,
+          "note": "Federal DFAA, final payment"
+        }
+      ],
+      "sources": [
+        {
+          "label": "Canadian Disaster Database record",
+          "url": "https://cdd.publicsafety.gc.ca/dtpg-eng.aspx?cultureCode=en-Ca&provinces=2&eventTypes=%27FL%27&normalizedCostYear=1&dynamic=false&eventId=388"
+        }
+      ],
+      "attribution": null,
+      "image": null,
+      "media_note": null,
+      "media": []
+    },
+    {
+      "id": "2006-02-delta-storm-surge",
+      "title": "February 2006 storm surge",
+      "hazard": "flood",
+      "start": "2006-02",
+      "end": "2006-02",
+      "when": "February 4, 2006",
+      "regions": [
+        "metro-vancouver"
+      ],
+      "places": [
+        "Delta"
+      ],
+      "completeness": "partial",
+      "summary": "A winter storm drove a storm surge of about one metre into Delta at high tide, and high waves overtopped the dikes.",
+      "costs": [
+        {
+          "id": "insured-1",
+          "type": "insured",
+          "program": "Insurance payments (CDD)",
+          "amount_cad": 6406000,
+          "dollar_year": 2006,
+          "status": "preliminary",
+          "as_of": "2026-12-02",
+          "source_org": "Public Safety Canada (Canadian Disaster Database)",
+          "source_url": "https://cdd.publicsafety.gc.ca/dtpg-eng.aspx?cultureCode=en-Ca&provinces=2&eventTypes=%27FL%27&normalizedCostYear=1&dynamic=false&eventId=406",
+          "supersedes": null,
+          "in_total": true,
+          "note": "Insured losses"
+        },
+        {
+          "id": "public-1",
+          "type": "public",
+          "program": null,
+          "amount_cad": null,
+          "dollar_year": 2006,
+          "status": "to_verify",
+          "as_of": null,
+          "source_org": null,
+          "source_url": null,
+          "supersedes": null,
+          "in_total": true,
+          "note": "No figure found yet"
+        }
+      ],
+      "sources": [
+        {
+          "label": "Canadian Disaster Database record",
+          "url": "https://cdd.publicsafety.gc.ca/dtpg-eng.aspx?cultureCode=en-Ca&provinces=2&eventTypes=%27FL%27&normalizedCostYear=1&dynamic=false&eventId=406"
+        }
+      ],
+      "attribution": null,
+      "image": null,
+      "media_note": null,
+      "media": []
+    },
+    {
+      "id": "2007-12-prince-george-ice-jam",
+      "title": "Prince George ice jam flood",
+      "hazard": "flood",
+      "start": "2007-12",
+      "end": "2007-12",
+      "when": "December 2007",
+      "regions": [
+        "fraser-fort-george"
+      ],
+      "places": [
+        "Prince George"
+      ],
+      "completeness": "partial",
+      "summary": "An ice jam on the Nechako River, at one point 33 km long, flooded parts of Prince George. A state of emergency was declared.",
+      "costs": [
+        {
+          "id": "insured-1",
+          "type": "insured",
+          "program": null,
+          "amount_cad": null,
+          "dollar_year": 2007,
+          "status": "to_verify",
+          "as_of": null,
+          "source_org": null,
+          "source_url": null,
+          "supersedes": null,
+          "in_total": true,
+          "note": "No figure found yet"
+        },
+        {
+          "id": "public-1",
+          "type": "public",
+          "program": "Federal + provincial DFAA",
+          "amount_cad": 7500000,
+          "dollar_year": 2007,
+          "status": "preliminary",
+          "as_of": "2026-12-02",
+          "source_org": "Public Safety Canada (Canadian Disaster Database)",
+          "source_url": "https://cdd.publicsafety.gc.ca/dtpg-eng.aspx?cultureCode=en-Ca&provinces=2&eventTypes=%27FL%27&normalizedCostYear=1&dynamic=false&eventId=446",
+          "supersedes": null,
+          "in_total": true,
+          "note": "Federal and provincial disaster aid"
+        }
+      ],
+      "sources": [
+        {
+          "label": "Canadian Disaster Database record",
+          "url": "https://cdd.publicsafety.gc.ca/dtpg-eng.aspx?cultureCode=en-Ca&provinces=2&eventTypes=%27FL%27&normalizedCostYear=1&dynamic=false&eventId=446"
+        }
+      ],
+      "attribution": null,
+      "image": null,
+      "media_note": null,
+      "media": []
+    },
+    {
+      "id": "2012-06-sicamous-flash-flood",
+      "title": "Sicamous flash flood",
+      "hazard": "flood",
+      "start": "2012-06",
+      "end": "2012-06",
+      "when": "June 23, 2012",
+      "regions": [
+        "columbia-shuswap"
+      ],
+      "places": [
+        "Sicamous",
+        "Swansea Point"
+      ],
+      "completeness": "partial",
+      "summary": "Flash flooding near Sicamous washed out Highway 97A in two places and cut road access and drinking water to hundreds of homes.",
+      "costs": [
+        {
+          "id": "insured-1",
+          "type": "insured",
+          "program": null,
+          "amount_cad": null,
+          "dollar_year": 2012,
+          "status": "to_verify",
+          "as_of": null,
+          "source_org": null,
+          "source_url": null,
+          "supersedes": null,
+          "in_total": true,
+          "note": "No figure found yet"
+        },
+        {
+          "id": "public-1",
+          "type": "public",
+          "program": "Federal DFAA",
+          "amount_cad": 3829000,
+          "dollar_year": 2012,
+          "status": "preliminary",
+          "as_of": "2026-12-02",
+          "source_org": "Public Safety Canada (Canadian Disaster Database)",
+          "source_url": "https://cdd.publicsafety.gc.ca/dtpg-eng.aspx?cultureCode=en-Ca&provinces=2&eventTypes=%27FL%27&normalizedCostYear=1&dynamic=false&eventId=1047",
+          "supersedes": null,
+          "in_total": true,
+          "note": "Federal disaster aid"
+        }
+      ],
+      "sources": [
+        {
+          "label": "Canadian Disaster Database record",
+          "url": "https://cdd.publicsafety.gc.ca/dtpg-eng.aspx?cultureCode=en-Ca&provinces=2&eventTypes=%27FL%27&normalizedCostYear=1&dynamic=false&eventId=1047"
+        }
+      ],
+      "attribution": null,
+      "image": null,
+      "media_note": null,
+      "media": []
+    },
+    {
+      "id": "2013-06-southeast-rainstorm-floods",
+      "title": "June 2013 Kootenay floods",
+      "hazard": "flood",
+      "start": "2013-06",
+      "end": "2013-06",
+      "when": "June 19 – 21, 2013",
+      "regions": [
+        "kootenays"
+      ],
+      "places": [
+        "Sparwood",
+        "Fernie"
+      ],
+      "completeness": "partial",
+      "summary": "Intense rainstorms that also flooded southern Alberta caused flooding, mudslides and highway closures in southeastern B.C. About 130 homes in Sparwood were evacuated and Fernie had widespread overland flooding.",
+      "costs": [
+        {
+          "id": "insured-1",
+          "type": "insured",
+          "program": null,
+          "amount_cad": null,
+          "dollar_year": 2013,
+          "status": "to_verify",
+          "as_of": null,
+          "source_org": null,
+          "source_url": null,
+          "supersedes": null,
+          "in_total": true,
+          "note": "No figure found yet"
+        },
+        {
+          "id": "public-1",
+          "type": "public",
+          "program": "Federal DFAA",
+          "amount_cad": 10796000,
+          "dollar_year": 2013,
+          "status": "preliminary",
+          "as_of": "2026-12-02",
+          "source_org": "Public Safety Canada (Canadian Disaster Database)",
+          "source_url": "https://cdd.publicsafety.gc.ca/dtpg-eng.aspx?cultureCode=en-Ca&provinces=2&eventTypes=%27FL%27&normalizedCostYear=1&dynamic=false&eventId=1067",
+          "supersedes": null,
+          "in_total": true,
+          "note": "Federal disaster aid"
+        }
+      ],
+      "sources": [
+        {
+          "label": "Canadian Disaster Database record",
+          "url": "https://cdd.publicsafety.gc.ca/dtpg-eng.aspx?cultureCode=en-Ca&provinces=2&eventTypes=%27FL%27&normalizedCostYear=1&dynamic=false&eventId=1067"
+        }
+      ],
+      "attribution": null,
+      "image": null,
+      "media_note": null,
+      "media": []
+    },
+    {
+      "id": "2016-06-peace-river-floods",
+      "title": "June 2016 Peace region floods",
+      "hazard": "flood",
+      "start": "2016-06",
+      "end": "2016-06",
+      "when": "June 15 – 17, 2016",
+      "regions": [
+        "peace-river"
+      ],
+      "places": [
+        "Dawson Creek",
+        "Chetwynd"
+      ],
+      "completeness": "partial",
+      "summary": "Heavy rain flooded communities in the Peace River region. In Dawson Creek, floodwater damaged about 400 homes and destroyed a bridge; Chetwynd declared a local state of emergency.",
+      "costs": [
+        {
+          "id": "insured-1",
+          "type": "insured",
+          "program": null,
+          "amount_cad": null,
+          "dollar_year": 2016,
+          "status": "to_verify",
+          "as_of": null,
+          "source_org": null,
+          "source_url": null,
+          "supersedes": null,
+          "in_total": true,
+          "note": "No figure found yet"
+        },
+        {
+          "id": "public-1",
+          "type": "public",
+          "program": "Federal DFAA",
+          "amount_cad": 65132000,
+          "dollar_year": 2016,
+          "status": "preliminary",
+          "as_of": "2026-12-02",
+          "source_org": "Public Safety Canada (Canadian Disaster Database)",
+          "source_url": "https://cdd.publicsafety.gc.ca/dtpg-eng.aspx?cultureCode=en-Ca&provinces=2&eventTypes=%27FL%27&normalizedCostYear=1&dynamic=false&eventId=1127",
+          "supersedes": null,
+          "in_total": true,
+          "note": "Federal disaster aid"
+        }
+      ],
+      "sources": [
+        {
+          "label": "Canadian Disaster Database record",
+          "url": "https://cdd.publicsafety.gc.ca/dtpg-eng.aspx?cultureCode=en-Ca&provinces=2&eventTypes=%27FL%27&normalizedCostYear=1&dynamic=false&eventId=1127"
         }
       ],
       "attribution": null,
