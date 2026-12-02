@@ -235,6 +235,20 @@
           "supersedes": "public-1",
           "in_total": true,
           "note": "Federal DFAA advances to Feb. 2023: over $1B"
+        },
+        {
+          "id": "public-3",
+          "type": "public",
+          "program": "AgriRecovery (federal-provincial)",
+          "amount_cad": 228000000,
+          "dollar_year": 2022,
+          "status": "preliminary",
+          "as_of": "2022-02-07",
+          "source_org": "Agriculture and Agri-Food Canada / Province of B.C.",
+          "source_url": "https://www.canada.ca/en/agriculture-agri-food/news/2022/02/228-million-flood-recovery-program-helping-bc-farms-return-to-production.html",
+          "supersedes": null,
+          "in_total": false,
+          "note": "Farm flood recovery program: up to $228M (not added to total)"
         }
       ],
       "sources": [
@@ -249,6 +263,10 @@
         {
           "label": "B.C. Gov News",
           "url": null
+        },
+        {
+          "label": "Canada-B.C. flood recovery program for farms (Feb. 2022)",
+          "url": "https://www.canada.ca/en/agriculture-agri-food/news/2022/02/228-million-flood-recovery-program-helping-bc-farms-return-to-production.html"
         }
       ],
       "attribution": null,
@@ -584,6 +602,20 @@
           "supersedes": null,
           "in_total": true,
           "note": "B.C. firefighting cost: over $649M"
+        },
+        {
+          "id": "public-5",
+          "type": "public",
+          "program": "AgriRecovery (federal-provincial)",
+          "amount_cad": 20000000,
+          "dollar_year": 2017,
+          "status": "preliminary",
+          "as_of": "2018-01-04",
+          "source_org": "Agriculture and Agri-Food Canada / Province of B.C.",
+          "source_url": "https://www.canada.ca/en/public-safety-canada/news/2018/01/government_of_canadamakes175millionpaymenttobcforwildfirerecover.html",
+          "supersedes": null,
+          "in_total": false,
+          "note": "Farm recovery: up to $20M (not added to total)"
         }
       ],
       "sources": [
@@ -909,6 +941,20 @@
           "note": "CatIQ initial estimate, Aug. 7–18, 2026"
         },
         {
+          "id": "insured-2",
+          "type": "insured",
+          "program": "CatIQ",
+          "amount_cad": 293000000,
+          "dollar_year": 2026,
+          "status": "revised",
+          "as_of": "2026-10-06",
+          "source_org": "CatIQ",
+          "source_url": "https://public.catiq.com/2026/10/06/catiq-discloses-third-loss-estimate-for-june-july-severe-storm-event-in-ontario-and-quebec-updated-loss-for-bald-range-fire/",
+          "supersedes": "insured-1",
+          "in_total": true,
+          "note": "CatIQ second estimate, 45 days after the fire"
+        },
+        {
           "id": "public-1",
           "type": "public",
           "program": "B.C. DFA",
@@ -927,6 +973,10 @@
         {
           "label": "CatIQ: CAD 313M – CatIQ Discloses Initial Loss Estimate For Bald Range Fire (2026-09-15)",
           "url": "https://public.catiq.com/2026/09/15/cad-313m-catiq-discloses-initial-loss-estimate-for-bald-range-fire/"
+        },
+        {
+          "label": "CatIQ: updated loss for Bald Range fire (2026-10-06)",
+          "url": "https://public.catiq.com/2026/10/06/catiq-discloses-third-loss-estimate-for-june-july-severe-storm-event-in-ontario-and-quebec-updated-loss-for-bald-range-fire/"
         }
       ],
       "attribution": null,
@@ -1588,6 +1638,20 @@
           "supersedes": null,
           "in_total": true,
           "note": "B.C. firefighting cost"
+        },
+        {
+          "id": "public-3",
+          "type": "public",
+          "program": "AgriRecovery (federal-provincial)",
+          "amount_cad": 5000000,
+          "dollar_year": 2018,
+          "status": "preliminary",
+          "as_of": "2018-10-04",
+          "source_org": "Agriculture and Agri-Food Canada / Province of B.C.",
+          "source_url": "https://news.gov.bc.ca/stories/governments-announce-new-initiative-to-support-bcs-agriculture-sector-impacted-by-wildfires",
+          "supersedes": null,
+          "in_total": false,
+          "note": "Farm recovery: up to $5M (not added to total)"
         }
       ],
       "sources": [
@@ -1602,6 +1666,10 @@
         {
           "label": "Federal DFAA paid to date (May 2022)",
           "url": "https://www.canada.ca/en/natural-resources-canada/news/2022/05/the-government-of-canada-is-committed-to-supporting-canadians-through-the-2022-wildfire-season.html"
+        },
+        {
+          "label": "2018 Canada-B.C. wildfires farm recovery initiative (Oct. 2018)",
+          "url": "https://news.gov.bc.ca/stories/governments-announce-new-initiative-to-support-bcs-agriculture-sector-impacted-by-wildfires"
         }
       ],
       "attribution": null,
@@ -1671,6 +1739,20 @@
           "supersedes": null,
           "in_total": true,
           "note": "B.C. firefighting cost, Apr. 2021 – Mar. 2022"
+        },
+        {
+          "id": "public-3",
+          "type": "public",
+          "program": "AgriRecovery (federal-provincial)",
+          "amount_cad": 20000000,
+          "dollar_year": 2021,
+          "status": "preliminary",
+          "as_of": "2021-09-03",
+          "source_org": "Agriculture and Agri-Food Canada / Province of B.C.",
+          "source_url": "https://news.gov.bc.ca/releases/2021AFF0054-001739",
+          "supersedes": null,
+          "in_total": false,
+          "note": "Farm wildfire and drought recovery: up to $20M (not added to total)"
         }
       ],
       "sources": [
@@ -1681,6 +1763,10 @@
         {
           "label": "Federal DFAA advance for 2021 wildfires (June 2022)",
           "url": "https://www.canada.ca/en/intergovernmental-affairs/news/2022/06/minister-blair-announces-over-200-million-to-support-disaster-recovery-and-climate-resilience-in-british-columbia.html"
+        },
+        {
+          "label": "2021 Canada-B.C. wildfire and drought farm recovery (Sept. 2021)",
+          "url": "https://news.gov.bc.ca/releases/2021AFF0054-001739"
         }
       ],
       "attribution": null,
@@ -1755,6 +1841,20 @@
           "supersedes": null,
           "in_total": true,
           "note": "B.C. firefighting cost (estimate)"
+        },
+        {
+          "id": "public-3",
+          "type": "public",
+          "program": "AgriRecovery (federal-provincial)",
+          "amount_cad": 71000000,
+          "dollar_year": 2023,
+          "status": "preliminary",
+          "as_of": "2023-10-20",
+          "source_org": "Agriculture and Agri-Food Canada / Province of B.C.",
+          "source_url": "https://www.canada.ca/en/agriculture-agri-food/news/2023/10/federal-provincial-support-helping-disaster-affected-farmers.html",
+          "supersedes": null,
+          "in_total": false,
+          "note": "Farm wildfire and drought recovery: up to $71M (not added to total)"
         }
       ],
       "sources": [
@@ -1765,6 +1865,10 @@
         {
           "label": "Federal DFAA payments (Dec. 2024)",
           "url": "https://www.canada.ca/en/public-safety-canada/news/2024/12/government-of-canada-provides-disaster-recovery-funding-to-british-columbia-for-wildfires-and-floods.html"
+        },
+        {
+          "label": "2023 Canada-B.C. wildfire and drought farm recovery (Oct. 2023)",
+          "url": "https://www.canada.ca/en/agriculture-agri-food/news/2023/10/federal-provincial-support-helping-disaster-affected-farmers.html"
         }
       ],
       "attribution": null,
