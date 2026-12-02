@@ -1459,6 +1459,20 @@
           "supersedes": null,
           "in_total": true,
           "note": "B.C. firefighting cost: nearly $400M"
+        },
+        {
+          "id": "public-3",
+          "type": "public",
+          "program": "B.C. wildfire suppression",
+          "amount_cad": 382100000,
+          "dollar_year": 2009,
+          "status": "revised",
+          "as_of": "2026-02-03",
+          "source_org": "BC Wildfire Service",
+          "source_url": "https://www2.gov.bc.ca/gov/content/safety/wildfire-status/about-bcws/wildfire-statistics/wildfire-averages",
+          "supersedes": "public-2",
+          "in_total": true,
+          "note": "B.C. firefighting cost (yearly table)"
         }
       ],
       "sources": [
@@ -1469,6 +1483,10 @@
         {
           "label": "Federal DFAA payments (June 2012)",
           "url": "https://www.canada.ca/en/news/archive/2012/06/harper-government-announces-dfaa-payments-natural-disasters-british-columbia.html"
+        },
+        {
+          "label": "B.C. Wildfire Service: wildfire averages (cost by year)",
+          "url": "https://www2.gov.bc.ca/gov/content/safety/wildfire-status/about-bcws/wildfire-statistics/wildfire-averages"
         }
       ],
       "attribution": null,
@@ -1776,6 +1794,20 @@
           "supersedes": null,
           "in_total": true,
           "note": "B.C. firefighting cost to Nov. 1, 2024"
+        },
+        {
+          "id": "public-3",
+          "type": "public",
+          "program": "B.C. wildfire suppression",
+          "amount_cad": 769400000,
+          "dollar_year": 2024,
+          "status": "revised",
+          "as_of": "2026-02-03",
+          "source_org": "BC Wildfire Service",
+          "source_url": "https://www2.gov.bc.ca/gov/content/safety/wildfire-status/about-bcws/wildfire-statistics/wildfire-averages",
+          "supersedes": "public-2",
+          "in_total": true,
+          "note": "B.C. firefighting cost (yearly table)"
         }
       ],
       "sources": [
@@ -1786,6 +1818,10 @@
         {
           "label": "Federal DFAA payments for 2024 wildfires (Mar. 2025)",
           "url": "https://www.canada.ca/en/public-safety-canada/news/2025/03/minister-sajjan-announces-funding-to-british-columbia-for-2024-wildfires.html"
+        },
+        {
+          "label": "B.C. Wildfire Service: wildfire averages (cost by year)",
+          "url": "https://www2.gov.bc.ca/gov/content/safety/wildfire-status/about-bcws/wildfire-statistics/wildfire-averages"
         }
       ],
       "attribution": null,
