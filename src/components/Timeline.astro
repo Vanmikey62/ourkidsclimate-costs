@@ -2,9 +2,9 @@
 // Yearly recorded cost, stacked by hazard. Drawn in the browser so it follows the region
 // filter and the dollar toggle (the page script publishes the current view as "okc:view").
 // Years before 2014 are shaded: insured figures for B.C. are less complete before CatIQ.
-import { HAZARDS } from '../lib/core.js';
+import { HAZARDS, FIREFIGHTING } from '../lib/core.js';
 import { HAZARDS_USED, FIRST_YEAR, LAST_YEAR } from '../lib/data.js';
-const config = { first: FIRST_YEAR, last: LAST_YEAR, shadeUntil: 2013, hazards: Object.entries(HAZARDS).map(([key, h]) => ({ key, ...h })) };
+const config = { first: FIRST_YEAR, last: LAST_YEAR, shadeUntil: 2013, hazards: Object.entries(HAZARDS).flatMap(([key, h]) => (key === 'wildfire' ? [{ key, ...h }, FIREFIGHTING] : [{ key, ...h }])) };
 ---
 <div class="cc" data-config={JSON.stringify(config)}>
   <div class="plot">
@@ -189,8 +189,8 @@ const config = { first: FIRST_YEAR, last: LAST_YEAR, shadeUntil: 2013, hazards: 
 
     // Note and table
     root.querySelector('[data-cc="note"]').textContent = uncounted
-      ? `${uncounted} event${uncounted === 1 ? '' : 's'} in this view ${uncounted === 1 ? 'has' : 'have'} no checked figure yet and ${uncounted === 1 ? 'isn’t' : 'aren’t'} counted. Totals add insured and government / uninsured costs.`
-      : 'Totals add insured and government / uninsured costs.';
+      ? `${uncounted} event${uncounted === 1 ? '' : 's'} in this view ${uncounted === 1 ? 'has' : 'have'} no checked figure yet and ${uncounted === 1 ? 'isn’t' : 'aren’t'} counted. Totals add insured, government / uninsured and firefighting costs.`
+      : 'Totals add insured, government / uninsured and firefighting costs.';
     const used = cfg.hazards.filter((h) => [...byYear.values()].some((y) => y.parts[h.key]));
     root.querySelectorAll('.keys [data-key]').forEach((s) => { s.hidden = !used.some((h) => h.key === s.dataset.key); });
     const rowsHtml = years.filter((y) => byYear.get(y).total).map((y) => {
