@@ -21,7 +21,7 @@
         "Celista",
         "Adams Lake"
       ],
-      "completeness": "partial",
+      "completeness": "complete",
       "summary": "Fires around West Kelowna and the Shuswap forced large evacuations and destroyed homes in both areas.",
       "costs": [
         {
@@ -65,6 +65,34 @@
           "supersedes": null,
           "in_total": true,
           "note": "DFA / DFAA · to confirm"
+        },
+        {
+          "id": "public-2",
+          "type": "public",
+          "program": "Federal DFAA",
+          "amount_cad": 132484006,
+          "dollar_year": 2023,
+          "status": "preliminary",
+          "as_of": "2024-12-09",
+          "source_org": "Public Safety Canada",
+          "source_url": "https://www.canada.ca/en/public-safety-canada/news/2024/12/government-of-canada-provides-disaster-recovery-funding-to-british-columbia-for-wildfires-and-floods.html",
+          "supersedes": "public-1",
+          "in_total": false,
+          "note": "Whole 2023 season; counted on the season card"
+        },
+        {
+          "id": "public-3",
+          "type": "public",
+          "program": "B.C. wildfire suppression",
+          "amount_cad": 1094800000,
+          "dollar_year": 2023,
+          "status": "preliminary",
+          "as_of": "2026-01-02",
+          "source_org": "BC Wildfire Service",
+          "source_url": "https://www2.gov.bc.ca/gov/content/safety/wildfire-status/about-bcws/wildfire-history/wildfire-season-summary",
+          "supersedes": null,
+          "in_total": false,
+          "note": "Whole 2023 season; counted on the season card"
         }
       ],
       "sources": [
@@ -79,6 +107,14 @@
         {
           "label": "B.C. Gov News",
           "url": null
+        },
+        {
+          "label": "Federal DFAA payments (Dec. 2024)",
+          "url": "https://www.canada.ca/en/public-safety-canada/news/2024/12/government-of-canada-provides-disaster-recovery-funding-to-british-columbia-for-wildfires-and-floods.html"
+        },
+        {
+          "label": "B.C. Wildfire Service: wildfire season summary",
+          "url": "https://www2.gov.bc.ca/gov/content/safety/wildfire-status/about-bcws/wildfire-history/wildfire-season-summary"
         }
       ],
       "attribution": null,
@@ -1350,7 +1386,7 @@
         "Killiney Beach",
         "Monte Lake"
       ],
-      "completeness": "partial",
+      "completeness": "complete",
       "summary": "The White Rock Lake wildfire started on Aug. 2, 2021. Insurers expected more than 800 claims, most of them for homes, in communities including Killiney Beach and Monte Lake.",
       "costs": [
         {
@@ -1380,12 +1416,48 @@
           "supersedes": null,
           "in_total": true,
           "note": "No figure found yet"
+        },
+        {
+          "id": "public-2",
+          "type": "public",
+          "program": "Federal DFAA",
+          "amount_cad": 207000000,
+          "dollar_year": 2021,
+          "status": "preliminary",
+          "as_of": "2022-06-10",
+          "source_org": "Government of Canada",
+          "source_url": "https://www.canada.ca/en/intergovernmental-affairs/news/2022/06/minister-blair-announces-over-200-million-to-support-disaster-recovery-and-climate-resilience-in-british-columbia.html",
+          "supersedes": "public-1",
+          "in_total": false,
+          "note": "Whole 2021 season; counted on the season card"
+        },
+        {
+          "id": "public-3",
+          "type": "public",
+          "program": "B.C. wildfire suppression",
+          "amount_cad": 718800000,
+          "dollar_year": 2021,
+          "status": "preliminary",
+          "as_of": "2026-01-02",
+          "source_org": "BC Wildfire Service",
+          "source_url": "https://www2.gov.bc.ca/gov/content/safety/wildfire-status/about-bcws/wildfire-history/wildfire-season-summary",
+          "supersedes": null,
+          "in_total": false,
+          "note": "Whole 2021 season; counted on the season card"
         }
       ],
       "sources": [
         {
           "label": "IBC release (Sept. 2021)",
           "url": "https://www.ibc.ca/news-insights/news/white-rock-lake-wildfire-causes-77-million-in-insured-damage"
+        },
+        {
+          "label": "Federal DFAA advance for 2021 wildfires (June 2022)",
+          "url": "https://www.canada.ca/en/intergovernmental-affairs/news/2022/06/minister-blair-announces-over-200-million-to-support-disaster-recovery-and-climate-resilience-in-british-columbia.html"
+        },
+        {
+          "label": "B.C. Wildfire Service: wildfire season summary",
+          "url": "https://www2.gov.bc.ca/gov/content/safety/wildfire-status/about-bcws/wildfire-history/wildfire-season-summary"
         }
       ],
       "attribution": null,
@@ -1767,7 +1839,7 @@
       "places": [
         "Canim Lake"
       ],
-      "completeness": "partial",
+      "completeness": "complete",
       "summary": "About 1,600 wildfires burned about 869,000 hectares, including the Sparks Lake, Lytton Creek and White Rock Lake fires. A provincial state of emergency ran from July 21 to Sept. 14, 2021. The Lytton and White Rock Lake fires also have their own cards.",
       "costs": [
         {
@@ -1783,6 +1855,34 @@
           "supersedes": null,
           "in_total": true,
           "note": "No figure found yet"
+        },
+        {
+          "id": "insured-2",
+          "type": "insured",
+          "program": "IBC / CatIQ",
+          "amount_cad": 102000000,
+          "dollar_year": 2021,
+          "status": "revised",
+          "as_of": "2022-01-13",
+          "source_org": "Insurance Bureau of Canada",
+          "source_url": "https://www.ibc.ca/news-insights/news/insured-losses-in-lytton-bc-increase-to-102-million",
+          "supersedes": "insured-1",
+          "in_total": false,
+          "note": "Lytton fire; counted on the heat dome card"
+        },
+        {
+          "id": "insured-3",
+          "type": "insured",
+          "program": "IBC / CatIQ",
+          "amount_cad": 77000000,
+          "dollar_year": 2021,
+          "status": "preliminary",
+          "as_of": "2021-09-23",
+          "source_org": "Insurance Bureau of Canada",
+          "source_url": "https://www.ibc.ca/news-insights/news/white-rock-lake-wildfire-causes-77-million-in-insured-damage",
+          "supersedes": null,
+          "in_total": false,
+          "note": "White Rock Lake fire; counted on its own card"
         },
         {
           "id": "public-1",
@@ -1839,6 +1939,14 @@
         {
           "label": "2021 Canada-B.C. wildfire and drought farm recovery (Sept. 2021)",
           "url": "https://news.gov.bc.ca/releases/2021AFF0054-001739"
+        },
+        {
+          "label": "IBC release",
+          "url": "https://www.ibc.ca/news-insights/news/insured-losses-in-lytton-bc-increase-to-102-million"
+        },
+        {
+          "label": "IBC release (Sept. 2021)",
+          "url": "https://www.ibc.ca/news-insights/news/white-rock-lake-wildfire-causes-77-million-in-insured-damage"
         }
       ],
       "attribution": null,
@@ -1877,7 +1985,7 @@
         "Gold Bridge",
         "Shalalth"
       ],
-      "completeness": "partial",
+      "completeness": "complete",
       "summary": "A record 2.84 million hectares burned in 2,245 wildfires, including the Donnie Creek fire in the northeast and the McDougall Creek and Bush Creek East fires, which have their own card. B.C. was under a provincial state of emergency for 28 days.",
       "costs": [
         {
@@ -1893,6 +2001,20 @@
           "supersedes": null,
           "in_total": true,
           "note": "No figure found yet"
+        },
+        {
+          "id": "insured-2",
+          "type": "insured",
+          "program": "IBC / CatIQ",
+          "amount_cad": 720000000,
+          "dollar_year": 2023,
+          "status": "preliminary",
+          "as_of": "2023-10-03",
+          "source_org": "Insurance Bureau of Canada",
+          "source_url": "https://www.ibc.ca/news-insights/news/okanagan-and-shuswap-area-wildfires-cause-over-720-million-in-insured-damage",
+          "supersedes": "insured-1",
+          "in_total": false,
+          "note": "Okanagan and Shuswap fires; counted on their own card"
         },
         {
           "id": "public-1",
@@ -1949,6 +2071,10 @@
         {
           "label": "2023 Canada-B.C. wildfire and drought farm recovery (Oct. 2023)",
           "url": "https://www.canada.ca/en/agriculture-agri-food/news/2023/10/federal-provincial-support-helping-disaster-affected-farmers.html"
+        },
+        {
+          "label": "IBC release",
+          "url": "https://www.ibc.ca/news-insights/news/okanagan-and-shuswap-area-wildfires-cause-over-720-million-in-insured-damage"
         }
       ],
       "attribution": null,
