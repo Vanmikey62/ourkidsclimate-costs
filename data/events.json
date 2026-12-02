@@ -570,6 +570,20 @@
           "supersedes": "public-2",
           "in_total": true,
           "note": "Federal DFAA paid to May 2022"
+        },
+        {
+          "id": "public-4",
+          "type": "public",
+          "program": "B.C. wildfire suppression",
+          "amount_cad": 649000000,
+          "dollar_year": 2017,
+          "status": "preliminary",
+          "as_of": "2026-01-02",
+          "source_org": "BC Wildfire Service",
+          "source_url": "https://www2.gov.bc.ca/gov/content/safety/wildfire-status/about-bcws/wildfire-history/wildfire-season-summary",
+          "supersedes": null,
+          "in_total": true,
+          "note": "B.C. firefighting cost: over $649M"
         }
       ],
       "sources": [
@@ -584,6 +598,10 @@
         {
           "label": "Federal DFAA paid to date (May 2022)",
           "url": "https://www.canada.ca/en/natural-resources-canada/news/2022/05/the-government-of-canada-is-committed-to-supporting-canadians-through-the-2022-wildfire-season.html"
+        },
+        {
+          "label": "B.C. Wildfire Service: wildfire season summary",
+          "url": "https://www2.gov.bc.ca/gov/content/safety/wildfire-status/about-bcws/wildfire-history/wildfire-season-summary"
         }
       ],
       "attribution": null,
@@ -792,6 +810,20 @@
           "supersedes": null,
           "in_total": true,
           "note": "DFAA · to confirm"
+        },
+        {
+          "id": "public-2",
+          "type": "public",
+          "program": "B.C. wildfire suppression",
+          "amount_cad": 375000000,
+          "dollar_year": 2003,
+          "status": "preliminary",
+          "as_of": "2026-01-02",
+          "source_org": "BC Wildfire Service",
+          "source_url": "https://www2.gov.bc.ca/gov/content/safety/wildfire-status/about-bcws/wildfire-history/wildfire-season-summary",
+          "supersedes": "public-1",
+          "in_total": true,
+          "note": "Firefighting cost of the whole 2003 season"
         }
       ],
       "sources": [
@@ -802,6 +834,10 @@
         {
           "label": "Provincial review (Firestorm 2003)",
           "url": null
+        },
+        {
+          "label": "B.C. Wildfire Service: wildfire season summary",
+          "url": "https://www2.gov.bc.ca/gov/content/safety/wildfire-status/about-bcws/wildfire-history/wildfire-season-summary"
         }
       ],
       "attribution": null,
@@ -1409,6 +1445,20 @@
           "supersedes": null,
           "in_total": true,
           "note": "Federal DFAA interim payment, June 2012"
+        },
+        {
+          "id": "public-2",
+          "type": "public",
+          "program": "B.C. wildfire suppression",
+          "amount_cad": 400000000,
+          "dollar_year": 2009,
+          "status": "preliminary",
+          "as_of": "2026-01-02",
+          "source_org": "BC Wildfire Service",
+          "source_url": "https://www2.gov.bc.ca/gov/content/safety/wildfire-status/about-bcws/wildfire-history/wildfire-season-summary",
+          "supersedes": null,
+          "in_total": true,
+          "note": "B.C. firefighting cost: nearly $400M"
         }
       ],
       "sources": [
@@ -1470,6 +1520,20 @@
           "supersedes": null,
           "in_total": true,
           "note": "Federal DFAA paid to May 2022"
+        },
+        {
+          "id": "public-2",
+          "type": "public",
+          "program": "B.C. wildfire suppression",
+          "amount_cad": 615000000,
+          "dollar_year": 2018,
+          "status": "preliminary",
+          "as_of": "2026-01-02",
+          "source_org": "BC Wildfire Service",
+          "source_url": "https://www2.gov.bc.ca/gov/content/safety/wildfire-status/about-bcws/wildfire-history/wildfire-season-summary",
+          "supersedes": null,
+          "in_total": true,
+          "note": "B.C. firefighting cost"
         }
       ],
       "sources": [
@@ -1539,6 +1603,20 @@
           "supersedes": null,
           "in_total": true,
           "note": "Federal DFAA advance, June 2022"
+        },
+        {
+          "id": "public-2",
+          "type": "public",
+          "program": "B.C. wildfire suppression",
+          "amount_cad": 718800000,
+          "dollar_year": 2021,
+          "status": "preliminary",
+          "as_of": "2026-01-02",
+          "source_org": "BC Wildfire Service",
+          "source_url": "https://www2.gov.bc.ca/gov/content/safety/wildfire-status/about-bcws/wildfire-history/wildfire-season-summary",
+          "supersedes": null,
+          "in_total": true,
+          "note": "B.C. firefighting cost, Apr. 2021 – Mar. 2022"
         }
       ],
       "sources": [
@@ -1609,6 +1687,20 @@
           "supersedes": null,
           "in_total": true,
           "note": "Federal DFAA advance, Dec. 2024"
+        },
+        {
+          "id": "public-2",
+          "type": "public",
+          "program": "B.C. wildfire suppression",
+          "amount_cad": 1094800000,
+          "dollar_year": 2023,
+          "status": "preliminary",
+          "as_of": "2026-01-02",
+          "source_org": "BC Wildfire Service",
+          "source_url": "https://www2.gov.bc.ca/gov/content/safety/wildfire-status/about-bcws/wildfire-history/wildfire-season-summary",
+          "supersedes": null,
+          "in_total": true,
+          "note": "B.C. firefighting cost (estimate)"
         }
       ],
       "sources": [
@@ -1670,6 +1762,20 @@
           "supersedes": null,
           "in_total": true,
           "note": "Federal DFAA payments; more than $35M"
+        },
+        {
+          "id": "public-2",
+          "type": "public",
+          "program": "B.C. wildfire suppression",
+          "amount_cad": 621000000,
+          "dollar_year": 2024,
+          "status": "preliminary",
+          "as_of": "2026-01-02",
+          "source_org": "BC Wildfire Service",
+          "source_url": "https://www2.gov.bc.ca/gov/content/safety/wildfire-status/about-bcws/wildfire-history/wildfire-season-summary",
+          "supersedes": null,
+          "in_total": true,
+          "note": "B.C. firefighting cost to Nov. 1, 2024"
         }
       ],
       "sources": [
