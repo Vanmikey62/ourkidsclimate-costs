@@ -3,8 +3,11 @@
 // filter and the dollar toggle (the page script publishes the current view as "okc:view").
 // Years before 2014 are shaded: insured figures for B.C. are less complete before CatIQ.
 import { HAZARDS, FIREFIGHTING } from '../lib/core.js';
-import { HAZARDS_USED, FIRST_YEAR, LAST_YEAR } from '../lib/data.js';
-const config = { first: FIRST_YEAR, last: LAST_YEAR, shadeUntil: 2013, hazards: Object.entries(HAZARDS).flatMap(([key, h]) => (key === 'wildfire' ? [{ key, ...h }, FIREFIGHTING] : [{ key, ...h }])) };
+import { HAZARDS_USED, FIRST_YEAR, LAST_YEAR, EVAC, EVAC_FIRST_YEAR } from '../lib/data.js';
+// People mode: people in evacuation order areas per year, by region and hazard (src/lib/evacuations.js).
+const OTHER = { key: 'other', name: 'Other', color: '#7A8A83' };
+const evac = { first: EVAC_FIRST_YEAR, years: Object.fromEntries(Object.entries(EVAC.years).map(([y, v]) => [y, v.cells])), hazards: ['wildfire', 'flood', 'landslide'].map((key) => ({ key, ...HAZARDS[key] })).concat(OTHER) };
+const config = { first: FIRST_YEAR, last: LAST_YEAR, shadeUntil: 2013, evac, hazards: Object.entries(HAZARDS).flatMap(([key, h]) => (key === 'wildfire' ? [{ key, ...h }, FIREFIGHTING] : [{ key, ...h }])) };
 ---
 <div class="cc" data-config={JSON.stringify(config)}>
   <div class="plot">
@@ -13,6 +16,7 @@ const config = { first: FIRST_YEAR, last: LAST_YEAR, shadeUntil: 2013, hazards: 
   </div>
   <div class="keys">
     {config.hazards.map((h) => <span data-key={h.key} hidden={!HAZARDS_USED.some((u) => u.key === h.key)}><i style={`background:${h.color}`}></i>{h.name}</span>)}
+    <span data-key="other" hidden><i style={`background:${OTHER.color}`}></i>{OTHER.name}</span>
   </div>
   <p class="cc-note" data-cc="note"></p>
   <details class="cc-table">
@@ -37,6 +41,7 @@ const config = { first: FIRST_YEAR, last: LAST_YEAR, shadeUntil: 2013, hazards: 
   .chart :global(.shade-label) { font-size: 12px; fill: var(--ink-3); font-weight: 600; font-family: Inter, sans-serif; }
   .chart :global(.hit) { fill: transparent; cursor: pointer; }
   .chart :global(.hit:hover), .chart :global(.hit.on) { fill: rgba(14, 35, 25, .05); }
+  .chart :global(.norec) { fill: none; stroke: var(--line-2); stroke-width: 1; stroke-dasharray: 4 4; }
   .chart :global(.empty) { font-size: 14px; fill: var(--ink-3); font-family: Inter, sans-serif; }
   .keys { display: flex; flex-wrap: wrap; gap: 16px; font-size: 13px; color: var(--ink-3); }
   .keys span[hidden] { display: none; }
@@ -64,6 +69,9 @@ const config = { first: FIRST_YEAR, last: LAST_YEAR, shadeUntil: 2013, hazards: 
   const fmtM = (v) => `$${Math.round(v / 1e6).toLocaleString('en-CA')}M`;
   const fmtAmt = (v) => (v >= 1e9 ? `$${(v / 1e9).toFixed(2).replace(/\.?0+$/, '')}B` : v >= 1e6 ? `$${(v / 1e6).toFixed(v >= 1e8 ? 0 : 1).replace(/\.0$/, '')}M` : `$${Math.round(v).toLocaleString('en-CA')}`);
   let view = null;
+  let mode = 'cost';
+  const fmtN = (v) => Math.round(v).toLocaleString('en-CA');
+  const peopleHazards = cfg.evac.hazards;
 
   const el = (tag, attrs = {}, text) => {
     const n = document.createElementNS(NS, tag);
@@ -107,16 +115,36 @@ const config = { first: FIRST_YEAR, last: LAST_YEAR, shadeUntil: 2013, hazards: 
     return { byYear, uncounted, counted: v.events.length - uncounted };
   }
 
+  // People in evacuation order areas, per year and hazard, for the selected region.
+  function buildPeople(v) {
+    const byYear = new Map(years.map((y) => [y, { total: 0, parts: {}, events: v.events.filter((e) => e.year === y) }]));
+    for (const [y, cells] of Object.entries(cfg.evac.years)) {
+      const d = byYear.get(Number(y));
+      if (!d) continue;
+      for (const [cell, n] of Object.entries(cells)) {
+        const [region, hazard] = cell.split('|');
+        if (v.region && v.region !== 'all' && region !== v.region) continue;
+        d.parts[hazard] = (d.parts[hazard] || 0) + n;
+        d.total += n;
+      }
+    }
+    return { byYear, uncounted: 0, counted: 1 };
+  }
+
   function draw() {
     if (!view) return;
-    const { byYear, uncounted, counted } = build(view);
+    const people = mode === 'people';
+    const hazards = people ? peopleHazards : cfg.hazards;
+    const { byYear, uncounted, counted } = people ? buildPeople(view) : build(view);
+    const scaleOf = people ? 1 : 1e6; // cost axis in millions, people axis in people
+    const fmtV = people ? fmtN : fmtAmt;
     const W = svg.clientWidth || 700;
     const H = 300;
     const m = { l: 58, r: 8, t: 30, b: 26 };
     const pw = W - m.l - m.r; const ph = H - m.t - m.b;
     const band = pw / years.length;
     const bw = Math.max(4, Math.min(30, band * 0.62));
-    const maxM = Math.max(0, ...[...byYear.values()].map((y) => y.total)) / 1e6;
+    const maxM = Math.max(0, ...[...byYear.values()].map((y) => y.total)) / scaleOf;
     const { top, step } = niceScale(maxM);
     const yPx = (vM) => m.t + ph - (vM / top) * ph;
     svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
@@ -129,14 +157,21 @@ const config = { first: FIRST_YEAR, last: LAST_YEAR, shadeUntil: 2013, hazards: 
     const pat = el('pattern', { id: 'cc-hatch', width: 8, height: 8, patternUnits: 'userSpaceOnUse', patternTransform: 'rotate(135)' });
     pat.append(el('rect', { width: 8, height: 8, fill: '#F4F7F5' }), el('rect', { width: 4, height: 8, fill: '#EBF0ED' }));
     defs.append(pat);
-    svg.append(defs, el('rect', { x: m.l, y: m.t - 22, width: shadeW, height: ph + 22, fill: 'url(#cc-hatch)', rx: 6 }));
-    svg.append(el('text', { x: m.l + 8, y: m.t - 8, class: 'shade-label' }, shadeW >= 260 ? `${cfg.first}–${cfg.shadeUntil}: insured figures less complete` : `Before ${cfg.shadeUntil + 1}: less complete`));
+    svg.append(defs);
+    if (!people) {
+      svg.append(el('rect', { x: m.l, y: m.t - 22, width: shadeW, height: ph + 22, fill: 'url(#cc-hatch)', rx: 6 }));
+      svg.append(el('text', { x: m.l + 8, y: m.t - 8, class: 'shade-label' }, shadeW >= 260 ? `${cfg.first}–${cfg.shadeUntil}: insured figures less complete` : `Before ${cfg.shadeUntil + 1}: less complete`));
+    } else {
+      const noRecW = (cfg.evac.first - cfg.first) * band;
+      svg.append(el('rect', { x: m.l + 2, y: m.t - 22, width: Math.max(0, noRecW - 4), height: ph + 22, class: 'norec', rx: 6 }));
+      svg.append(el('text', { x: m.l + 8, y: m.t - 8, class: 'shade-label' }, noRecW >= 260 ? `${cfg.first}–${cfg.evac.first - 1}: no evacuation records` : `Before ${cfg.evac.first}: no records`));
+    }
 
     // Grid and y labels (millions)
     for (let v = 0; v <= top + 1e-9; v += step) {
       const y = yPx(v);
       svg.append(el('line', { x1: m.l, x2: W - m.r, y1: y, y2: y, class: v === 0 ? 'base' : 'grid' }));
-      svg.append(el('text', { x: m.l - 8, y: y + 4, 'text-anchor': 'end', class: 'ylab' }, fmtM(v * 1e6)));
+      svg.append(el('text', { x: m.l - 8, y: y + 4, 'text-anchor': 'end', class: 'ylab' }, people ? fmtN(v) : fmtM(v * 1e6)));
     }
     // x labels
     years.forEach((yr, i) => {
@@ -149,11 +184,11 @@ const config = { first: FIRST_YEAR, last: LAST_YEAR, shadeUntil: 2013, hazards: 
       if (!d.total) return;
       const x = m.l + band * i + (band - bw) / 2;
       let acc = 0;
-      const keys = cfg.hazards.map((h) => h.key).filter((key) => d.parts[key]);
+      const keys = hazards.map((h) => h.key).filter((key) => d.parts[key]);
       keys.forEach((key, j) => {
-        const v0 = acc / 1e6; acc += d.parts[key]; const v1 = acc / 1e6;
+        const v0 = acc / scaleOf; acc += d.parts[key]; const v1 = acc / scaleOf;
         const y1 = yPx(v1); const hgt = Math.max(1, yPx(v0) - y1 - (j > 0 ? 2 : 0));
-        svg.append(el('path', { d: seg(x, y1, bw, hgt, j === keys.length - 1), fill: HZ[key].color }));
+        svg.append(el('path', { d: seg(x, y1, bw, hgt, j === keys.length - 1), fill: (hazards.find((h) => h.key === key) || HZ[key]).color }));
       });
     });
 
@@ -161,18 +196,18 @@ const config = { first: FIRST_YEAR, last: LAST_YEAR, shadeUntil: 2013, hazards: 
     years.forEach((yr, i) => {
       const d = byYear.get(yr);
       if (!d.total) return;
-      const hit = el('rect', { x: m.l + band * i, y: m.t, width: band, height: ph, class: 'hit', tabindex: 0, role: 'button', 'aria-label': `${yr}: ${fmtAmt(d.total)}` });
+      const hit = el('rect', { x: m.l + band * i, y: m.t, width: band, height: ph, class: 'hit', tabindex: 0, role: 'button', 'aria-label': `${yr}: ${fmtV(d.total)}${people ? ' people' : ''}` });
       const show = () => {
         svg.querySelectorAll('.hit.on').forEach((n) => n.classList.remove('on'));
         hit.classList.add('on');
-        const rows = cfg.hazards.filter((h) => d.parts[h.key]).map((h) => `<div class="row"><i style="background:${h.color}"></i>${esc(h.name)}<b>${fmtAmt(d.parts[h.key])}</b></div>`).join('');
+        const rows = hazards.filter((h) => d.parts[h.key]).map((h) => `<div class="row"><i style="background:${h.color}"></i>${esc(h.name)}<b>${fmtV(d.parts[h.key])}</b></div>`).join('');
         const evs = d.events.map((e) => esc(e.title)).join('<br>');
-        tip.innerHTML = `<div class="y"><span>${yr}</span><span>${fmtAmt(d.total)}</span></div>${rows}<div class="ev">${evs}</div>`;
+        tip.innerHTML = `<div class="y"><span>${yr}</span><span>${fmtV(d.total)}${people ? ' people' : ''}</span></div>${rows}${evs ? `<div class="ev">${evs}</div>` : ''}`;
         tip.hidden = false;
         const cx = m.l + band * i + band / 2;
         const left = Math.min(Math.max(0, cx - tip.offsetWidth / 2), W - tip.offsetWidth);
         tip.style.left = `${left}px`;
-        tip.style.top = `${Math.max(0, yPx(d.total / 1e6) - tip.offsetHeight - 10)}px`;
+        tip.style.top = `${Math.max(0, yPx(d.total / scaleOf) - tip.offsetHeight - 10)}px`;
       };
       const hide = () => { hit.classList.remove('on'); tip.hidden = true; };
       hit.addEventListener('mouseenter', show);
@@ -185,24 +220,35 @@ const config = { first: FIRST_YEAR, last: LAST_YEAR, shadeUntil: 2013, hazards: 
       svg.append(hit);
     });
 
+    if (people && ![...byYear.values()].some((y) => y.total)) svg.append(el('text', { x: m.l + pw / 2, y: m.t + ph / 2, 'text-anchor': 'middle', class: 'empty' }, 'No evacuation orders recorded for this region'));
     if (!counted) svg.append(el('text', { x: m.l + pw / 2, y: m.t + ph / 2, 'text-anchor': 'middle', class: 'empty' }, 'No checked figures yet for this view'));
 
     // Note and table
-    root.querySelector('[data-cc="note"]').textContent = uncounted
+    root.querySelector('[data-cc="note"]').textContent = people
+      ? 'Estimated people living in each area placed under evacuation order, added up by year. Areas overlap and orders are reissued, so a total can count someone twice. Not a count of evacuees.'
+      : uncounted
       ? `${uncounted} event${uncounted === 1 ? '' : 's'} in this view ${uncounted === 1 ? 'has' : 'have'} no checked figure yet and ${uncounted === 1 ? 'isn’t' : 'aren’t'} counted. Totals add insured, government / uninsured and firefighting costs.`
       : 'Totals add insured, government / uninsured and firefighting costs.';
-    const used = cfg.hazards.filter((h) => [...byYear.values()].some((y) => y.parts[h.key]));
+    const used = hazards.filter((h) => [...byYear.values()].some((y) => y.parts[h.key]));
     root.querySelectorAll('.keys [data-key]').forEach((s) => { s.hidden = !used.some((h) => h.key === s.dataset.key); });
     const rowsHtml = years.filter((y) => byYear.get(y).total).map((y) => {
       const d = byYear.get(y);
-      return `<tr><td>${y}</td>${used.map((h) => `<td>${d.parts[h.key] ? fmtAmt(d.parts[h.key]) : '–'}</td>`).join('')}<td>${fmtAmt(d.total)}</td></tr>`;
+      return `<tr><td>${y}</td>${used.map((h) => `<td>${d.parts[h.key] ? fmtV(d.parts[h.key]) : '–'}</td>`).join('')}<td>${fmtV(d.total)}</td></tr>`;
     });
     const grand = [...byYear.values()].reduce((s, y) => s + y.total, 0);
     root.querySelector('[data-cc="table"]').innerHTML = rowsHtml.length
-      ? `<table><thead><tr><th>Year</th>${used.map((h) => `<th>${esc(h.name)}</th>`).join('')}<th>Total</th></tr></thead><tbody>${rowsHtml.join('')}<tr><td>All years</td>${used.map((h) => `<td>${fmtAmt([...byYear.values()].reduce((s, y) => s + (y.parts[h.key] || 0), 0))}</td>`).join('')}<td>${fmtAmt(grand)}</td></tr></tbody></table>`
-      : '<p>No checked figures yet for this view.</p>';
+      ? `<table><thead><tr><th>Year</th>${used.map((h) => `<th>${esc(h.name)}</th>`).join('')}<th>Total</th></tr></thead><tbody>${rowsHtml.join('')}<tr><td>All years</td>${used.map((h) => `<td>${fmtV([...byYear.values()].reduce((s, y) => s + (y.parts[h.key] || 0), 0))}</td>`).join('')}<td>${fmtV(grand)}</td></tr></tbody></table>`
+      : `<p>${people ? 'No evacuation orders recorded for this view.' : 'No checked figures yet for this view.'}</p>`;
   }
 
+  // Cost / People toggle (buttons and captions live in the page, next to the chart heading).
+  document.querySelectorAll('[data-tl-mode]').forEach((b) => b.addEventListener('click', () => {
+    mode = b.dataset.tlMode;
+    document.querySelectorAll('[data-tl-mode]').forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.tlMode === mode)));
+    document.querySelectorAll('[data-tl-sub]').forEach((x) => { x.hidden = x.dataset.tlSub !== mode; });
+    svg.setAttribute('aria-label', mode === 'people' ? 'People in evacuation order areas by year, stacked by type of disaster' : 'Recorded cost by year, stacked by type of disaster');
+    draw();
+  }));
   window.addEventListener('okc:view', (e) => { view = e.detail; draw(); });
   if (window.__okcView) { view = window.__okcView; draw(); }
   new ResizeObserver(() => draw()).observe(svg);

@@ -52,3 +52,13 @@ node n8n/okc-21/test-review.mjs      # sample proposal: page, approve, edit, rej
 The "Apply decisions" node in n8n holds a slightly trimmed copy (validator without the display helpers); importing `okc-21-review.json` gives the full version.
 
 Publishing commits to main, and Cloudflare Workers Builds (connected 2026-12-01) rebuilds and deploys the site from main automatically within a few minutes.
+## OKC-22 Weekly evacuation records refresh
+
+n8n workflow `BM0bUcRl7dIVjWJR`, Mondays 6:30am Pacific (before OKC-20). Source: `build-okc-22.mjs` → `okc-22-evacuations.json`; the "Build CSV" Code node is `src/lib/evac-areas.js` (exports stripped) plus `okc-22/build-csv.js`.
+
+1. Fetches B.C.'s Historical Orders and Alerts from the DataBC WFS in pages of 5,000 (three pages; the run stops with an error if the last page is full).
+2. Drops exact duplicates and writes the CSV (`data/evacuation-areas.csv`), refusing a result under 5,000 records so a broken service never wipes the file.
+3. Compares it with the file on `main` and commits only if something changed. The site groups and links the areas when it builds (`src/lib/evacuations.js`).
+4. Any error emails the reviewer (address set in the n8n Gmail node, not stored here); the site keeps last week's figures.
+
+Test locally against the live service: `node n8n/okc-22/test-code-nodes.mjs` (it also checks the n8n output matches the committed CSV). Refresh by hand: `node scripts/update-evacuations.mjs`.

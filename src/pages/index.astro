@@ -3,11 +3,13 @@ import Base from '../layouts/Base.astro';
 import BCMap from '../components/BCMap.astro';
 import Timeline from '../components/Timeline.astro';
 import EventCard from '../components/EventCard.astro';
-import { EVENTS, REGIONS, CLIENT_TOTALS, CPI, CPI_READY, UPDATED, formatDate } from '../lib/data.js';
+import { EVENTS, REGIONS, CLIENT_TOTALS, CPI, CPI_READY, UPDATED, EVAC, EVAC_FIRST_YEAR, formatDate } from '../lib/data.js';
 
 const baseYear = CPI.base_year;
 const realLabel = baseYear ? `${baseYear} dollars` : 'Inflation-adjusted';
 const count = (key) => EVENTS.filter((e) => e.regions.includes(key)).length;
+const num = (n) => Number(n || 0).toLocaleString('en-CA');
+const evacClient = { total: { people: EVAC.total.people_order, homes: EVAC.total.homes_order }, byRegion: EVAC.total.by_region };
 ---
 <Base active="tracker">
 <main class="wrap page" id="tracker">
@@ -56,6 +58,11 @@ const count = (key) => EVENTS.filter((e) => e.regions.includes(key)).length;
         <span class="v" data-bind="count">{EVENTS.length}</span>
         <span class="s" data-bind="checked">Starter list · full set roughly 60–120</span>
       </div>
+      <div class="tile">
+        <span class="k"><i class="sq evq"></i>People in areas ordered to evacuate</span>
+        <span class="v" data-bind="evac-people">{num(EVAC.total.people_order)}</span>
+        <span class="s"><span data-bind="evac-homes">{num(EVAC.total.homes_order)}</span> homes · summer {EVAC_FIRST_YEAR} – today · <a href="/methods/#evacuations">not evacuee counts</a></span>
+      </div>
     </div>
   </section>
 
@@ -85,7 +92,14 @@ const count = (key) => EVENTS.filter((e) => e.regions.includes(key)).length;
 
   <section class="panel tl-block" aria-labelledby="when">
     <h2 id="when">When it happened</h2>
-    <p class="sub">Recorded cost each year, by type of disaster, for the region you have selected. Hover over a year for the breakdown; select it to jump to its events. <span data-bind="dollar-label">Dollars as reported at the time</span>.</p>
+    <div class="tl-head">
+      <p class="sub" data-tl-sub="cost">Recorded cost each year, by type of disaster, for the region you have selected. Hover over a year for the breakdown; select it to jump to its events. <span data-bind="dollar-label">Dollars as reported at the time</span>.</p>
+      <p class="sub" data-tl-sub="people" hidden>People living in areas placed under evacuation order each year, by type of disaster, for the region you have selected. B.C.'s records start in summer {EVAC_FIRST_YEAR}.</p>
+      <div class="seg small" role="group" aria-label="Chart shows">
+        <button type="button" data-tl-mode="cost" aria-pressed="true">Cost</button>
+        <button type="button" data-tl-mode="people" aria-pressed="false">People in order areas</button>
+      </div>
+    </div>
     <Timeline />
   </section>
 
@@ -104,10 +118,11 @@ const count = (key) => EVENTS.filter((e) => e.regions.includes(key)).length;
     <div class="data-main">
       <p class="eyebrow">For journalists &amp; researchers</p>
       <h2>Take the data. Check the history.</h2>
-      <p>The full dataset is a plain file in a GitHub repository. Every update is reviewed by a person before it is published, and the commit history shows when each figure changed and which source it came from.</p>
+      <p>The full dataset is a plain file in a GitHub repository. Every update is reviewed by a person before it is published, and the commit history shows when each figure changed and which source it came from. Evacuation figures are worked out from B.C.'s orders and alerts records, refreshed weekly.</p>
       <div class="btns">
         <a class="btn primary" href="/data/events.csv" download><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M8 2v8M4.5 6.5 8 10l3.5-3.5M2.5 13.5h11"></path></svg>Events CSV</a>
         <a class="btn" href="/data/costs.csv" download>Cost records CSV</a>
+        <a class="btn" href="/data/evacuations.csv" download>Evacuations CSV</a>
         <a class="btn" href="/data/events.json">JSON</a>
         <a class="btn" href="https://github.com/Vanmikey62/ourkidsclimate-costs/commits/main/data/events.json" target="_blank" rel="noopener">Change history on GitHub</a>
       </div>
@@ -119,11 +134,12 @@ const count = (key) => EVENTS.filter((e) => e.regions.includes(key)).length;
     <div class="m"><h3>No double counting</h3><p>Federal DFAA payments partly reimburse B.C.'s own disaster assistance (DFA). We count that money once and show which program paid it.</p></div>
     <div class="m"><h3>A blank is not a zero</h3><p>Every event is marked Complete, Partial or Event only. Older events often have no public insured figure, and we say so instead of guessing.</p></div>
     <div class="m"><h3>Climate attribution</h3><p>We track weather and climate disasters. Where scientists have published a study on climate change's role in an event, we link it on the event.</p></div>
+    <div class="m"><h3>People in order areas aren't evacuee counts</h3><p>B.C.'s records estimate how many people live in each area placed under evacuation order. Areas overlap and orders are reissued, so a total can count someone twice.</p></div>
     <div class="m"><h3>Rising costs, read carefully</h3><p>Part of the rise comes from better reporting and more homes in harm's way. Our charts mark the years when figures were less complete.</p></div>
   </section>
 </main>
 
-<script type="application/json" id="totals-data" set:html={JSON.stringify({ events: CLIENT_TOTALS, cpiReady: CPI_READY, realLabel })}></script>
+<script type="application/json" id="totals-data" set:html={JSON.stringify({ events: CLIENT_TOTALS, cpiReady: CPI_READY, realLabel, evac: evacClient })}></script>
 <script>
   import { formatCAD } from '../lib/core.js';
 
@@ -160,6 +176,9 @@ const count = (key) => EVENTS.filter((e) => e.regions.includes(key)).length;
     bind('checked', (el) => { el.textContent = `${checked} of ${events.length} with checked figures`; });
     bind('dollar-label', (el) => { el.textContent = state.dollars === 'r' ? `Adjusted to ${data.realLabel}` : 'Dollars as reported at the time'; });
     bind('empty', (el) => { el.hidden = events.length > 0; });
+    const ev = state.region === 'all' ? data.evac.total : (data.evac.byRegion[state.region] || { people: 0, homes: 0 });
+    bind('evac-people', (el) => { el.textContent = ev.people.toLocaleString('en-CA'); });
+    bind('evac-homes', (el) => { el.textContent = ev.homes.toLocaleString('en-CA'); });
 
     document.querySelectorAll('.card, .dot').forEach((el) => {
       el.classList.toggle('hidden', !inView(el.dataset.regions.split(' ')));
@@ -169,7 +188,7 @@ const count = (key) => EVENTS.filter((e) => e.regions.includes(key)).length;
     document.querySelectorAll('[data-dollars]').forEach((el) => el.setAttribute('aria-pressed', String(el.dataset.dollars === state.dollars)));
     document.querySelectorAll('[data-n]').forEach((el) => { el.textContent = el.dataset[state.dollars]; });
 
-    window.__okcView = { events, dollars: state.dollars };
+    window.__okcView = { events, dollars: state.dollars, region: state.region };
     window.dispatchEvent(new CustomEvent('okc:view', { detail: window.__okcView }));
 
     const q = new URLSearchParams(location.search);
@@ -207,14 +226,18 @@ const count = (key) => EVENTS.filter((e) => e.regions.includes(key)).length;
   .seg button[aria-pressed='true'] { background: #fff; color: var(--ink); box-shadow: 0 1px 2px rgba(0,0,0,.08); }
   .seg button:disabled { cursor: not-allowed; opacity: .55; }
   .hint { font-size: 13px; color: var(--muted); }
-  .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+  .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
   .tile { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 20px; display: flex; flex-direction: column; gap: 6px; }
   .tile .k { font-size: 13px; color: var(--muted); font-weight: 500; display: flex; align-items: center; gap: 8px; }
   .tile .v { font-family: var(--display); font-size: 34px; font-weight: 700; }
   .tile .v.ins { color: var(--blue); } .tile .v.pub { color: var(--amber); }
   .tile .s { font-size: 13px; color: var(--muted); }
   .sq { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
-  .sq.ins { background: var(--blue); } .sq.pub { background: #B45309; }
+  .sq.ins { background: var(--blue); } .sq.pub { background: #B45309; } .sq.evq { background: var(--ink-3); }
+  .tile .s a { color: inherit; }
+  .tl-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 24px; }
+  .tl-head .sub { flex: 1 1 420px; }
+  .seg.small button { min-height: 40px; font-size: 13px; padding: 0 14px; }
   h2 { font-size: 22px; }
   .sub { margin: 0; font-size: 14px; color: var(--muted); }
   .map-block { padding: 28px; display: flex; flex-wrap: wrap; gap: 32px; }

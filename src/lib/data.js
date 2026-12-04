@@ -2,6 +2,9 @@
 import eventsFile from '../../data/events.json';
 import regionsFile from '../../data/regions.json';
 import cpi from '../../data/cpi-bc.json';
+import evacCsvText from '../../data/evacuation-areas.csv?raw';
+import { parseEvacCsv } from './evac-areas.js';
+import { buildEvacuations, EVAC_FIRST_YEAR } from './evacuations.js';
 import {
   HAZARDS, COMPLETENESS, COST_STATUS, MEDIA_KINDS,
   activeCosts, cpiReady, eventTotals, hazardTotals, toReal, formatCAD, formatYM,
@@ -14,6 +17,10 @@ export const CPI = cpi;
 export const CPI_READY = cpiReady(eventsFile.events, cpi);
 export const FIRST_YEAR = 2000;
 export const LAST_YEAR = Math.max(new Date().getFullYear(), ...eventsFile.events.map((e) => Number(e.start.slice(0, 4))));
+
+/** Evacuation orders and alerts (B.C. Historical Orders and Alerts, 2017 onward), grouped and linked to cards. */
+export const EVAC = buildEvacuations(parseEvacCsv(evacCsvText), eventsFile.events, regionsFile.regions);
+export { EVAC_FIRST_YEAR };
 
 export function formatDate(ymd) {
   if (!ymd) return '';
@@ -72,6 +79,7 @@ function prepare(e) {
     public: box('public'),
     totals,
     history,
+    evac: EVAC.events[e.id] || null,
     media: (e.media || []).map((m) => ({ ...m, dateLabel: formatYM(m.date), kindLabel: MEDIA_KINDS[m.kind] })),
   };
 }

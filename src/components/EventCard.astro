@@ -4,6 +4,8 @@
 import HazardArt from './HazardArt.astro';
 const { e } = Astro.props;
 const TBD = 'To verify';
+const num = (n) => Number(n || 0).toLocaleString('en-CA');
+const dateLabel = (d) => (d ? new Date(`${d}T12:00:00Z`).toLocaleDateString('en-CA', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' }) : '');
 ---
 <article class="card" id={e.id} data-regions={e.regions.join(' ')} style={`--c:${e.color}`}>
   {e.image ? (
@@ -41,6 +43,22 @@ const TBD = 'To verify';
       <span class="note">{e.public.note}</span>
     </div>
   </div>
+
+  {e.evac && (
+    <div class="evac">
+      <span class="h"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 7.5 8 2.5l6 5M3.5 6.5V13.5h9V6.5"></path><path d="M6.5 13.5v-3.5h3v3.5"></path></svg>Evacuations</span>
+      {e.evac.people_order || e.evac.homes_order ? (
+        <div class="enums">
+          <div><b>{num(e.evac.people_order)}</b><span>people in areas under evacuation order</span></div>
+          <div><b>{num(e.evac.homes_order)}</b><span>homes in those areas</span></div>
+        </div>
+      ) : <p class="eline">No people recorded in areas under evacuation order.</p>}
+      {e.evac.people_alert_only > 0 && <p class="eline">{num(e.evac.people_alert_only)} more people in areas under evacuation alert only.</p>}
+      <p class="eline">First order or alert {dateLabel(e.evac.first)}{e.evac.last_all_clear && <> to last all-clear {dateLabel(e.evac.last_all_clear)}</>} · {e.evac.order_areas + e.evac.alert_only_areas} areas · <span title={e.evac.districts.join(', ')}>{e.evac.districts.length} regional district{e.evac.districts.length === 1 ? '' : 's'}</span></p>
+      {e.evac.fires_elsewhere.length > 0 && <p class="eline">Leaves out {e.evac.fires_elsewhere.map((f, i) => <>{i > 0 && ' and '}<a href={`#${f.id}`}>{f.title}</a></>)}, shown on {e.evac.fires_elsewhere.length === 1 ? 'its own card' : 'their own cards'}.</p>}
+      <span class="enote">Estimates for each order area from B.C.'s evacuation records. Overlapping or reissued orders can count someone twice, so these are not counts of evacuees. <a href="/methods/#evacuations">How we count</a></span>
+    </div>
+  )}
 
   {e.history.length > 0 && (
     <div class="history">
@@ -106,6 +124,13 @@ const TBD = 'To verify';
   .ins { background: var(--blue-tint); color: var(--blue-dark); } .ins .v { color: var(--blue); }
   .pub { background: var(--amber-tint); color: var(--amber-dark); } .pub .v { color: var(--amber); }
   .box .v.elsewhere { color: var(--ink-3); font-weight: 600; }
+  .evac { border: 1px solid var(--line); border-radius: 10px; padding: 12px; display: flex; flex-direction: column; gap: 8px; }
+  .enums { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .enums div { display: flex; flex-direction: column; gap: 2px; }
+  .enums b { font-family: var(--display); font-size: 20px; font-weight: 700; color: var(--ink); }
+  .enums span { font-size: 11px; line-height: 1.35; color: var(--ink-3); }
+  .eline { margin: 0; font-size: 12px; line-height: 1.45; color: var(--ink-3); }
+  .enote { font-size: 11px; line-height: 1.45; color: var(--muted); }
   .history { border: 1px solid var(--line); border-radius: 10px; padding: 12px; display: flex; flex-direction: column; gap: 8px; }
   .h { font-size: 12px; font-weight: 700; color: var(--ink); display: inline-flex; align-items: center; gap: 6px; }
   .row { display: flex; justify-content: space-between; gap: 8px; font-size: 12px; color: var(--ink-3); }

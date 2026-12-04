@@ -2,7 +2,7 @@
 
 Every B.C. flood, wildfire, heat event and storm since 2000 with a recorded cost. Insured payouts are kept apart from government recovery spending, and every figure links to its source and its change history.
 
-This site will replace the current ourkidsclimate.ca (repo `Vanmikey62/ourkidsclimate`, the comment-period tracker). Until then it runs at the Cloudflare workers.dev preview address and is kept out of search engines (`public/robots.txt`, `public/_headers` and the `noindex` meta tag in `src/layouts/Base.astro`).
+Live at https://ourkidsclimate.ca since 2026-12-02, replacing the old comment-period tracker. Code: MIT; data: CC BY 4.0 (see Licence below).
 
 ## How it works
 
@@ -10,10 +10,15 @@ This site will replace the current ourkidsclimate.ca (repo `Vanmikey62/ourkidscl
 |---|---|---|
 | Data (source of truth) | Events, cost records, media scan, image credits | `data/events.json` |
 | Lookups | Map regions → regional districts; B.C. CPI table | `data/regions.json`, `data/cpi-bc.json` |
+| Evacuations | B.C. Historical Orders and Alerts, de-duplicated (one row per order or alert area, 2017 onward). Written by n8n OKC-22 or `node scripts/update-evacuations.mjs`; never edit by hand | `data/evacuation-areas.csv` → grouped and linked to cards by `src/lib/evacuations.js` |
 | Checks | Data rules (every figure needs a source, revisions point to what they replace, etc.) | `src/lib/core.js` → `npm run validate`, `npm test`, `.github/workflows/check.yml` |
 | Site | Astro, static output | `src/pages`, `src/components` |
-| Downloads | `/data/events.csv`, `/data/costs.csv`, `/data/events.json` | built from the same data at build time |
+| Downloads | `/data/events.csv`, `/data/costs.csv`, `/data/evacuations.csv`, `/data/events.json`, `/sitemap.xml` | built from the same data at build time |
 | Hosting | Cloudflare Workers (static assets), rebuilt on every push to `main` | `wrangler.jsonc` |
+
+**Weekly evacuation refresh (n8n OKC-22):** every Monday at 6:30am it downloads B.C.'s orders and alerts records, drops exact duplicates and commits `data/evacuation-areas.csv` to `main` only if something changed. No review: these are derived counts, not cost figures.
+
+**Evacuations on cards:** a wildfire season card shows that year's wildfire orders; a flood or landslide card shows the groups within its months (a month's leeway); a single-fire card lists its B.C. Wildfire Service fire numbers in `"evacuation_fires": ["K61884"]`, and the season card then leaves those fires out. Method and caveats: Methods page, "Evacuation orders and alerts".
 
 **Weekly watcher (n8n OKC-20):** every Monday it scans the news, has Claude research anything new, and opens a pull request with proposed new events and revised figures for review. See `n8n/README.md`.
 

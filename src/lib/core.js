@@ -154,6 +154,11 @@ export function validate(data, regionsFile, cpi) {
     (e.regions || []).forEach((r) => { if (!regionKeys.has(r)) err(`unknown region "${r}" (see data/regions.json)`); });
     if (!COMPLETENESS[e.completeness]) err(`completeness must be one of ${Object.keys(COMPLETENESS).join(', ')}`);
     if (!nonEmpty(e.summary)) err('summary is required');
+    // Optional: B.C. Wildfire Service fire numbers whose evacuation orders belong on this card
+    // (src/lib/evacuations.js). The season card then leaves those fires out.
+    if (e.evacuation_fires != null) {
+      if (!Array.isArray(e.evacuation_fires) || e.evacuation_fires.some((f) => !/^[A-Z]\d{5,6}$/.test(f))) err('evacuation_fires must be a list of fire numbers like "K61884"');
+    }
 
     const costIds = new Set();
     (e.costs || []).forEach((c) => {

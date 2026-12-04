@@ -10,7 +10,7 @@ import { CPI } from '../lib/data.js';
   <nav class="toc" aria-label="On this page">
     <a href="#scope">What's included</a><a href="#costs">Two kinds of cost</a><a href="#inflation">Inflation</a>
     <a href="#completeness">Completeness</a><a href="#history">Change history</a><a href="#attribution">Climate attribution</a>
-    <a href="#media">Media scan</a><a href="#sources">Sources</a><a href="#corrections">Corrections</a><a href="#about">About</a>
+    <a href="#evacuations">Evacuations</a><a href="#media">Media scan</a><a href="#sources">Sources</a><a href="#corrections">Corrections</a><a href="#about">About</a>
   </nav>
 
   <section id="scope">
@@ -63,6 +63,19 @@ import { CPI } from '../lib/data.js';
     <p>Part of the rise in costs comes from better reporting, more homes and infrastructure in harm's way, and higher rebuilding costs. Our charts mark the years when figures were less complete.</p>
   </section>
 
+  <section id="evacuations">
+    <h2>Evacuation orders and alerts</h2>
+    <p>Evacuation figures come from B.C.'s <a href="https://catalogue.data.gov.bc.ca/dataset/historical-orders-and-alerts" target="_blank" rel="noopener">Historical Orders and Alerts</a> records (Emergency Management and Climate Readiness, through DataBC). They start in summer 2017 and are refreshed weekly. Earlier events have no evacuation figures, which doesn't mean nobody was evacuated.</p>
+    <p>Each record is one area placed under an evacuation order or alert, with an estimate of the people and homes in it. About half the records are exact copies of another one, and we drop those. We then count:</p>
+    <ul>
+      <li><strong>People in areas under evacuation order:</strong> the estimates for every area that had an order or a tactical evacuation, added up. Areas can overlap and orders can be reissued or widened, so the same person can be counted more than once. <strong>These are not counts of evacuees</strong>: some people under order don't leave, and some leave without an order.</li>
+      <li><strong>Alert only:</strong> areas that were told to be ready to leave but never ordered out, shown separately.</li>
+      <li><strong>Dates:</strong> the first order or alert, and the last all-clear. All-clear dates earlier than the start, or more than a year late, are treated as errors and ignored.</li>
+    </ul>
+    <p>Areas are grouped into events: wildfires by fire season, and floods and landslides together, starting a new group after 21 days with no new order or alert. A wildfire season card shows that year's wildfire orders, except fires that have their own card (matched by B.C. Wildfire Service fire number). A flood or landslide card shows the groups that fall within its months, give or take a month. Records from 2017 have no regional district code, so we take the district from the issuing authority's name where we can. The <a href="/data/evacuations.csv">Evacuations CSV</a> lists every group, including those that don't have an event card yet.</p>
+    <p>For orders and alerts in effect right now, see <a href="https://www.emergencyinfobc.gov.bc.ca/" target="_blank" rel="noopener">EmergencyInfoBC</a>.</p>
+  </section>
+
   <section id="media">
     <h2>Media scan</h2>
     <p>Each event lists news coverage, tagged <strong>At the time</strong> (published while the event was happening) or <strong>Looking back</strong> (anniversary and follow-up pieces). The distinction matters: a look-back can't show what was known at the time. Coverage from before about 2010 is often only in paywalled newspaper archives, and the card says so.</p>
@@ -77,6 +90,7 @@ import { CPI } from '../lib/data.js';
       <li>Public Safety Canada DFAA payment reporting, including archived releases in the Library and Archives Canada web archive</li>
       <li>B.C. Wildfire Service season summaries and wildfire averages (firefighting costs)</li>
       <li>Agriculture and Agri-Food Canada AgriRecovery announcements</li>
+      <li>B.C. Historical Orders and Alerts, Emergency Management and Climate Readiness via DataBC (Open Government Licence – British Columbia)</li>
       <li>{CPI.source}</li>
     </ul>
   </section>
@@ -89,7 +103,7 @@ import { CPI } from '../lib/data.js';
   <section id="about">
     <h2>About this project</h2>
     <p>OurKidsClimate is an independent B.C. project that makes climate decisions and their costs easier to follow. This tracker brings scattered public figures into one place so homeowners, local governments and journalists can see what weather and climate disasters have cost the province since 2000.</p>
-    <p>The data is free to reuse under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener license">CC BY 4.0</a>: credit "OurKidsClimate (ourkidsclimate.ca)". The site's code is open source under the MIT licence. Photos keep the licences shown with each one.</p>
+    <p>Contains information licensed under the <a href="https://www2.gov.bc.ca/gov/content/data/policy-standards/open-data/open-government-licence-bc" target="_blank" rel="noopener license">Open Government Licence – British Columbia</a>. The data is free to reuse under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener license">CC BY 4.0</a>: credit "OurKidsClimate (ourkidsclimate.ca)". The site's code is open source under the MIT licence. Photos keep the licences shown with each one.</p>
   </section>
 </main>
 <style>

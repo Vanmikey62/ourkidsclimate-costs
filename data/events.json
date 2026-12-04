@@ -21,6 +21,13 @@
         "Celista",
         "Adams Lake"
       ],
+      "evacuation_fires": [
+        "K52767",
+        "K52808",
+        "K42815",
+        "K21633",
+        "K21620"
+      ],
       "completeness": "complete",
       "summary": "Fires around West Kelowna and the Shuswap forced large evacuations and destroyed homes in both areas.",
       "costs": [
@@ -369,6 +376,10 @@
       "places": [
         "Lytton",
         "Vancouver"
+      ],
+      "evacuation_fires": [
+        "K71086",
+        "K210318"
       ],
       "completeness": "complete",
       "summary": "Record heat across the province was followed by a wildfire that destroyed most of the village of Lytton.",
@@ -959,6 +970,9 @@
         "Peachland",
         "Garnett Valley"
       ],
+      "evacuation_fires": [
+        "K51490"
+      ],
       "completeness": "partial",
       "summary": "The Bald Range wildfire was discovered west of Summerland on Aug. 7, 2026, and grew to more than 10,000 hectares in less than a day. More than 5,000 addresses were under evacuation orders for nearly two weeks, more than 20,000 people left communities along Okanagan Lake, homes were destroyed and one person died.",
       "costs": [
@@ -1385,6 +1399,9 @@
       "places": [
         "Killiney Beach",
         "Monte Lake"
+      ],
+      "evacuation_fires": [
+        "K61884"
       ],
       "completeness": "complete",
       "summary": "The White Rock Lake wildfire started on Aug. 2, 2021. Insurers expected more than 800 claims, most of them for homes, in communities including Killiney Beach and Monte Lake.",

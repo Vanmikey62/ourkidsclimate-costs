@@ -1,0 +1,427 @@
+{
+  "name": "OKC-22 Weekly evacuation records refresh",
+  "nodes": [
+    {
+      "id": "t1",
+      "name": "Mondays 6:30am PT",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        0,
+        100
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "30 6 * * 1"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "c0",
+      "name": "Page addresses",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        220,
+        100
+      ],
+      "onError": "continueErrorOutput",
+      "parameters": {
+        "jsCode": "return Array.from({ length: 3 }, (_, i) => ({ json: { start: i * 5000 } }));"
+      }
+    },
+    {
+      "id": "h1",
+      "name": "Get orders and alerts",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        440,
+        100
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000,
+      "onError": "continueErrorOutput",
+      "parameters": {
+        "method": "GET",
+        "url": "=https://openmaps.gov.bc.ca/geo/pub/wfs?service=WFS&version=2.0.0&request=GetFeature&typeName=pub:WHSE_HUMAN_CULTURAL_ECONOMIC.EMRG_ORDER_ALERT_AREAS_HIST_SP&outputFormat=application/json&sortBy=EMRG_OAAH_SYSID&count=5000&startIndex={{ $json.start }}&propertyName=EMRG_OAAH_SYSID,EVENT_TYPE,EVENT_NUMBER,EVENT_NAME,ORDER_ALERT_NAME,ORDER_ALERT_STATUS,ISSUING_AGENCY,MUNICIPALITY,REGIONAL_DISTRICT_CODE,EVENT_START_DATE,START_ORDER_DATE,START_ALERT_DATE,START_TACTICAL_EVACUATION_DATE,ALL_CLEAR_DATE,MULTI_SOURCED_POPULATION,MULTI_SOURCED_HOMES",
+        "options": {
+          "timeout": 120000
+        }
+      }
+    },
+    {
+      "id": "c1",
+      "name": "Build CSV",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        660,
+        100
+      ],
+      "onError": "continueErrorOutput",
+      "parameters": {
+        "jsCode": "// B.C. Historical Orders and Alerts (DataBC, Open Government Licence – British Columbia):\n// fetch, remove exact duplicates and write the compact CSV the site builds from\n// (data/evacuation-areas.csv). Plain JavaScript with no imports, so the OKC-22 n8n Code node\n// runs the same functions (the build script strips the `export` keywords).\n\nconst EVAC_WFS = 'https://openmaps.gov.bc.ca/geo/pub/wfs?service=WFS&version=2.0.0&request=GetFeature'\n  + '&typeName=pub:WHSE_HUMAN_CULTURAL_ECONOMIC.EMRG_ORDER_ALERT_AREAS_HIST_SP&outputFormat=application/json'\n  + '&sortBy=EMRG_OAAH_SYSID';\n\n// Columns kept, in CSV order. Geometry is left out.\nconst EVAC_FIELDS = ['EMRG_OAAH_SYSID', 'EVENT_TYPE', 'EVENT_NUMBER', 'EVENT_NAME', 'ORDER_ALERT_NAME',\n  'ORDER_ALERT_STATUS', 'ISSUING_AGENCY', 'MUNICIPALITY', 'REGIONAL_DISTRICT_CODE', 'EVENT_START_DATE',\n  'START_ORDER_DATE', 'START_ALERT_DATE', 'START_TACTICAL_EVACUATION_DATE', 'ALL_CLEAR_DATE',\n  'MULTI_SOURCED_POPULATION', 'MULTI_SOURCED_HOMES'];\n\n// About half the records are exact copies of another one under a different SYSID.\n// Two records are the same area when all of these match; the lowest SYSID is kept.\nconst EVAC_DEDUPE_KEY = ['EVENT_TYPE', 'EVENT_NUMBER', 'EVENT_NAME', 'ORDER_ALERT_NAME', 'START_ORDER_DATE',\n  'START_ALERT_DATE', 'START_TACTICAL_EVACUATION_DATE', 'ALL_CLEAR_DATE', 'MULTI_SOURCED_POPULATION',\n  'MULTI_SOURCED_HOMES', 'ISSUING_AGENCY', 'MUNICIPALITY'];\n\nfunction evacPageUrl(startIndex, count = 5000) {\n  return `${EVAC_WFS}&count=${count}&startIndex=${startIndex}&propertyName=${EVAC_FIELDS.join(',')}`;\n}\n\n/** Normalizes one WFS feature's properties: dates as YYYY-MM-DD, numbers as numbers, text trimmed. */\nfunction evacRecord(p) {\n  const r = {};\n  for (const f of EVAC_FIELDS) {\n    let v = p[f];\n    if (v == null || v === '') v = null;\n    else if (/_DATE$/.test(f)) v = String(v).slice(0, 10);\n    else if (/^(MULTI_SOURCED_|EMRG_OAAH_SYSID)/.test(f)) v = Number(v);\n    else v = String(v).replace(/\\s+/g, ' ').trim();\n    r[f] = v;\n  }\n  return r;\n}\n\n/** Drops exact duplicates (see EVAC_DEDUPE_KEY), keeping the lowest SYSID, sorted by SYSID. */\nfunction dedupeEvac(records) {\n  const seen = new Map();\n  for (const r of [...records].sort((a, b) => a.EMRG_OAAH_SYSID - b.EMRG_OAAH_SYSID)) {\n    const k = EVAC_DEDUPE_KEY.map((f) => r[f] ?? '').join('\\u0001');\n    if (!seen.has(k)) seen.set(k, r);\n  }\n  return [...seen.values()];\n}\n\nconst csvCell = (v) => (v == null ? '' : /[\",\\n\\r]/.test(String(v)) ? `\"${String(v).replace(/\"/g, '\"\"')}\"` : String(v));\n\n/** The CSV committed to the repo: a header row, then one row per area, sorted by SYSID. */\nfunction evacCsv(records) {\n  return `${[EVAC_FIELDS.join(','), ...records.map((r) => EVAC_FIELDS.map((f) => csvCell(r[f])).join(','))].join('\\n')}\\n`;\n}\n\n/** Reads that CSV back into records. */\nfunction parseEvacCsv(text) {\n  const rows = [];\n  let row = [], cell = '', q = false;\n  for (let i = 0; i < text.length; i++) {\n    const ch = text[i];\n    if (q) {\n      if (ch === '\"' && text[i + 1] === '\"') { cell += '\"'; i++; }\n      else if (ch === '\"') q = false;\n      else cell += ch;\n    } else if (ch === '\"') q = true;\n    else if (ch === ',') { row.push(cell); cell = ''; }\n    else if (ch === '\\n') { row.push(cell); rows.push(row); row = []; cell = ''; }\n    else if (ch !== '\\r') cell += ch;\n  }\n  if (cell || row.length) { row.push(cell); rows.push(row); }\n  const [head, ...body] = rows;\n  return body.map((cells) => Object.fromEntries(head.map((f, i) => {\n    const v = cells[i] ?? '';\n    if (v === '') return [f, null];\n    return [f, /^(MULTI_SOURCED_|EMRG_OAAH_SYSID)/.test(f) ? Number(v) : v];\n  })));\n}\n\n// OKC-22 \"Build CSV\" Code node. The functions above this line come from src/lib/evac-areas.js.\n// Input: one item per WFS page (the \"Get orders and alerts\" responses).\nconst pages = $input.all().map((i) => i.json);\nconst sizes = pages.map((p) => (p.features || []).length);\nif (sizes[sizes.length - 1] >= 5000) throw new Error(`The last page is full (${sizes.join(', ')} records): add a page in build-okc-22.mjs.`);\nconst records = pages.flatMap((p) => (p.features || []).map((f) => evacRecord(f.properties || {})));\nconst expected = pages[0] && pages[0].numberMatched;\nif (expected && records.length !== expected) throw new Error(`Got ${records.length} records but the service says ${expected}.`);\n// A sudden drop means the service is broken, not that the history shrank: keep last week's file.\nif (records.length < 5000) throw new Error(`Only ${records.length} records came back (over 7,000 expected).`);\nconst kept = dedupeEvac(records);\nconst csv = evacCsv(kept);\nreturn [{ json: { csv, b64: Buffer.from(csv, 'utf8').toString('base64'), areas: kept.length, records: records.length } }];\n"
+      }
+    },
+    {
+      "id": "h2",
+      "name": "Get current CSV",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        880,
+        100
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000,
+      "onError": "continueErrorOutput",
+      "parameters": {
+        "method": "GET",
+        "url": "https://api.github.com/repos/Vanmikey62/ourkidsclimate-costs/contents/data/evacuation-areas.csv?ref=main",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "githubApi",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Accept",
+              "value": "application/vnd.github.raw+json"
+            },
+            {
+              "name": "X-GitHub-Api-Version",
+              "value": "2022-11-28"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 60000,
+          "response": {
+            "response": {
+              "responseFormat": "text",
+              "outputPropertyName": "data"
+            }
+          }
+        }
+      },
+      "credentials": {
+        "githubApi": {
+          "id": "OHaKCShJ9gquRWti",
+          "name": "GitHub OKC"
+        }
+      }
+    },
+    {
+      "id": "i1",
+      "name": "Changed?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        1100,
+        100
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "typeValidation": "loose",
+            "version": 3
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "ch1",
+              "leftValue": "={{ $('Build CSV').first().json.csv !== ($json.data || '') }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "h3",
+      "name": "Get file sha",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        1320,
+        40
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000,
+      "onError": "continueErrorOutput",
+      "parameters": {
+        "method": "GET",
+        "url": "https://api.github.com/repos/Vanmikey62/ourkidsclimate-costs/contents/data/evacuation-areas.csv?ref=main",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "githubApi",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Accept",
+              "value": "application/vnd.github.object+json"
+            },
+            {
+              "name": "X-GitHub-Api-Version",
+              "value": "2022-11-28"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 60000
+        }
+      },
+      "credentials": {
+        "githubApi": {
+          "id": "OHaKCShJ9gquRWti",
+          "name": "GitHub OKC"
+        }
+      }
+    },
+    {
+      "id": "h4",
+      "name": "Commit CSV",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        1540,
+        40
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000,
+      "onError": "continueErrorOutput",
+      "parameters": {
+        "method": "PUT",
+        "url": "https://api.github.com/repos/Vanmikey62/ourkidsclimate-costs/contents/data/evacuation-areas.csv",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "githubApi",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Accept",
+              "value": "application/vnd.github+json"
+            },
+            {
+              "name": "X-GitHub-Api-Version",
+              "value": "2022-11-28"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ message: 'Evacuation records: ' + $('Build CSV').first().json.areas + ' areas (OKC-22 weekly refresh)', branch: 'main', content: $('Build CSV').first().json.b64, sha: $json.sha }) }}",
+        "options": {
+          "timeout": 120000
+        }
+      },
+      "credentials": {
+        "githubApi": {
+          "id": "OHaKCShJ9gquRWti",
+          "name": "GitHub OKC"
+        }
+      }
+    },
+    {
+      "id": "e1",
+      "name": "Collect errors",
+      "type": "n8n-nodes-base.aggregate",
+      "typeVersion": 1,
+      "position": [
+        1320,
+        400
+      ],
+      "parameters": {
+        "aggregate": "aggregateAllItemData",
+        "destinationFieldName": "errors",
+        "options": {}
+      }
+    },
+    {
+      "id": "m1",
+      "name": "Email alert",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        1540,
+        400
+      ],
+      "parameters": {
+        "resource": "message",
+        "operation": "send",
+        "sendTo": "REVIEWER_EMAIL_SET_IN_N8N",
+        "emailType": "text",
+        "subject": "=OKC-22 evacuation refresh: {{ $json.errors.length }} error(s)",
+        "message": "=The weekly evacuation records refresh hit an error on {{ $now.toFormat('yyyy-MM-dd HH:mm') }}. The site keeps last week's figures; next Monday's run will try again.\n\nFirst error:\n{{ JSON.stringify($json.errors[0].error || $json.errors[0], null, 2).slice(0, 3000) }}\n\nOpen n8n and check the latest OKC-22 execution.",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "YTsKEtKOOI2Phr9z",
+          "name": "Gmail Vanmikey"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Mondays 6:30am PT": {
+      "main": [
+        [
+          {
+            "node": "Page addresses",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Page addresses": {
+      "main": [
+        [
+          {
+            "node": "Get orders and alerts",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Collect errors",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get orders and alerts": {
+      "main": [
+        [
+          {
+            "node": "Build CSV",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Collect errors",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build CSV": {
+      "main": [
+        [
+          {
+            "node": "Get current CSV",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Collect errors",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get current CSV": {
+      "main": [
+        [
+          {
+            "node": "Changed?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Collect errors",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Changed?": {
+      "main": [
+        [
+          {
+            "node": "Get file sha",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        []
+      ]
+    },
+    "Get file sha": {
+      "main": [
+        [
+          {
+            "node": "Commit CSV",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Collect errors",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Commit CSV": {
+      "main": [
+        [],
+        [
+          {
+            "node": "Collect errors",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Collect errors": {
+      "main": [
+        [
+          {
+            "node": "Email alert",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "America/Vancouver",
+    "saveManualExecutions": true
+  }
+}
