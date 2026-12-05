@@ -9,14 +9,45 @@ const baseYear = CPI.base_year;
 const realLabel = baseYear ? `${baseYear} dollars` : 'Inflation-adjusted';
 const count = (key) => EVENTS.filter((e) => e.regions.includes(key)).length;
 const num = (n) => Number(n || 0).toLocaleString('en-CA');
+const SITE = 'https://ourkidsclimate.ca';
+const publisher = { '@type': 'Organization', '@id': `${SITE}/#org`, name: 'OurKidsClimate', url: `${SITE}/`, logo: `${SITE}/logo.png`, email: 'mdavis@ourkidsclimate.ca' };
+const years = EVENTS.map((e) => e.year);
+const jsonLd = [
+  { '@context': 'https://schema.org', '@type': 'WebSite', '@id': `${SITE}/#site`, name: 'OurKidsClimate', url: `${SITE}/`, inLanguage: 'en-CA', publisher: { '@id': `${SITE}/#org` } },
+  { '@context': 'https://schema.org', ...publisher },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Dataset',
+    name: 'B.C. weather and climate disaster costs since 2000',
+    description: `Costs of ${EVENTS.length} weather and climate disasters in British Columbia, Canada, since 2000 (wildfires, floods, extreme heat, windstorms, landslides and more). Insured payouts (Insurance Bureau of Canada / CatIQ) are kept apart from government recovery spending (B.C. DFA, federal DFAA) and B.C. Wildfire Service firefighting costs. Every figure has a source and a change history; evacuation order areas from B.C.'s Historical Orders and Alerts.`,
+    url: `${SITE}/`,
+    sameAs: 'https://github.com/Vanmikey62/ourkidsclimate-costs',
+    keywords: ['British Columbia', 'B.C.', 'disaster costs', 'climate change', 'wildfire', 'flood', 'heat dome', 'atmospheric river', 'insured losses', 'Disaster Financial Assistance', 'DFAA', 'evacuation orders'],
+    license: 'https://creativecommons.org/licenses/by/4.0/',
+    isAccessibleForFree: true,
+    inLanguage: 'en-CA',
+    creator: { '@id': `${SITE}/#org` },
+    publisher: { '@id': `${SITE}/#org` },
+    dateModified: UPDATED,
+    temporalCoverage: `${Math.min(...years)}/..`,
+    spatialCoverage: { '@type': 'Place', name: 'British Columbia, Canada', geo: { '@type': 'GeoShape', box: '48.2 -139.1 60.0 -114.0' } },
+    isBasedOn: ['https://cdd.publicsafety.gc.ca/', 'https://www.ibc.ca/', 'https://www.statcan.gc.ca/'],
+    distribution: [
+      { '@type': 'DataDownload', name: 'Events (CSV)', encodingFormat: 'text/csv', contentUrl: `${SITE}/data/events.csv` },
+      { '@type': 'DataDownload', name: 'Cost records (CSV)', encodingFormat: 'text/csv', contentUrl: `${SITE}/data/costs.csv` },
+      { '@type': 'DataDownload', name: 'Evacuation order areas (CSV)', encodingFormat: 'text/csv', contentUrl: `${SITE}/data/evacuations.csv` },
+      { '@type': 'DataDownload', name: 'Full dataset (JSON)', encodingFormat: 'application/json', contentUrl: `${SITE}/data/events.json` },
+    ],
+  },
+];
 const evacClient = { total: { people: EVAC.total.people_order, homes: EVAC.total.homes_order }, byRegion: EVAC.total.by_region };
 ---
-<Base active="tracker">
+<Base active="tracker" jsonLd={jsonLd}>
 <main class="wrap page" id="tracker">
 
   <section class="hero-block">
     <figure class="hero">
-      <img src="/img/hero-omp-2003.jpg" alt="A huge pink-lit smoke cloud rising from the Okanagan Mountain Park fire across Okanagan Lake at dusk" width="1800" height="1200">
+      <img src="/img/hero-omp-2003.jpg" alt="A huge pink-lit smoke cloud rising from the Okanagan Mountain Park fire across Okanagan Lake at dusk" width="1800" height="1200" fetchpriority="high">
       <div class="scrim"></div>
       <div class="hero-text">
         <p class="eyebrow">B.C. weather &amp; climate disasters · 2000 – today</p>

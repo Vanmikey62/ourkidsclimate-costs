@@ -1,9 +1,14 @@
 ---
 import { UPDATED, formatDate } from '../lib/data.js';
-const { title, description, active = '' } = Astro.props;
+// SEO props: `image` = { src, alt, width, height } for share cards; `jsonLd` = schema.org objects;
+// `noindex` keeps a page (the 404) out of search results; `type` is the Open Graph type.
+const { title, description, active = '', image, jsonLd = [], noindex = false, type = 'website' } = Astro.props;
 const fullTitle = title ? `${title} | OurKidsClimate` : 'B.C. weather and climate disaster costs since 2000 | OurKidsClimate';
-const desc = description || 'Every B.C. flood, wildfire, heat event and storm since 2000 with a recorded cost. Insured payouts kept apart from government recovery spending, with sources and full change history.';
+const desc = description || 'What B.C. floods, wildfires, heat and storms have cost since 2000: insured payouts and government recovery spending, kept apart, with sources and change history.';
 const canonical = new URL(Astro.url.pathname, Astro.site);
+const shareImg = image || { src: '/img/hero-omp-2003.jpg', alt: 'Smoke cloud from the 2003 Okanagan Mountain Park wildfire rising over Okanagan Lake', width: 1800, height: 1200 };
+const shareImgUrl = new URL(shareImg.src, Astro.site);
+const ld = [jsonLd].flat().filter(Boolean);
 const nav = [
   ['tracker', '/', 'Damage tracker'],
   ['data', '/#data', 'Data & downloads'],
@@ -18,14 +23,27 @@ const nav = [
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{fullTitle}</title>
 <meta name="description" content={desc}>
-<link rel="canonical" href={canonical}>
+{noindex ? <meta name="robots" content="noindex"> : <link rel="canonical" href={canonical}>}
 <link rel="icon" href="/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="alternate" type="application/json" href="/data/events.json" title="OurKidsClimate disaster cost data (JSON)">
+<meta name="theme-color" content="#0F5132">
+<meta property="og:site_name" content="OurKidsClimate">
+<meta property="og:locale" content="en_CA">
+<meta property="og:type" content={type}>
 <meta property="og:title" content={fullTitle}>
 <meta property="og:description" content={desc}>
-<meta property="og:url" content={canonical}>
-<meta property="og:image" content={new URL('/img/hero-omp-2003.jpg', Astro.site)}>
-<meta property="og:type" content="website">
+{!noindex && <meta property="og:url" content={canonical}>}
+<meta property="og:image" content={shareImgUrl}>
+<meta property="og:image:width" content={String(shareImg.width)}>
+<meta property="og:image:height" content={String(shareImg.height)}>
+<meta property="og:image:alt" content={shareImg.alt}>
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content={fullTitle}>
+<meta name="twitter:description" content={desc}>
+<meta name="twitter:image" content={shareImgUrl}>
+<meta name="twitter:image:alt" content={shareImg.alt}>
+{ld.map((o) => <script type="application/ld+json" set:html={JSON.stringify(o).replace(/</g, '\\u003c')}></script>)}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">

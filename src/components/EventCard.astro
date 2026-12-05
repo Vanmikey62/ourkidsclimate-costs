@@ -2,7 +2,8 @@
 // One event. Money values carry both versions (data-n = as reported, data-r = base-year
 // dollars); the page script swaps the text when the dollar toggle changes.
 import HazardArt from './HazardArt.astro';
-const { e } = Astro.props;
+// standalone: on the event's own page, whose <h1> already gives the title and date.
+const { e, standalone = false } = Astro.props;
 const TBD = 'To verify';
 const num = (n) => Number(n || 0).toLocaleString('en-CA');
 const dateLabel = (d) => (d ? new Date(`${d}T12:00:00Z`).toLocaleDateString('en-CA', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' }) : '');
@@ -10,7 +11,7 @@ const dateLabel = (d) => (d ? new Date(`${d}T12:00:00Z`).toLocaleDateString('en-
 <article class="card" id={e.id} data-regions={e.regions.join(' ')} style={`--c:${e.color}`}>
   {e.image ? (
     <figure class="photo">
-      <img src={e.image.file} alt={e.image.alt} loading="lazy" width="1600" height="900" style={`object-position:${e.image.position || 'center'}`}>
+      <img src={e.image.file} alt={e.image.alt} loading={standalone ? 'eager' : 'lazy'} width="1600" height="900" style={`object-position:${e.image.position || 'center'}`}>
       <figcaption>
         {e.image.credit}{e.image.licence_url
           ? <>, <a href={e.image.licence_url} target="_blank" rel="noopener license">{e.image.licence}</a></>
@@ -24,10 +25,12 @@ const dateLabel = (d) => (d ? new Date(`${d}T12:00:00Z`).toLocaleDateString('en-
     <span class="hazard"><i></i>{e.hazardName}{e.alsoHazards.map((h) => <> · <i style={`background:${h.color}`}></i>{h.name}</>)}</span>
     <span class="flag">{e.completenessLabel}</span>
   </div>
-  <div>
-    <h3><a href={`#${e.id}`}>{e.title}</a></h3>
-    <span class="when">{e.when}</span>
-  </div>
+  {!standalone && (
+    <div>
+      <h3><a href={`/events/${e.id}/`}>{e.title}</a></h3>
+      <span class="when">{e.when}</span>
+    </div>
+  )}
   <div class="regions">{e.regionNames.map((r) => <span>{r}</span>)}</div>
   <p class="summary">{e.summary}</p>
 
@@ -55,7 +58,7 @@ const dateLabel = (d) => (d ? new Date(`${d}T12:00:00Z`).toLocaleDateString('en-
       ) : <p class="eline">No people recorded in areas under evacuation order.</p>}
       {e.evac.people_alert_only > 0 && <p class="eline">{num(e.evac.people_alert_only)} more people in areas under evacuation alert only.</p>}
       <p class="eline">First order or alert {dateLabel(e.evac.first)}{e.evac.last_all_clear && <> to last all-clear {dateLabel(e.evac.last_all_clear)}</>} · {e.evac.order_areas + e.evac.alert_only_areas} areas · <span title={e.evac.districts.join(', ')}>{e.evac.districts.length} regional district{e.evac.districts.length === 1 ? '' : 's'}</span></p>
-      {e.evac.fires_elsewhere.length > 0 && <p class="eline">Leaves out {e.evac.fires_elsewhere.map((f, i) => <>{i > 0 && ' and '}<a href={`#${f.id}`}>{f.title}</a></>)}, shown on {e.evac.fires_elsewhere.length === 1 ? 'its own card' : 'their own cards'}.</p>}
+      {e.evac.fires_elsewhere.length > 0 && <p class="eline">Leaves out {e.evac.fires_elsewhere.map((f, i) => <>{i > 0 && ' and '}<a href={`/events/${f.id}/`}>{f.title}</a></>)}, shown on {e.evac.fires_elsewhere.length === 1 ? 'its own card' : 'their own cards'}.</p>}
       <span class="enote">Estimates for each order area from B.C.'s evacuation records. Overlapping or reissued orders can count someone twice, so these are not counts of evacuees. <a href="/methods/#evacuations">How we count</a></span>
     </div>
   )}
