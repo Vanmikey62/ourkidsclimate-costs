@@ -1609,7 +1609,15 @@
         "source_url": "https://commons.wikimedia.org/wiki/File:Surrey_flood_2024-10-19.jpeg"
       },
       "media_note": null,
-      "media": []
+      "media": [
+        {
+          "outlet": "CityNews Vancouver",
+          "date": "2024-10",
+          "kind": "at_the_time",
+          "url": "https://vancouver.citynews.ca/2024/10/20/district-of-north-vancouver-state-of-emergency-atmospheric-river-flooding/",
+          "headline": "District of North Vancouver declares state of local emergency after atmospheric river flooding"
+        }
+      ]
     },
     {
       "id": "2025-12-fraser-valley-floods",
