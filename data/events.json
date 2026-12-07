@@ -3770,7 +3770,15 @@
         "source_url": "https://pixabay.com/photos/ice-river-hummocks-melting-nature-4132215/"
       },
       "media_note": null,
-      "media": []
+      "media": [
+        {
+          "outlet": "CBC News",
+          "date": "2017-11",
+          "kind": "looking_back",
+          "url": "https://www.cbc.ca/news/canada/british-columbia/a-decade-after-it-was-destroyed-by-ice-jams-prince-george-considers-how-to-rebuild-popular-park-1.4416314",
+          "headline": "A decade after it was destroyed by ice jams, Prince George considers how to rebuild popular park"
+        }
+      ]
     },
     {
       "id": "2012-06-sicamous-flash-flood",
