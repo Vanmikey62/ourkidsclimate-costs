@@ -1210,7 +1210,15 @@
         "source_url": "https://commons.wikimedia.org/wiki/File:Flooded_fields_around_Abbottsford,_BC_(19345612851).jpg"
       },
       "media_note": null,
-      "media": []
+      "media": [
+        {
+          "outlet": "CBC News",
+          "date": "2009-01",
+          "kind": "at_the_time",
+          "url": "https://www.cbc.ca/news/canada/british-columbia/chilliwack-declares-state-of-emergency-in-flooded-area-1.784586",
+          "headline": "Chilliwack declares state of emergency in flooded area"
+        }
+      ]
     },
     {
       "id": "2015-08-south-coast-windstorm",
