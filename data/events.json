@@ -3410,7 +3410,15 @@
         "source_url": "https://pixabay.com/photos/budapest-flood-sand-bags-danube-184935/"
       },
       "media_note": null,
-      "media": []
+      "media": [
+        {
+          "outlet": "Global News",
+          "date": "2023-05",
+          "kind": "at_the_time",
+          "url": "https://globalnews.ca/news/9679575/b-c-flooding-concerns-in-southern-interior-rain/",
+          "headline": "B.C. flooding: Concerns remain high in Southern Interior as rain sweeps in"
+        }
+      ]
     },
     {
       "id": "2007-05-northern-spring-floods",
