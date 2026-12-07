@@ -3973,7 +3973,15 @@
         "source_url": "https://pixabay.com/photos/flooded-road-flood-flooding-storm-5330617/"
       },
       "media_note": null,
-      "media": []
+      "media": [
+        {
+          "outlet": "CBC News",
+          "date": "2016-08",
+          "kind": "looking_back",
+          "url": "https://www.cbc.ca/news/canada/british-columbia/peace-region-flooding-recovery-1.3706205",
+          "headline": "Peace Region slowly recovering after catastrophic June flooding"
+        }
+      ]
     }
   ]
 }
