@@ -3884,7 +3884,15 @@
         "source_url": "https://pixabay.com/photos/flow-stone-water-cold-rush-177304/"
       },
       "media_note": null,
-      "media": []
+      "media": [
+        {
+          "outlet": "CBC News",
+          "date": "2013-06",
+          "kind": "at_the_time",
+          "url": "https://www.cbc.ca/news/canada/british-columbia/evacuations-ordered-in-flooded-east-kootenay-1.1370573",
+          "headline": "Evacuations ordered in flooded East Kootenay"
+        }
+      ]
     },
     {
       "id": "2016-06-peace-river-floods",
