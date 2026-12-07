@@ -1672,7 +1672,22 @@
         "source_url": "https://pixabay.com/photos/swamp-field-landscape-puddle-water-6394643/"
       },
       "media_note": null,
-      "media": []
+      "media": [
+        {
+          "outlet": "CityNews Vancouver",
+          "date": "2025-12",
+          "kind": "at_the_time",
+          "url": "https://vancouver.citynews.ca/2025/12/09/atmospheric-river-pours-several-parts-b-c/",
+          "headline": "Atmospheric river pours over several parts of British Columbia"
+        },
+        {
+          "outlet": "CBC News",
+          "date": "2025-12",
+          "kind": "at_the_time",
+          "url": "https://www.cbc.ca/news/canada/british-columbia/fraser-valley-flooding-december-12-2025-9.7013437",
+          "headline": "Flooding in B.C.'s Fraser Valley expected to peak Friday, with more rain on the way"
+        }
+      ]
     },
     {
       "id": "2009-05-wildfire-season",
