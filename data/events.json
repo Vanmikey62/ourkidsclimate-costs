@@ -3324,7 +3324,15 @@
         "source_url": "https://pixabay.com/photos/storm-thunderstorm-tree-road-567664/"
       },
       "media_note": null,
-      "media": []
+      "media": [
+        {
+          "outlet": "CBC News",
+          "date": "2018-12",
+          "kind": "at_the_time",
+          "url": "https://www.cbc.ca/news/canada/british-columbia/b-c-s-powerful-windstorm-in-pictures-1.4955342",
+          "headline": "B.C.'s powerful windstorm in pictures"
+        }
+      ]
     },
     {
       "id": "2023-04-interior-spring-floods",
