@@ -3056,7 +3056,15 @@
         "source_url": "https://commons.wikimedia.org/wiki/File:2025_Cameron_Lake_wildfire.jpg"
       },
       "media_note": null,
-      "media": []
+      "media": [
+        {
+          "outlet": "CityNews Vancouver",
+          "date": "2025-12",
+          "kind": "looking_back",
+          "url": "https://vancouver.citynews.ca/2025/12/29/b-c-wildfire-season-scorched-more-than-8800-square-kilometres/",
+          "headline": "B.C. wildfire season scorched more than 8,800 square kilometres"
+        }
+      ]
     },
     {
       "id": "2001-06-peace-river-flood",
