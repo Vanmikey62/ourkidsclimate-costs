@@ -1,6 +1,6 @@
 {
   "_note": "Source of truth for the site. One object per event. Cost figures are never overwritten: add a new cost record and set its 'supersedes' to the id it replaces. amount_cad stays null until the figure is checked against its source. See data/README.md.",
-  "updated": "2026-12-02",
+  "updated": "2026-12-07",
   "events": [
     {
       "id": "2023-08-okanagan-shuswap-wildfires",
@@ -1017,6 +1017,20 @@
           "supersedes": null,
           "in_total": true,
           "note": "No government figure yet; grants so far come from a donation fund"
+        },
+        {
+          "id": "insured-3",
+          "type": "insured",
+          "program": "IBC / CatIQ",
+          "amount_cad": 310000000,
+          "dollar_year": 2026,
+          "status": "revised",
+          "as_of": "2026-12-03",
+          "source_org": "Insurance Bureau of Canada (estimate by CatIQ)",
+          "source_url": "https://www.newswire.ca/news-releases/2026-bc-wildfire-season-causes-more-than-half-a-billion-dollars-in-insured-losses-870276069.html",
+          "supersedes": "insured-2",
+          "in_total": true,
+          "note": "More than $310M; CatIQ estimate via IBC, Dec. 3, 2026"
         }
       ],
       "sources": [
@@ -1027,6 +1041,10 @@
         {
           "label": "CatIQ: updated loss for Bald Range fire (2026-10-06)",
           "url": "https://public.catiq.com/2026/10/06/catiq-discloses-third-loss-estimate-for-june-july-severe-storm-event-in-ontario-and-quebec-updated-loss-for-bald-range-fire/"
+        },
+        {
+          "label": "Insurance Bureau of Canada (via CNW): 2026 BC wildfire season causes more than half a billion dollars in insured losses (2026-12-03)",
+          "url": "https://www.newswire.ca/news-releases/2026-bc-wildfire-season-causes-more-than-half-a-billion-dollars-in-insured-losses-870276069.html"
         }
       ],
       "attribution": null,
@@ -1075,6 +1093,41 @@
           "kind": "looking_back",
           "url": "https://www.castanet.net/news/Summerland/637569/First-phase-of-Bald-Range-wildfire-recovery-funds-earmarked-for-uninsured-or-underinsured-total-home-losses",
           "headline": "First phase of Bald Range wildfire recovery funds earmarked for uninsured or underinsured total home losses"
+        },
+        {
+          "outlet": "Canadian Underwriter",
+          "date": "2026-12",
+          "kind": "looking_back",
+          "url": "https://canadianunderwriter.ca/news/claims/how-much-b-c-s-2026-wildfires-cost-insurers/",
+          "headline": "How much B.C.’s 2026 wildfires cost insurers"
+        },
+        {
+          "outlet": "Insurance Business",
+          "date": "2026-12",
+          "kind": "looking_back",
+          "url": "https://www.insurancebusinessmag.com/ca/news/catastrophe/bc-wildfires-generate-540-million-in-damage-all-absorbed-privately-600105.aspx",
+          "headline": "BC wildfires generate $540 million in damage, all absorbed privately"
+        },
+        {
+          "outlet": "CTV News",
+          "date": "2026-12",
+          "kind": "looking_back",
+          "url": "https://www.ctvnews.ca/vancouver/article/data-show-bc-wildfires-in-2026-caused-540-million-in-insured-losses/",
+          "headline": "Data show B.C. wildfires in 2026 caused $540 million in insured losses"
+        },
+        {
+          "outlet": "Business Examiner",
+          "date": "2026-12",
+          "kind": "looking_back",
+          "url": "https://businessexaminer.ca/bc-news/item/bc-wildfires-2026-insured-losses-540-million/",
+          "headline": "B.C. 2026 Wildfires Caused $540M in Insured Losses"
+        },
+        {
+          "outlet": "Castanet",
+          "date": "2026-12",
+          "kind": "looking_back",
+          "url": "https://www.castanet.net/news/BC/639971/Data-show-B-C-wildfires-in-2026-caused-540-million-in-insured-losses",
+          "headline": "Data show B.C. wildfires in 2026 caused $540 million in insured losses"
         }
       ]
     },
