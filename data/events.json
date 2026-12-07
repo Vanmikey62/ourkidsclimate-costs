@@ -3642,7 +3642,15 @@
         "source_url": "https://pixabay.com/photos/environment-flood-river-mud-water-391429/"
       },
       "media_note": null,
-      "media": []
+      "media": [
+        {
+          "outlet": "CBC News",
+          "date": "2008-07",
+          "kind": "looking_back",
+          "url": "https://www.cbc.ca/news/canada/british-columbia/fatal-north-vancouver-landslide-preventable-report-1.720042",
+          "headline": "Fatal North Vancouver landslide preventable: report"
+        }
+      ]
     },
     {
       "id": "2006-02-delta-storm-surge",
