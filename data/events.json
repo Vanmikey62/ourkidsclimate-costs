@@ -3819,7 +3819,15 @@
         "source_url": "https://pixabay.com/photos/church-lake-sunken-mud-nature-391432/"
       },
       "media_note": null,
-      "media": []
+      "media": [
+        {
+          "outlet": "CBC News",
+          "date": "2012-06",
+          "kind": "at_the_time",
+          "url": "https://www.cbc.ca/news/canada/british-columbia/b-c-flooding-causes-widespread-damage-in-interior-1.1191861",
+          "headline": "B.C. flooding causes widespread damage in Interior"
+        }
+      ]
     },
     {
       "id": "2013-06-southeast-rainstorm-floods",
