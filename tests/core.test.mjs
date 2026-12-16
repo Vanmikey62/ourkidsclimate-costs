@@ -92,7 +92,7 @@ test('a cost record can carry its own hazard; totals split by hazard', () => {
   assert.ok(validate({ updated: '2026-12-01', events: [{ ...e, costs: [rec({ id: 'x1', type: 'insured', hazard: 'meteor' })] }] }, regions, cpi).some((m) => m.includes('hazard must be')));
 });
 
-test('a wildfire season card is listed after the other events of its year', () => {
+test('a wildfire season card is listed above the other events of its year', () => {
   const ev = (id, start) => ({ id, start });
   const list = [
     ev('2025-07-wildfire-season', '2025-07'), ev('2026-08-bald-range-wildfire', '2026-08'),
@@ -100,7 +100,7 @@ test('a wildfire season card is listed after the other events of its year', () =
     ev('2026-01-floods', '2026-01'), ev('2025-11-floods', '2025-11'),
   ].sort(newestFirst);
   assert.deepEqual(list.map((e) => e.id), [
-    '2026-08-bald-range-wildfire', '2026-07-bradley-creek-wildfire', '2026-01-floods',
-    '2026-07-wildfire-season', '2025-11-floods', '2025-07-wildfire-season',
+    '2026-07-wildfire-season', '2026-08-bald-range-wildfire', '2026-07-bradley-creek-wildfire',
+    '2026-01-floods', '2025-07-wildfire-season', '2025-11-floods',
   ]);
 });

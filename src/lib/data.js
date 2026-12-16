@@ -84,7 +84,7 @@ function prepare(e) {
   };
 }
 
-/** Newest first; a wildfire season card follows that year's other events. */
+/** Newest first; a wildfire season card comes first in its year. */
 export const EVENTS = eventsFile.events.map(prepare).sort(newestFirst);
 export const HAZARDS_USED = Object.entries(HAZARDS)
   .filter(([k]) => EVENTS.some((e) => e.hazard === k))

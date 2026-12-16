@@ -40,11 +40,11 @@ const nonEmpty = (s) => typeof s === 'string' && s.trim().length > 0;
 export const isSeasonCard = (e) => /-wildfire-season$/.test(e.id);
 
 /**
- * List order, newest first. A wildfire season card comes after every other event that
- * started in the same year, so the season's single fires are listed above their season.
+ * List order, newest first. A wildfire season card comes before every other event that
+ * started in the same year, so each season is listed above its single fires.
  */
 export function newestFirst(a, b) {
-  const key = (e) => (isSeasonCard(e) ? `${e.start.slice(0, 4)}-00` : e.start);
+  const key = (e) => (isSeasonCard(e) ? `${e.start.slice(0, 4)}-99` : e.start);
   return key(b).localeCompare(key(a)) || a.id.localeCompare(b.id);
 }
 
