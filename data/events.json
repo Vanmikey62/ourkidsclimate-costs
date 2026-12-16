@@ -3083,6 +3083,117 @@
       ]
     },
     {
+      "id": "2026-07-wildfire-season",
+      "title": "2026 wildfire season",
+      "hazard": "wildfire",
+      "start": "2026-07",
+      "end": null,
+      "when": "2026",
+      "regions": [
+        "thompson-nicola",
+        "cariboo",
+        "squamish-lillooet",
+        "central-okanagan",
+        "columbia-shuswap"
+      ],
+      "places": [
+        "Clinton",
+        "70 Mile House",
+        "Okanagan Indian Band",
+        "Spallumcheen",
+        "Armstrong"
+      ],
+      "completeness": "partial",
+      "summary": "The BC Wildfire Service reports that 1,354 wildfires burned nearly 475,000 hectares in 2026. The Pear Lake fire near Clinton destroyed more than 100 structures in the Thompson-Nicola Regional District, and the Bradley Creek fire west of Vernon destroyed as many as 230 homes, according to the Okanagan Indian Band chief. The Bald Range fire has its own card.",
+      "costs": [
+        {
+          "id": "insured-1",
+          "type": "insured",
+          "program": "IBC / CatIQ",
+          "amount_cad": 540000000,
+          "dollar_year": 2026,
+          "status": "preliminary",
+          "as_of": "2026-12-03",
+          "source_org": "Insurance Bureau of Canada (estimate by CatIQ)",
+          "source_url": "https://www.newswire.ca/news-releases/2026-bc-wildfire-season-causes-more-than-half-a-billion-dollars-in-insured-losses-870276069.html",
+          "supersedes": null,
+          "in_total": false,
+          "note": "Whole season, roughly $540M; includes Bald Range, counted on its own card"
+        },
+        {
+          "id": "insured-2",
+          "type": "insured",
+          "program": "IBC / CatIQ",
+          "amount_cad": 150000000,
+          "dollar_year": 2026,
+          "status": "preliminary",
+          "as_of": "2026-12-03",
+          "source_org": "Insurance Bureau of Canada (estimate by CatIQ)",
+          "source_url": "https://www.newswire.ca/news-releases/2026-bc-wildfire-season-causes-more-than-half-a-billion-dollars-in-insured-losses-870276069.html",
+          "supersedes": null,
+          "in_total": true,
+          "note": "Bradley Creek fire: nearly $150M"
+        },
+        {
+          "id": "insured-3",
+          "type": "insured",
+          "program": "IBC / CatIQ",
+          "amount_cad": 80000000,
+          "dollar_year": 2026,
+          "status": "preliminary",
+          "as_of": "2026-12-03",
+          "source_org": "Insurance Bureau of Canada (estimate by CatIQ)",
+          "source_url": "https://www.newswire.ca/news-releases/2026-bc-wildfire-season-causes-more-than-half-a-billion-dollars-in-insured-losses-870276069.html",
+          "supersedes": null,
+          "in_total": true,
+          "note": "Pear Lake fire: more than $80M"
+        },
+        {
+          "id": "public-1",
+          "type": "public",
+          "program": "B.C. wildfire suppression",
+          "amount_cad": null,
+          "dollar_year": 2026,
+          "status": "to_verify",
+          "as_of": null,
+          "source_org": null,
+          "source_url": null,
+          "supersedes": null,
+          "in_total": true,
+          "note": "No BC Wildfire Service cost for 2026 yet (season summary last updated Dec. 7, 2026, covers 2025)"
+        }
+      ],
+      "sources": [
+        {
+          "label": "Insurance Bureau of Canada (via CNW): 2026 BC wildfire season causes more than half a billion dollars in insured losses (2026-12-03)",
+          "url": "https://www.newswire.ca/news-releases/2026-bc-wildfire-season-causes-more-than-half-a-billion-dollars-in-insured-losses-870276069.html"
+        },
+        {
+          "label": "B.C. Wildfire Service: wildfire season summary",
+          "url": "https://www2.gov.bc.ca/gov/content/safety/wildfire-status/about-bcws/wildfire-history/wildfire-season-summary"
+        }
+      ],
+      "attribution": null,
+      "image": null,
+      "media_note": null,
+      "media": [
+        {
+          "outlet": "Global News",
+          "date": "2026-08",
+          "kind": "at_the_time",
+          "url": "https://globalnews.ca/news/12008512/homes-lost-bradley-creek-wildfire-vernon/",
+          "headline": "230 homes may have been lost to Bradley Creek wildfire near Vernon: chief"
+        },
+        {
+          "outlet": "CP24",
+          "date": "2026-08",
+          "kind": "at_the_time",
+          "url": "https://www.cp24.com/news/canada/2026/08/05/more-than-100-structures-lost-in-bcs-pear-lake-wildfire-officials-say/",
+          "headline": "More than 100 structures lost in B.C.’s Pear Lake wildfire, officials say"
+        }
+      ]
+    },
+    {
       "id": "2001-06-peace-river-flood",
       "title": "June 2001 Peace River floods",
       "hazard": "flood",
