@@ -4018,6 +4018,20 @@
           "supersedes": null,
           "in_total": true,
           "note": "No BC Wildfire Service cost for 2026 yet (season summary last updated Dec. 7, 2026, covers 2025)"
+        },
+        {
+          "id": "public-2",
+          "type": "public",
+          "program": "B.C. wildfire suppression",
+          "amount_cad": 850000000,
+          "dollar_year": 2026,
+          "status": "preliminary",
+          "as_of": "2026-09-14",
+          "source_org": "B.C. Ministry of Finance",
+          "source_url": "https://www2.gov.bc.ca/assets/gov/british-columbians-our-governments/government-finances/quarterly-reports/2026-27_first_quarterly_report.pdf",
+          "supersedes": "public-1",
+          "in_total": true,
+          "note": "Fire management spending forecast for 2026/27 ($236M budgeted + $614M extra), First Quarterly Report, Sept. 2026; final figure due spring 2027"
         }
       ],
       "sources": [
@@ -4028,6 +4042,10 @@
         {
           "label": "B.C. Wildfire Service: wildfire season summary",
           "url": "https://www2.gov.bc.ca/gov/content/safety/wildfire-status/about-bcws/wildfire-history/wildfire-season-summary"
+        },
+        {
+          "label": "B.C. Ministry of Finance: 2026/27 First Quarterly Report (Sept. 2026)",
+          "url": "https://www2.gov.bc.ca/assets/gov/british-columbians-our-governments/government-finances/quarterly-reports/2026-27_first_quarterly_report.pdf"
         }
       ],
       "attribution": null,
