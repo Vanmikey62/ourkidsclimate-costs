@@ -3091,15 +3091,15 @@
       "when": "2026",
       "regions": [
         "thompson-nicola",
+        "squamish-lillooet",
+        "fraser-valley",
         "cariboo",
-        "squamish-lillooet"
+        "central-okanagan",
+        "kootenays"
       ],
-      "places": [
-        "Clinton",
-        "70 Mile House"
-      ],
+      "places": [],
       "completeness": "partial",
-      "summary": "The BC Wildfire Service reports that 1,354 wildfires burned nearly 475,000 hectares in 2026. The Pear Lake fire near Clinton destroyed more than 100 structures in the Thompson-Nicola Regional District. The Bradley Creek and Bald Range fires have their own cards.",
+      "summary": "The BC Wildfire Service reports that 1,354 wildfires burned nearly 475,000 hectares in 2026. The Pear Lake, Bradley Creek and Bald Range fires, which caused most of the insured damage, have their own cards.",
       "costs": [
         {
           "id": "insured-1",
@@ -3113,35 +3113,7 @@
           "source_url": "https://www.newswire.ca/news-releases/2026-bc-wildfire-season-causes-more-than-half-a-billion-dollars-in-insured-losses-870276069.html",
           "supersedes": null,
           "in_total": false,
-          "note": "Whole season, roughly $540M; includes Bald Range, counted on its own card"
-        },
-        {
-          "id": "insured-2",
-          "type": "insured",
-          "program": "IBC / CatIQ",
-          "amount_cad": 150000000,
-          "dollar_year": 2026,
-          "status": "preliminary",
-          "as_of": "2026-12-03",
-          "source_org": "Insurance Bureau of Canada (estimate by CatIQ)",
-          "source_url": "https://www.newswire.ca/news-releases/2026-bc-wildfire-season-causes-more-than-half-a-billion-dollars-in-insured-losses-870276069.html",
-          "supersedes": null,
-          "in_total": false,
-          "note": "Bradley Creek fire: nearly $150M; counted on its own card"
-        },
-        {
-          "id": "insured-3",
-          "type": "insured",
-          "program": "IBC / CatIQ",
-          "amount_cad": 80000000,
-          "dollar_year": 2026,
-          "status": "preliminary",
-          "as_of": "2026-12-03",
-          "source_org": "Insurance Bureau of Canada (estimate by CatIQ)",
-          "source_url": "https://www.newswire.ca/news-releases/2026-bc-wildfire-season-causes-more-than-half-a-billion-dollars-in-insured-losses-870276069.html",
-          "supersedes": null,
-          "in_total": true,
-          "note": "Pear Lake fire: more than $80M"
+          "note": "Whole season, roughly $540M; includes Bald Range, Bradley Creek and Pear Lake, counted on their own cards"
         },
         {
           "id": "public-1",
@@ -3179,15 +3151,7 @@
         "source_url": "https://commons.wikimedia.org/wiki/File:Burning_Wildfires_Scorch_the_Pacific_Northwest_and_British_Columbia_(CIRA_2026-07-24).png"
       },
       "media_note": null,
-      "media": [
-        {
-          "outlet": "CP24",
-          "date": "2026-08",
-          "kind": "at_the_time",
-          "url": "https://www.cp24.com/news/canada/2026/08/05/more-than-100-structures-lost-in-bcs-pear-lake-wildfire-officials-say/",
-          "headline": "More than 100 structures lost in B.C.’s Pear Lake wildfire, officials say"
-        }
-      ]
+      "media": []
     },
     {
       "id": "2026-07-bradley-creek-wildfire",
@@ -3276,6 +3240,112 @@
           "kind": "at_the_time",
           "url": "https://www.ctvnews.ca/vancouver/bc-wildfires/article/devastation-chief-says-about-230-homes-destroyed-by-bc-wildfire/",
           "headline": "B.C. wildfires: About 230 homes destroyed near Vernon"
+        }
+      ]
+    },
+    {
+      "id": "2026-07-pear-lake-wildfire",
+      "title": "Pear Lake wildfire",
+      "hazard": "wildfire",
+      "start": "2026-07",
+      "end": null,
+      "when": "July 2026",
+      "regions": [
+        "thompson-nicola",
+        "squamish-lillooet",
+        "cariboo"
+      ],
+      "places": [
+        "Clinton",
+        "Big Bar Lake",
+        "Chasm"
+      ],
+      "evacuation_fires": [
+        "C40983",
+        "C40897"
+      ],
+      "completeness": "partial",
+      "summary": "The Pear Lake wildfire forced the evacuation of Clinton on July 24, 2026, and merged with the nearby Fiftynine Creek fire the next day. It burned more than 1,650 square kilometres. In the Thompson-Nicola Regional District alone, structures were destroyed on about 120 properties, around Big Bar Lake, Chasm and Highway 97; more were lost in Clinton. By December, residents were calling for a review of the response.",
+      "costs": [
+        {
+          "id": "insured-1",
+          "type": "insured",
+          "program": "IBC / CatIQ",
+          "amount_cad": 80000000,
+          "dollar_year": 2026,
+          "status": "preliminary",
+          "as_of": "2026-12-03",
+          "source_org": "Insurance Bureau of Canada (estimate by CatIQ)",
+          "source_url": "https://www.newswire.ca/news-releases/2026-bc-wildfire-season-causes-more-than-half-a-billion-dollars-in-insured-losses-870276069.html",
+          "supersedes": null,
+          "in_total": true,
+          "note": "More than $80M; CatIQ estimate via IBC, Dec. 3, 2026"
+        },
+        {
+          "id": "public-1",
+          "type": "public",
+          "program": null,
+          "amount_cad": null,
+          "dollar_year": 2026,
+          "status": "to_verify",
+          "as_of": null,
+          "source_org": null,
+          "source_url": null,
+          "supersedes": null,
+          "in_total": true,
+          "note": "No government recovery figure found yet"
+        }
+      ],
+      "sources": [
+        {
+          "label": "Insurance Bureau of Canada (via CNW): 2026 BC wildfire season causes more than half a billion dollars in insured losses (2026-12-03)",
+          "url": "https://www.newswire.ca/news-releases/2026-bc-wildfire-season-causes-more-than-half-a-billion-dollars-in-insured-losses-870276069.html"
+        },
+        {
+          "label": "CP24: More than 100 structures lost in B.C.’s Pear Lake wildfire, officials say (2026-08-04)",
+          "url": "https://www.cp24.com/news/canada/2026/08/05/more-than-100-structures-lost-in-bcs-pear-lake-wildfire-officials-say/"
+        },
+        {
+          "label": "Global News: Wildfires near Clinton, B.C. merge (2026-07-26)",
+          "url": "https://globalnews.ca/news/11994559/clinton-bc-wildfires-merge/"
+        },
+        {
+          "label": "CP24: Pear Lake wildfire: community calls for review (2026-12-02)",
+          "url": "https://www.cp24.com/news/canada/2026/12/02/somebody-has-to-be-accountable-calls-for-review-of-response-to-massive-bc-wildfire/"
+        }
+      ],
+      "attribution": null,
+      "image": {
+        "file": "/img/events/2026-07-pear-lake-wildfire.jpg",
+        "position": "center",
+        "alt": "A large plume of wildfire smoke rising behind a pine forest beyond a dry field",
+        "credit": "Illustrative photo, not taken at this event. Image: Seaq68",
+        "licence": "Pixabay Content License",
+        "licence_url": "https://pixabay.com/service/license-summary/",
+        "source_url": "https://pixabay.com/photos/fire-forest-fire-danger-3544202/"
+      },
+      "media_note": null,
+      "media": [
+        {
+          "outlet": "Global News",
+          "date": "2026-07",
+          "kind": "at_the_time",
+          "url": "https://globalnews.ca/news/11994559/clinton-bc-wildfires-merge/",
+          "headline": "Wildfires near Clinton, B.C. merge, stretching nearly 670 square kilometres"
+        },
+        {
+          "outlet": "CP24",
+          "date": "2026-08",
+          "kind": "at_the_time",
+          "url": "https://www.cp24.com/news/canada/2026/08/05/more-than-100-structures-lost-in-bcs-pear-lake-wildfire-officials-say/",
+          "headline": "More than 100 structures lost in B.C.’s Pear Lake wildfire, officials say"
+        },
+        {
+          "outlet": "CP24",
+          "date": "2026-12",
+          "kind": "looking_back",
+          "url": "https://www.cp24.com/news/canada/2026/12/02/somebody-has-to-be-accountable-calls-for-review-of-response-to-massive-bc-wildfire/",
+          "headline": "‘Somebody has to be accountable’: calls for review of response to massive B.C. wildfire"
         }
       ]
     },
