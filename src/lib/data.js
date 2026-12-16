@@ -7,7 +7,7 @@ import { parseEvacCsv } from './evac-areas.js';
 import { buildEvacuations, EVAC_FIRST_YEAR } from './evacuations.js';
 import {
   HAZARDS, COMPLETENESS, COST_STATUS, MEDIA_KINDS,
-  activeCosts, cpiReady, eventTotals, hazardTotals, toReal, formatCAD, formatYM,
+  activeCosts, newestFirst, cpiReady, eventTotals, hazardTotals, toReal, formatCAD, formatYM,
 } from './core.js';
 
 export const UPDATED = eventsFile.updated;
@@ -84,8 +84,8 @@ function prepare(e) {
   };
 }
 
-/** Newest first. */
-export const EVENTS = eventsFile.events.map(prepare).sort((a, b) => b.start.localeCompare(a.start));
+/** Newest first; a wildfire season card follows that year's other events. */
+export const EVENTS = eventsFile.events.map(prepare).sort(newestFirst);
 export const HAZARDS_USED = Object.entries(HAZARDS)
   .filter(([k]) => EVENTS.some((e) => e.hazard === k))
   .map(([key, h]) => ({ key, ...h }));

@@ -36,6 +36,18 @@ const SLUG = /^\d{4}-[a-z0-9-]+$/;
 const isUrl = (u) => typeof u === 'string' && /^https:\/\/[^\s]+$/.test(u);
 const nonEmpty = (s) => typeof s === 'string' && s.trim().length > 0;
 
+/** A whole-season card (e.g. "2023-04-wildfire-season"), as opposed to a single event. */
+export const isSeasonCard = (e) => /-wildfire-season$/.test(e.id);
+
+/**
+ * List order, newest first. A wildfire season card comes after every other event that
+ * started in the same year, so the season's single fires are listed above their season.
+ */
+export function newestFirst(a, b) {
+  const key = (e) => (isSeasonCard(e) ? `${e.start.slice(0, 4)}-00` : e.start);
+  return key(b).localeCompare(key(a)) || a.id.localeCompare(b.id);
+}
+
 /** Cost records that no other record supersedes. */
 export function activeCosts(event) {
   const replaced = new Set(event.costs.map((c) => c.supersedes).filter(Boolean));
