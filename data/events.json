@@ -1533,7 +1533,7 @@
         "Burnaby",
         "Surrey"
       ],
-      "completeness": "partial",
+      "completeness": "complete",
       "summary": "An atmospheric river from Oct. 18 to 20, 2024 flooded homes, roads and parking garages across Metro Vancouver. North Vancouver declared a local state of emergency.",
       "costs": [
         {
@@ -1563,12 +1563,30 @@
           "supersedes": null,
           "in_total": true,
           "note": "No figure found yet"
+        },
+        {
+          "id": "public-2",
+          "type": "public",
+          "program": "City of North Vancouver repairs",
+          "amount_cad": 4300000,
+          "dollar_year": 2025,
+          "status": "preliminary",
+          "as_of": "2025-03-18",
+          "source_org": "City of North Vancouver (reported by North Shore News)",
+          "source_url": "https://www.nsnews.com/local-news/north-vancouver-city-council-approves-43-million-to-repair-damage-from-atmospheric-river-10394610",
+          "supersedes": "public-1",
+          "in_total": true,
+          "note": "City of North Vancouver only: estimated $4.3M for creek, slope, trail and bridge repairs, approved by council in March 2025"
         }
       ],
       "sources": [
         {
           "label": "IBC release (Nov. 2024)",
           "url": "https://www.ibc.ca/news-insights/news/insured-damage-from-october-storms-in-southern-bc-surpass-110-million"
+        },
+        {
+          "label": "North Shore News: North Vancouver city council OKs $4.3 million to repair atmospheric river damage (2025-03-18)",
+          "url": "https://www.nsnews.com/local-news/north-vancouver-city-council-approves-43-million-to-repair-damage-from-atmospheric-river-10394610"
         }
       ],
       "attribution": null,
@@ -4117,7 +4135,7 @@
       "evacuation_fires": [
         "K41351"
       ],
-      "completeness": "partial",
+      "completeness": "complete",
       "summary": "The Bradley Creek wildfire started west of Vernon on July 31, 2026. When a cold front brought strong winds on Aug. 1, it grew quickly to about 2,850 hectares. The chief of the Okanagan Indian Band said as many as 230 homes may have been lost.",
       "costs": [
         {
@@ -4147,6 +4165,20 @@
           "supersedes": null,
           "in_total": true,
           "note": "No government recovery figure found yet"
+        },
+        {
+          "id": "public-2",
+          "type": "public",
+          "program": "City of Vernon emergency response",
+          "amount_cad": 333668,
+          "dollar_year": 2026,
+          "status": "preliminary",
+          "as_of": "2026-12-15",
+          "source_org": "City of Vernon (reported by Castanet)",
+          "source_url": "https://castanet.net/news/Vernon/641138/Higher-borrowing-rates-operational-needs-to-push-Vernon-taxes-up-in-2027",
+          "supersedes": "public-1",
+          "in_total": true,
+          "note": "City of Vernon response costs only ($323,665 evacuee support, $10,003 operations centre); the province is expected to reimburse them"
         }
       ],
       "sources": [
@@ -4157,6 +4189,10 @@
         {
           "label": "Global News: 230 homes may have been lost to Bradley Creek wildfire near Vernon (2026-08)",
           "url": "https://globalnews.ca/news/12008512/homes-lost-bradley-creek-wildfire-vernon/"
+        },
+        {
+          "label": "Castanet: Higher borrowing rates, operational needs to push Vernon taxes up in 2027 (2026-12-15)",
+          "url": "https://castanet.net/news/Vernon/641138/Higher-borrowing-rates-operational-needs-to-push-Vernon-taxes-up-in-2027"
         }
       ],
       "attribution": null,
