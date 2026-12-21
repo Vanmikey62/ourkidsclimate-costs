@@ -1,6 +1,6 @@
 {
   "_note": "Source of truth for the site. One object per event. Cost figures are never overwritten: add a new cost record and set its 'supersedes' to the id it replaces. amount_cad stays null until the figure is checked against its source. See data/README.md.",
-  "updated": "2026-12-16",
+  "updated": "2026-12-21",
   "events": [
     {
       "id": "2023-08-okanagan-shuswap-wildfires",
@@ -4326,6 +4326,99 @@
           "kind": "looking_back",
           "url": "https://www.cp24.com/news/canada/2026/12/02/somebody-has-to-be-accountable-calls-for-review-of-response-to-massive-bc-wildfire/",
           "headline": "‘Somebody has to be accountable’: calls for review of response to massive B.C. wildfire"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-oyster-river-flood",
+      "title": "Oyster River flood",
+      "hazard": "flood",
+      "start": "2026-12",
+      "end": "2026-12",
+      "when": "December 2026",
+      "regions": [
+        "vancouver-island"
+      ],
+      "places": [
+        "Oyster River",
+        "Saratoga Beach"
+      ],
+      "completeness": "to_verify",
+      "summary": "On Dec. 10, 2026, an atmospheric river brought heavy rain to Vancouver Island and the Oyster River overflowed its banks. About 50 residents of the Pacific Playgrounds resort at Saratoga Beach were evacuated, and the flood damaged a rock riverbank protection system that protects 35 properties from erosion.",
+      "costs": [
+        {
+          "id": "insured-1",
+          "type": "insured",
+          "program": "IBC / CatIQ",
+          "amount_cad": null,
+          "dollar_year": 2026,
+          "status": "to_verify",
+          "as_of": null,
+          "source_org": null,
+          "source_url": null,
+          "supersedes": null,
+          "in_total": true,
+          "note": "No insured estimate found"
+        },
+        {
+          "id": "public-1",
+          "type": "public",
+          "program": "B.C. DFA",
+          "amount_cad": null,
+          "dollar_year": 2026,
+          "status": "to_verify",
+          "as_of": null,
+          "source_org": null,
+          "source_url": null,
+          "supersedes": null,
+          "in_total": true,
+          "note": "No government figure yet; repair cost estimate pending"
+        }
+      ],
+      "sources": [
+        {
+          "label": "Strathcona Regional District – EOC: Oyster River Flooding (Dec. 16, 2026 update)",
+          "url": "https://www.srd.ca/eoc/oyster-river-flooding"
+        }
+      ],
+      "attribution": null,
+      "image": null,
+      "media_note": null,
+      "media": [
+        {
+          "outlet": "CTV News",
+          "date": "2026-12",
+          "kind": "at_the_time",
+          "url": "https://www.ctvnews.ca/vancouver/vancouver-island/article/flood-damage-prompts-urgent-assessment-of-protection-system-safeguarding-35-properties-on-vancouver-island/",
+          "headline": "Flood damage prompts urgent assessment of protection system safeguarding 35 properties on Vancouver Island"
+        },
+        {
+          "outlet": "Campbell River Mirror",
+          "date": "2026-12",
+          "kind": "at_the_time",
+          "url": "https://campbellrivermirror.com/2026/12/10/oyster-river-flooding-at-pacific-playgrounds-leads-to-evacuation/",
+          "headline": "UPDATE: Pacific Playgrounds evacuated as Oyster River floods campground"
+        },
+        {
+          "outlet": "Global News",
+          "date": "2026-12",
+          "kind": "at_the_time",
+          "url": "https://globalnews.ca/news/12187923/bc-second-atmospheric-river-power-outages-evacuations-warnings/",
+          "headline": "Power outages, evacuations and warnings as 2nd atmospheric river in a week hits B.C."
+        },
+        {
+          "outlet": "CP24 (The Canadian Press)",
+          "date": "2026-12",
+          "kind": "at_the_time",
+          "url": "https://www.cp24.com/news/canada/2026/12/11/atmospheric-river-dumps-more-than-300-millimetres-of-rain-on-bc-coast/",
+          "headline": "Weather, flood warning lifted after B.C. coast sees up to 333 millimetres of rain"
+        },
+        {
+          "outlet": "Campbell River Mirror",
+          "date": "2026-12",
+          "kind": "at_the_time",
+          "url": "https://campbellrivermirror.com/2026/12/16/srd-receives-funding-for-damage-assessment-of-oyster-river-bank-protection/",
+          "headline": "SRD receives funding for damage assessment of Oyster River Bank protection"
         }
       ]
     }
