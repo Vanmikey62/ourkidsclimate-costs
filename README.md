@@ -18,7 +18,7 @@ Live at https://ourkidsclimate.ca since 2026-12-02, replacing the old comment-pe
 
 **Weekly evacuation refresh (n8n OKC-22):** every Monday at 6:30am it downloads B.C.'s orders and alerts records, drops exact duplicates and commits `data/evacuation-areas.csv` to `main` only if something changed. No review: these are derived counts, not cost figures.
 
-**Evacuations on cards:** a wildfire season card shows that year's wildfire orders; a flood or landslide card shows the groups within its months (a month's leeway); a single-fire card lists its B.C. Wildfire Service fire numbers in `"evacuation_fires": ["K61884"]`, and the season card then leaves those fires out. Method and caveats: Methods page, "Evacuation orders and alerts".
+**Evacuations on cards:** a wildfire season card shows that year's wildfire orders; a flood or landslide card shows the groups within its months (a month's leeway); a single-fire card lists its B.C. Wildfire Service fire numbers in `"evacuation_fires": ["K61884"]`, and the season card then leaves those fires out. A flood or landslide card that a month's leeway would mix up with a nearby flood can set `"evacuation_window": ["2026-12-08", "2026-12-31"]`: only areas first ordered or alerted in that window are shown. Method and caveats: Methods page, "Evacuation orders and alerts".
 
 **Weekly watcher (n8n OKC-20):** every Monday it scans the news, has Claude research anything new, and opens a pull request with proposed new events and revised figures for review. See `n8n/README.md`.
 

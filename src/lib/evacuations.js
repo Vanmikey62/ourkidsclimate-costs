@@ -116,7 +116,9 @@ const monthEnd = (ym) => { const [y, m] = ym.split('-').map(Number); return Date
  * Which areas belong on each event card:
  * - a card with evacuation_fires gets those fires' areas (in the card's year);
  * - a wildfire season card gets that year's wildfire group, minus fires shown on their own cards;
- * - a flood or landslide card gets the groups whose dates overlap its months (a month's leeway).
+ * - a flood or landslide card gets the groups whose dates overlap its months (a month's leeway),
+ *   or, when it has evacuation_window: [from, to], only the areas first ordered or alerted
+ *   between those two dates (for cards a month's leeway would mix up with a nearby flood).
  * Returns { [eventId]: { areas, fires_elsewhere: [{ id, title }] } }.
  */
 export function linkEvents(events, groups) {
@@ -137,6 +139,13 @@ export function linkEvents(events, groups) {
   }
   for (const e of events) {
     if (out[e.id] || !['flood', 'landslide'].includes(e.hazard)) continue;
+    if (e.evacuation_window) {
+      const [wf, wt] = e.evacuation_window;
+      const inWindow = (a) => a.first >= wf && a.first <= wt;
+      const hits = groups.filter((g) => ['flood', 'landslide'].includes(g.hazard) && g.areas.some(inWindow));
+      if (hits.length) out[e.id] = { areas: hits.flatMap((g) => g.areas.filter(inWindow)), fires_elsewhere: [], groups: hits.map((g) => g.key) };
+      continue;
+    }
     const from = monthStart(e.start) - MATCH_DAYS * DAY, to = monthEnd(e.end || e.start) + MATCH_DAYS * DAY;
     const hits = groups.filter((g) => ['flood', 'landslide'].includes(g.hazard) && ms(g.areas[0].first) <= to && ms(g.last_first) >= from);
     if (hits.length) out[e.id] = { areas: hits.flatMap((g) => g.areas), fires_elsewhere: [], groups: hits.map((g) => g.key) };

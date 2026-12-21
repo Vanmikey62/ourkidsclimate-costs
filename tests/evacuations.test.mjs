@@ -99,3 +99,29 @@ test('the validator checks evacuation_fires', () => {
   const errs = validate({ events: [e] }, regions, { base_year: 2025, values: {} });
   assert.ok(errs.some((m) => m.includes('evacuation_fires')));
 });
+
+test('evacuation_window keeps a flood card to its own dates', () => {
+  const areas = [
+    area({ EMRG_OAAH_SYSID: 1, START_ORDER_DATE: '2026-11-10', MULTI_SOURCED_POPULATION: 50 }),
+    area({ EMRG_OAAH_SYSID: 2, START_ORDER_DATE: '2026-11-24', MULTI_SOURCED_POPULATION: 9 }),
+    area({ EMRG_OAAH_SYSID: 3, START_ORDER_DATE: '2026-12-10', MULTI_SOURCED_POPULATION: 3 }),
+  ].map(prepareArea);
+  const cards = [
+    { id: '2026-11-floods', title: 'Nov', hazard: 'flood', start: '2026-11', end: '2026-11', evacuation_window: ['2026-11-01', '2026-11-30'] },
+    { id: '2026-12-flood', title: 'Dec', hazard: 'flood', start: '2026-12', end: '2026-12', evacuation_window: ['2026-12-08', '2026-12-31'] },
+    { id: '2026-12-other', title: 'No window', hazard: 'flood', start: '2026-12', end: '2026-12' },
+    { id: '2026-12-none', title: 'Nothing in window', hazard: 'flood', start: '2026-12', end: '2026-12', evacuation_window: ['2026-12-20', '2026-12-31'] },
+  ];
+  const links = linkEvents(cards, groupAreas(areas));
+  assert.deepEqual(links['2026-11-floods'].areas.map((a) => a.people), [50, 9]);
+  assert.deepEqual(links['2026-12-flood'].areas.map((a) => a.people), [3]);
+  assert.deepEqual(links['2026-12-other'].areas.map((a) => a.people), [50, 9, 3]);
+  assert.equal(links['2026-12-none'], undefined);
+});
+
+test('the validator checks evacuation_window', () => {
+  for (const w of [['2026-12-31', '2026-12-01'], ['2026-12'], 'x']) {
+    const errs = validate({ events: [{ ...events[0], evacuation_window: w }] }, regions, { base_year: 2025, values: {} });
+    assert.ok(errs.some((m) => m.includes('evacuation_window')), JSON.stringify(w));
+  }
+});

@@ -171,6 +171,12 @@ export function validate(data, regionsFile, cpi) {
     if (e.evacuation_fires != null) {
       if (!Array.isArray(e.evacuation_fires) || e.evacuation_fires.some((f) => !/^[A-Z]\d{5,6}$/.test(f))) err('evacuation_fires must be a list of fire numbers like "K61884"');
     }
+    // Optional, flood and landslide cards: [from, to] dates; only evacuation areas first ordered or
+    // alerted in that window belong on the card (instead of its months with a month's leeway).
+    if (e.evacuation_window != null) {
+      const w = e.evacuation_window, D = /^\d{4}-\d{2}-\d{2}$/;
+      if (!Array.isArray(w) || w.length !== 2 || !w.every((d) => D.test(d)) || w[0] > w[1]) err('evacuation_window must be ["YYYY-MM-DD", "YYYY-MM-DD"], from before to');
+    }
 
     const costIds = new Set();
     (e.costs || []).forEach((c) => {

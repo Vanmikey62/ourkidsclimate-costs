@@ -4345,6 +4345,10 @@
       ],
       "completeness": "to_verify",
       "summary": "On Dec. 10, 2026, an atmospheric river brought heavy rain to Vancouver Island and the Oyster River overflowed its banks. About 50 residents of the Pacific Playgrounds resort at Saratoga Beach were evacuated, and the flood damaged a rock riverbank protection system that protects 35 properties from erosion.",
+      "evacuation_window": [
+        "2026-12-08",
+        "2026-12-31"
+      ],
       "costs": [
         {
           "id": "insured-1",
