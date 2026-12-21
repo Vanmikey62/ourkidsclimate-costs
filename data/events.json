@@ -4498,7 +4498,15 @@
         }
       ],
       "attribution": null,
-      "image": null,
+      "image": {
+        "file": "/img/events/2026-11-south-coast-floods.jpg",
+        "position": "center",
+        "alt": "Floodwater covering playing fields and a park entrance with two carved poles in the Comox Valley under a grey sky",
+        "credit": "Flooded park in the Comox Valley, 24 Nov 2026. Photo: Comox Valley Wildlife Sightings (Facebook)",
+        "licence": "Used with permission",
+        "licence_url": null,
+        "source_url": null
+      },
       "media_note": null,
       "media": [
         {
