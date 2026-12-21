@@ -3680,3 +3680,8 @@ EMRG_OAAH_SYSID,EVENT_TYPE,EVENT_NUMBER,EVENT_NAME,ORDER_ALERT_NAME,ORDER_ALERT_
 7156,Flood,,Pemberton Flooding,Lil’wat Nation Flooding,All Clear,Lil’wat Nation,Lil'wat Nation - IR #2,SLRD,2026-11-10,2026-11-11,,,2026-11-15,0,6
 7157,Flood,,Pemberton Flooding,Lil’wat Nation Flooding,All Clear,Lil’wat Nation,Lil’wat Nation,SLRD,2026-11-10,2026-11-11,,,2026-11-15,86,43
 7158,Flood,,Pemberton Flooding,Lil’wat Nation Flooding,All Clear,Lil’wat Nation,Lil’wat Nation,SLRD,2026-11-10,2026-11-11,2026-11-11,,2026-11-15,274,107
+7159,Flood,,Pemberton Flooding,Pemberton Flooding,All Clear,Village of Pemberton,Village of Pemberton,SLRD,2026-11-10,2026-11-11,2026-11-10,,2026-12-15,0,23
+7160,Flood,,Zeballos Flooding,"Maquinna Avenue, Ferris Road, Pandora Crescent",All Clear,The Corporation of the Village of Zeballos,Zeballos,STRD,2026-11-06,2026-11-06,2026-11-06,,2026-12-17,0,3
+7161,Flood,,Zeballos Flooding,"Maquinna Avenue, Ferris Road, Pandora Crescent",All Clear,The Corporation of the Village of Zeballos,Zeballos,STRD,2026-11-06,2026-11-06,2026-11-09,,2026-12-17,0,8
+7162,Flood,,Zeballos Flooding,"Maquinna Avenue, Ferris Road, Pandora Crescent",All Clear,The Corporation of the Village of Zeballos,Zeballos,STRD,2026-11-06,2026-11-06,2026-11-09,,2026-12-17,0,2
+7163,Flood,,Zeballos Flooding,"Maquinna Avenue, Ferris Road, Pandora Crescent",All Clear,The Corporation of the Village of Zeballos,Zeballos,STRD,2026-11-06,2026-11-06,2026-11-16,,2026-12-17,19,12
