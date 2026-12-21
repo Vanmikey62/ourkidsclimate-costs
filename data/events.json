@@ -4382,7 +4382,15 @@
         }
       ],
       "attribution": null,
-      "image": null,
+      "image": {
+        "file": "/img/events/2026-12-oyster-river-flood.jpg",
+        "position": "center",
+        "alt": "Brown floodwater covering a road and a white fence at an RV park, with trailers on higher ground behind the trees",
+        "credit": "Illustrative photo, not taken at this event: RV park flooded by Hurricane Delta, Alexandria, Louisiana, 10 Oct 2020. FEMA photo by Robert Kaufman",
+        "licence": "Public domain",
+        "licence_url": null,
+        "source_url": "https://www.dvidshub.net/image/6386823/hurricane-delta-causes-flooding-louisiana"
+      },
       "media_note": null,
       "media": [
         {
